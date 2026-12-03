@@ -1,0 +1,3 @@
+# GitHub Pages（Jekyll）の設定。AI 向けの決まり（AGENTS.md）を、サイトのページとして公開しない
+exclude:
+  - AGENTS.md
