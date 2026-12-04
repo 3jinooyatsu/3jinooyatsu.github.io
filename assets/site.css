@@ -4234,9 +4234,12 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-live { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--base); color: var(--ink); font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
 .agent-office-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: office-live 1.6s ease-in-out infinite; }
 @keyframes office-live { 50% { opacity: 0.3; } }
-.agent-office-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 40px; }
-.agent-office-points li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
-.agent-office-points strong { display: block; margin-bottom: 8px; font-size: 16px; }
+/* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
+.agent-office-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.agent-office-points { display: grid; }
+.agent-office-points li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--line-strong); }
+.agent-office-points li:last-child { border-bottom: 1px solid var(--line-strong); }
+.agent-office-points strong { display: block; margin-bottom: 6px; font-size: 16px; }
 .agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
 /* 実現できること：例ごとのカード。右下に、担当のAIエージェント（背景を透かした絵）が並ぶ */
@@ -4293,7 +4296,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-top,
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
-  .agent-office-points { grid-template-columns: 1fr; gap: 20px; }
+  .agent-office-grid { grid-template-columns: 1fr; }
   .agent-ex { grid-template-columns: 1fr; }
   /* サービスのページの最初の画面：スマホでは、ロゴ → 画像 → キャッチコピー の順に */
   .agent-top--head { row-gap: 24px; }
@@ -4342,6 +4345,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-points[data-carousel] > li,
   .agent-points[data-carousel] > li + li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
   .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
   .carousel-bar { display: block; position: relative; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .carousel-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--signal); }
