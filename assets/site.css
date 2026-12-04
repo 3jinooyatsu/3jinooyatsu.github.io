@@ -4245,6 +4245,12 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office { margin: 0; }
 .agent-office img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; image-rendering: pixelated; box-shadow: 0 24px 60px -32px rgb(var(--signal-rgb) / 0.35); }
 .agent-office figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+/* いまのオフィス（埋め込み）。つながったときだけ、写真と入れかえる */
+.agent-office-frame { position: relative; }
+.agent-office-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 16px; background: var(--fill); box-shadow: 0 24px 60px -32px rgb(var(--signal-rgb) / 0.35); }
+.agent-office-live { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--base); color: var(--ink); font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
+.agent-office-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: office-live 1.6s ease-in-out infinite; }
+@keyframes office-live { 50% { opacity: 0.3; } }
 .agent-office-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 40px; }
 .agent-office-points li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .agent-office-points strong { display: block; margin-bottom: 8px; font-size: 16px; }
