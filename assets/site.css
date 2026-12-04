@@ -4298,10 +4298,12 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .chat-table tbody th { width: 7.5em; padding-right: 12px; font-weight: 700; white-space: nowrap; }
 .chat-table tbody td { color: var(--ink-2); }
 .chat-tag { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--night-ink); background: var(--brand-navy-2); }
+/* 対応ツールの行は、頼む〜決めるの流れより控えめに（小さく、薄い色で） */
 .chat-table-tools th,
-.chat-table-tools td { border-bottom: 1px solid var(--line-strong); }
-.chat-tool-list { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.chat-table-tools b { font-family: var(--font); font-weight: 600; color: var(--ink); }
+.chat-table-tools td { padding: 12px 0; border-bottom: 1px solid var(--line-strong); font-size: 12px; color: var(--ink-3); }
+.chat-table-tools th { font-weight: 500; }
+.chat-tool-list { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.chat-table-tools b { font-family: var(--font); font-weight: 500; color: var(--ink-2); }
 .chat-tools-note { margin-top: 14px; font-size: 10px; line-height: 1.7; color: var(--ink-3); }
 
 /* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
