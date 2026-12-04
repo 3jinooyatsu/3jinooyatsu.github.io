@@ -4237,7 +4237,9 @@ body:has(.rdlg[open]) { overflow: hidden; }
 /* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
 .agent-office-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
 .agent-office-points { display: grid; }
-.agent-office-points li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--line-strong); }
+.agent-office-points li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line-strong); }
+/* オフィスの一場面を切り出した、小さなドット絵（アイコンの代わり） */
+.agent-office-thumb { width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--line); image-rendering: pixelated; object-fit: cover; }
 .agent-office-points li:last-child { border-bottom: 1px solid var(--line-strong); }
 .agent-office-points strong { display: block; margin-bottom: 6px; font-size: 16px; }
 .agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
@@ -4344,7 +4346,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   /* カルーセルにすると、縦に積むための区切り線は要らない */
   .agent-points[data-carousel] > li,
   .agent-points[data-carousel] > li + li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
-  .agent-office-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-office-points[data-carousel] > li { grid-template-columns: 1fr; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
   .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
   .carousel-bar { display: block; position: relative; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
