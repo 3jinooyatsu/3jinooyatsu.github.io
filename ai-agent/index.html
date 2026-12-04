@@ -251,7 +251,7 @@
     </section>
 
     <!-- ========== 04 Security ========== -->
-    <section class="sec sec--tint" aria-labelledby="security-title">
+    <section class="sec agent-sec-brand" aria-labelledby="security-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <span class="sec-index" aria-hidden="true"></span>
@@ -259,14 +259,26 @@
           <p class="sec-ja">安全への取り組み</p>
         </header>
 
-        <ul class="agent-safety" data-reveal data-carousel>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2" /><rect x="13.5" y="4" width="7.5" height="16" rx="2" /></svg></span><strong>会社ごとに分ける</strong><p>データ、覚えたこと、鍵は、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="M11 12l8-8M16 7l2 2M14 9l2 2" /></svg></span><strong>必要な権限だけ</strong><p>AIエージェントには強い鍵を持たせず、その仕事に要る分の権限だけを渡します。</p></li>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" /></svg></span><strong>データの行き先で選ぶ</strong><p>AIの提供元は、価格だけでなく、データがどこに行くかで選びます。学習に使われない形で使います。</p></li>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /><path d="M5 21L19 3" /></svg></span><strong>外からの指示に従わない</strong><p>メールや問い合わせなど、外から届いた文の中に指示のような文があっても、指示として扱いません。</p></li>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.6 2.7-6.5 6-6.5s6 2.9 6 6.5" /><path d="M16 11l2 2 4-4" /></svg></span><strong>指示できる人を決める</strong><p>AIエージェントに指示を出せる人を決めておき、それ以外のメッセージでは動きません。</p></li>
-          <li><span class="agent-safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0" /><path d="M12 17l4-5" /><path d="M3 20h18" /></svg></span><strong>費用の上限で止まる</strong><p>使う量に上限を決め、超えそうになったら止めてお知らせします。</p></li>
-        </ul>
+        <div class="agent-safety-wrap">
+          <svg class="agent-safety-ribbon" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="safety-ribbon" x1="0" x2="1"><stop offset="0" style="stop-color: var(--brand-1); stop-opacity: 0" /><stop offset=".25" style="stop-color: var(--brand-1); stop-opacity: .35" /><stop offset=".6" style="stop-color: var(--brand-2); stop-opacity: .35" /><stop offset="1" style="stop-color: var(--brand-3); stop-opacity: .12" /></linearGradient>
+              <filter id="safety-soft"><feGaussianBlur stdDeviation="6" /></filter>
+            </defs>
+            <path class="band" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" stroke="url(#safety-ribbon)" stroke-width="60" filter="url(#safety-soft)" />
+            <path class="band" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" stroke="url(#safety-ribbon)" stroke-width="44" filter="url(#safety-soft)" />
+            <path class="thread" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" />
+            <path class="thread" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" />
+          </svg>
+          <ul class="agent-safety" data-reveal data-carousel>
+            <li><span class="agent-safety-no" aria-hidden="true">01</span><strong>会社ごとに分ける</strong><p>データ、覚えたこと、鍵は、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">02</span><strong>必要な権限だけ</strong><p>AIエージェントには強い鍵を持たせず、その仕事に要る分の権限だけを渡します。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">03</span><strong>データの行き先で選ぶ</strong><p>AIの提供元は、価格だけでなく、データがどこに行くかで選びます。学習に使われない形で使います。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">04</span><strong>外からの指示に従わない</strong><p>メールや問い合わせなど、外から届いた文の中に指示のような文があっても、指示として扱いません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">05</span><strong>指示できる人を決める</strong><p>AIエージェントに指示を出せる人を決めておき、それ以外のメッセージでは動きません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">06</span><strong>費用の上限で止まる</strong><p>使う量に上限を決め、超えそうになったら止めてお知らせします。</p></li>
+          </ul>
+        </div>
 
         <div class="agent-guard" data-reveal>
           <figure class="agent-guard-visual">

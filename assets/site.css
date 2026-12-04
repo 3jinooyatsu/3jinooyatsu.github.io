@@ -4,6 +4,10 @@
    ========================================================= */
 
 :root {
+  /* ブランドの色（ロゴと同じ青・むらさき・水色）。時間帯では変わらない。いまは AI Agent の安全への取り組みで使う */
+  --brand-1: #3B5BF6;
+  --brand-2: #8B5CF6;
+  --brand-3: #22D3EE;
   --ink: #0F1A24;
   --ink-2: #4A5563;
   --ink-3: #8A93A0;
@@ -4273,12 +4277,40 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
 
-/* 安全への取り組み：線で区切った3列。アイコンは、時間帯の色の淡い四角に */
-.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
-.agent-safety li { padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
-.agent-safety-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--signal-soft); color: var(--signal); }
-.agent-safety-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.agent-safety strong { display: block; margin: 18px 0 8px; font-size: 17px; }
+/* 安全への取り組み：このセクションだけ、時間帯の色ではなく、ブランドの色（青むらさき）で見せる
+   背景に光の帯が流れ、その上に、すりガラスのカードを並べる。番号は、細い数字にグラデーション */
+.agent-sec-brand { overflow: hidden; background: linear-gradient(180deg, var(--base), color-mix(in srgb, var(--brand-1) 6%, var(--base))); }
+.agent-sec-brand .sec-index { color: var(--brand-1); }
+.agent-sec-brand .carousel-bar i { background: linear-gradient(90deg, var(--brand-1), var(--brand-2)); }
+.agent-sec-brand .agent-guard-label,
+.agent-sec-brand .agent-guard-list li::before { color: var(--brand-1); }
+.agent-safety-wrap { position: relative; }
+.agent-safety-ribbon { position: absolute; z-index: 0; top: -60px; left: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); height: calc(100% + 120px); pointer-events: none; }
+.agent-safety-ribbon path { fill: none; }
+.agent-safety-ribbon .thread { stroke: var(--base); stroke-opacity: .85; stroke-width: 2; }
+.agent-safety { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.agent-safety li {
+  padding: 28px;
+  border: 1px solid color-mix(in srgb, var(--base) 90%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--base) 62%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--brand-1) 45%, transparent), inset 0 1px 0 var(--base);
+}
+.agent-safety-no {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.agent-safety strong { display: block; margin: 16px 0 8px; font-size: 17px; }
 .agent-safety p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
 /* 料金（暗い面） */
@@ -4351,7 +4383,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-office-points[data-carousel] .agent-office-thumb img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .agent-office-points[data-carousel] > li { grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
-  .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-safety[data-carousel] > li { padding: 24px 22px; border-radius: 18px; }
   .carousel-bar { display: block; position: relative; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
   /* オフィスの2列の中では、行のすき間が付くので、線を一覧に寄せる */
   .agent-office-grid > .carousel-bar { margin-top: 4px; }
