@@ -4163,17 +4163,19 @@ body:has(.rdlg[open]) { overflow: hidden; }
 /* トップ：画像と、ひとこと・料金 */
 .agent-top {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(32px, 4vw, 64px);
   align-items: center;
   padding-top: 48px;
   border-top: 1px solid var(--line-strong);
 }
+/* PC は、文を左、画像を右に（スマホは、画像を上に） */
+@media (min-width: 961px) { .agent-top-visual { order: 2; } }
 .agent-top-visual { display: block; overflow: hidden; border-radius: 20px; }
 .agent-top-visual img { width: 100%; height: auto; transition: transform 1.2s var(--ease); }
 .agent-top-visual:hover img { transform: scale(1.03); }
 .agent-top-body { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.agent-top-catch { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.45; }
+.agent-top-catch { font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; line-height: 1.45; }
 .agent-top-points { display: grid; gap: 8px; }
 .agent-top-points li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .agent-top-points li::before { content: "—"; color: var(--signal); }
@@ -4183,31 +4185,10 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-price small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
 .agent-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
 
-/* ページの見出し：言葉は左に。画像は右の端まで広げ、左と下を背景に溶かす（カードに入れて置かない） */
-.agent-head { isolation: isolate; padding-bottom: clamp(64px, 7vw, 104px); }
-.agent-head-grid { position: relative; z-index: 1; max-width: 600px; }
-.agent-head-visual {
-  position: absolute;
-  z-index: 0;
-  top: var(--header-h);
-  right: 0;
-  bottom: 0;
-  width: min(56vw, 940px);
-  margin: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to top, transparent 0%, #000 22%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to top, transparent 0%, #000 22%);
-  mask-composite: intersect;
-}
-.agent-head-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.agent-head .agent-logo { margin-bottom: 32px; }
-.agent-head .ph-kicker { flex-wrap: wrap; row-gap: 6px; white-space: nowrap; }
-.agent-catch { font-size: clamp(32px, 4.6vw, 64px); }
-.agent-terms { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top-color: var(--line); }
-.agent-terms li { padding-right: 28px; font-size: 18px; }
-.agent-terms li + li { padding-left: 28px; border-left-color: var(--line); }
-.agent-terms span { color: var(--ink-3); }
-.agent-terms b { font-weight: 700; }
+/* ページの見出し：トップの紹介と同じ形（罫線と上の余白だけ外す）。文は、説明の文 */
+.agent-top--head { padding-top: 0; border-top: 0; }
+.agent-top-lead { font-size: 15px; line-height: 2; color: var(--ink-2); }
+.agent-top-visual { margin: 0; }
 
 /* 特徴の3つ */
 .agent-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
@@ -4256,15 +4237,41 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-points strong { display: block; margin-bottom: 8px; font-size: 16px; }
 .agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
-/* 実現できること */
-.agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line-strong); }
-.agent-examples li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.7; }
+/* 実現できること：例ごとのカード。右下に、担当のAIエージェント（背景を透かした絵）が並ぶ */
+.agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.agent-ex {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 20px;
+  padding: 28px 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--base) 40%, var(--signal-soft) 140%);
+  overflow: hidden;
+  transition: border-color .3s ease, box-shadow .4s var(--ease);
+}
+.agent-ex:hover { border-color: var(--line-strong); box-shadow: 0 20px 40px -28px rgb(var(--signal-rgb) / 0.45); }
+.agent-ex-text { align-self: start; display: flex; flex-direction: column; gap: 10px; }
 .agent-ex-cat { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
+.agent-ex-title { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.agent-ex-desc { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+.agent-ex-team { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.agent-ex-faces { display: flex; align-items: flex-end; }
+.agent-ex-faces img { width: 76px; height: auto; filter: drop-shadow(0 8px 10px rgb(var(--signal-rgb) / 0.18)); animation: agent-float 4.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.2s); }
+.agent-ex-faces img + img { margin-left: -18px; }
+/* 2人以上のときは、右側の担当を左右反転して、向かい合わせにする（浮かぶ動きと重ならないよう、scale で） */
+.agent-ex-faces img.is-flip { scale: -1 1; }
+.agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
+@keyframes agent-float { 50% { transform: translateY(-5px); } }
 
-/* 安全への取り組み */
-.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.agent-safety li { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--fill); }
-.agent-safety strong { display: block; margin-bottom: 10px; font-size: 17px; }
+/* 安全への取り組み：線で区切った3列。アイコンは、時間帯の色の淡い四角に */
+.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+.agent-safety li { padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+.agent-safety-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--signal-soft); color: var(--signal); }
+.agent-safety-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.agent-safety strong { display: block; margin: 18px 0 8px; font-size: 17px; }
 .agent-safety p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
 /* 料金（暗い面） */
@@ -4284,20 +4291,14 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-top,
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
-  /* スマホ・タブレット：画像は文の下に、画面の幅いっぱいで置き、上を背景に溶かす */
-  .agent-head { display: flex; flex-direction: column; padding-bottom: 0; }
-  .agent-head-grid { max-width: none; }
-  .agent-head-visual {
-    position: relative;
-    top: auto;
-    width: 100%;
-    aspect-ratio: 1112 / 941;
-    max-height: 70vh;
-    margin-top: 24px;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
-  }
   .agent-office-points { grid-template-columns: 1fr; gap: 20px; }
+  .agent-ex { grid-template-columns: 1fr; }
+  /* サービスのページの最初の画面：スマホでは、ロゴ → 画像 → キャッチコピー の順に */
+  .agent-top--head { row-gap: 24px; }
+  .agent-top--head .agent-top-body { display: contents; }
+  .agent-top--head .agent-top-body > * { justify-self: start; }
+  .agent-top--head .agent-logo { order: -2; }
+  .agent-top--head .agent-top-visual { order: -1; }
   .agent-points { grid-template-columns: 1fr; }
   .agent-points li,
   .agent-points li + li { padding: 28px 0 24px; border-left: 0; }
@@ -4308,12 +4309,40 @@ body:has(.rdlg[open]) { overflow: hidden; }
 @media (max-width: 560px) {
   .agent-examples,
   .agent-safety { grid-template-columns: 1fr; }
+  .agent-ex { grid-template-columns: 1fr; padding: 24px 22px 18px; }
+  .agent-ex-faces img { width: 64px; }
   .agent-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .agent-member-name { font-size: 19px; }
-  .agent-terms { grid-template-columns: 1fr; }
-  .agent-terms li { padding: 14px 0 0; }
-  .agent-terms li + li { padding-left: 0; border-left: 0; }
   .agent-logo { width: 260px; }
+}
+
+/* =========================================================
+   スマホのカルーセル（data-carousel）：縦に長くなる一覧を、横にめくる形にする。
+   となりのカードが少し見えるので、めくれることがわかる。下の線は、いまの位置（site.js が動かす）
+   ========================================================= */
+.carousel-bar { display: none; }
+@media (max-width: 760px) {
+  [data-carousel] {
+    display: flex !important;
+    gap: 12px !important;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  [data-carousel]::-webkit-scrollbar { display: none; }
+  [data-carousel] > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .agent-members[data-carousel] > * { flex-basis: 46%; }
+  /* カルーセルにすると、縦に積むための区切り線は要らない */
+  .agent-points[data-carousel] > li,
+  .agent-points[data-carousel] > li + li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-office-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .carousel-bar { display: block; position: relative; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .carousel-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--signal); }
 }
 
 /* =========================================================
