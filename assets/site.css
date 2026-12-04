@@ -4237,10 +4237,33 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-points strong { display: block; margin-bottom: 8px; font-size: 16px; }
 .agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
-/* 実現できること */
-.agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line-strong); }
-.agent-examples li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.7; }
+/* 実現できること：例ごとのカード。右下に、担当のAIエージェント（背景を透かした絵）が並ぶ */
+.agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.agent-ex {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 20px;
+  padding: 28px 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--base) 40%, var(--signal-soft) 140%);
+  overflow: hidden;
+  transition: border-color .3s ease, box-shadow .4s var(--ease);
+}
+.agent-ex:hover { border-color: var(--line-strong); box-shadow: 0 20px 40px -28px rgb(var(--signal-rgb) / 0.45); }
+.agent-ex-text { align-self: start; display: flex; flex-direction: column; gap: 10px; }
 .agent-ex-cat { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
+.agent-ex-title { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.agent-ex-desc { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+.agent-ex-team { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.agent-ex-faces { display: flex; align-items: flex-end; }
+.agent-ex-faces img { width: 76px; height: auto; filter: drop-shadow(0 8px 10px rgb(var(--signal-rgb) / 0.18)); animation: agent-float 4.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.2s); }
+.agent-ex-faces img + img { margin-left: -18px; }
+.agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
+.agent-ex-names { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); white-space: nowrap; }
+@keyframes agent-float { 50% { transform: translateY(-5px); } }
 
 /* 安全への取り組み */
 .agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -4266,6 +4289,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
   .agent-office-points { grid-template-columns: 1fr; gap: 20px; }
+  .agent-ex { grid-template-columns: 1fr; }
   /* サービスのページの最初の画面：スマホでは、ロゴ → 画像 → キャッチコピー の順に */
   .agent-top--head { row-gap: 24px; }
   .agent-top--head .agent-top-body { display: contents; }
@@ -4282,6 +4306,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
 @media (max-width: 560px) {
   .agent-examples,
   .agent-safety { grid-template-columns: 1fr; }
+  .agent-ex { grid-template-columns: 1fr; padding: 24px 22px 18px; }
+  .agent-ex-faces img { width: 64px; }
   .agent-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .agent-member-name { font-size: 19px; }
   .agent-logo { width: 260px; }
