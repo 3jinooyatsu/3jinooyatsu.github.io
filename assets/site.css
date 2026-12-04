@@ -4304,7 +4304,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .chat-table-tools th { font-weight: 500; }
 .chat-tool-list { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .chat-table-tools b { font-family: var(--font); font-weight: 500; color: var(--ink-2); }
-.chat-tools-note { margin-top: 14px; font-size: 10px; line-height: 1.7; color: var(--ink-3); }
+/* 商標の注意書きは、いちばん小さく、薄く */
+.chat-tools-note { margin-top: 12px; font-size: 9px; line-height: 1.6; letter-spacing: 0; color: color-mix(in srgb, var(--ink-3) 75%, transparent); }
 
 /* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
 .agent-office-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
