@@ -4273,7 +4273,6 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-member-name span { font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--ink-3); }
 .agent-member-role { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .agent-member-desc { margin-top: 12px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
-.agent-members-note { margin-top: 40px; }
 
 @media (max-width: 960px) {
   .agent-top,
