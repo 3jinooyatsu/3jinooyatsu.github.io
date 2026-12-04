@@ -654,10 +654,15 @@
 
   // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
   const fits = [...document.querySelectorAll("[data-fit-width]")];
+  // zoom は iPhone の Safari で崩れるので、transform で縮め、縮めた分の高さを下の余白で詰める
+  // 縮めるのは、組んだ幅（スマホでは data-fit-width の幅）が、置き場所より広いときだけ（PC は置き場所の幅に合わせて組むので、縮めない）
   const fitAll = () => fits.forEach((el) => {
-    const want = Number(el.dataset.fitWidth);
     const room = el.parentElement.clientWidth;
-    el.style.zoom = room && room < want ? String(room / want) : "";
+    const natural = el.offsetWidth;
+    const scale = room && natural > room + 1 ? room / natural : 1;
+    el.style.transformOrigin = "0 0";
+    el.style.transform = scale < 1 ? `scale(${scale})` : "";
+    el.style.marginBottom = scale < 1 ? `${-el.offsetHeight * (1 - scale)}px` : "";
   });
   if (fits.length) { fitAll(); window.addEventListener("resize", fitAll); }
 
