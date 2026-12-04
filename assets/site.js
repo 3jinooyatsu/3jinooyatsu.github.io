@@ -652,7 +652,7 @@
     dialObserver.observe(animDial);
   }
 
-  // ---------- お問い合わせ：ご用件（開発・採用・会社）を選ぶと、その専用フォームを開く ----------
+  // ---------- お問い合わせ：ご用件（AIエージェント・開発・採用・会社）を選ぶと、その専用フォームを開く ----------
   const contactPick = document.querySelector("[data-contact-pick]");
   if (contactPick) {
     const cards = [...contactPick.querySelectorAll("[data-contact-to]")];
@@ -687,7 +687,7 @@
         const input = value && form.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`);
         if (input) input.checked = true;
       };
-      if (type === "development") check("kind", params.get("kind"));
+      if (type === "agent" || type === "development") check("kind", params.get("kind"));
       if (type === "company") check("topic", params.get("topic") || legacyTopic);
       if (type === "recruit") {
         const role = params.get("role");

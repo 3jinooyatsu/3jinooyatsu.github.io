@@ -2605,7 +2605,7 @@ a.news-card:hover .news-card-visual--product img { transform: translate(-50%, -6
 }
 .cpick-title { font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; line-height: 1.5; }
 .cpick-note { font-size: 14px; color: var(--ink-2); }
-.cpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); scroll-margin-top: 16px; }
+.cpick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); scroll-margin-top: 16px; }
 .cpick-card {
   position: relative;
   display: flex;
@@ -2634,7 +2634,7 @@ a.news-card:hover .news-card-visual--product img { transform: translate(-50%, -6
   text-transform: uppercase;
   color: var(--signal);
 }
-.cpick-name { margin-top: 8px; font-size: clamp(19px, 1.8vw, 23px); font-weight: 700; line-height: 1.5; }
+.cpick-name { margin-top: 8px; font-size: clamp(16px, 1.45vw, 19px); font-weight: 700; line-height: 1.5; }
 .cpick-name small { display: none; }
 .cpick-text { margin: 10px 0 24px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
 .cpick-tag {
@@ -2679,6 +2679,9 @@ a.news-card:hover .news-card-visual--product img { transform: translate(-50%, -6
 .cpick.is-picked .cpick-text,
 .cpick.is-picked .cpick-tag { display: none; }
 .cpick.is-picked .cpick-name { margin: 0; font-size: 15px; line-height: 1.4; }
+/* 4つ並ぶと長い名前が折れるので、選んだあとは短い呼び名（small）を出す */
+.cpick.is-picked .cpick-name > span { display: none; }
+.cpick.is-picked .cpick-name small { display: block; font-size: inherit; }
 .cpick.is-picked .cpick-arrow { position: static; flex: none; width: 32px; height: 32px; margin-left: auto; }
 .cpick.is-picked .cpick-arrow svg { width: 14px; height: 14px; }
 .cpick-card[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -2961,6 +2964,9 @@ button.btn { border: 0; cursor: pointer; }
 .cform [data-when]:not([hidden]) { animation: cwhen-in .45s var(--ease) both; }
 @keyframes cwhen-in { from { opacity: 0; transform: translateY(-6px); } }
 
+@media (min-width: 861px) and (max-width: 1099px) {
+  .cpick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .cform-grid { grid-template-columns: 1fr; }
   .cform { border-radius: 20px; }
@@ -2984,8 +2990,8 @@ button.btn { border: 0; cursor: pointer; }
   .cpick-tag { display: none; }
   .cpick-arrow { position: static; grid-column: 3; grid-row: 1 / span 3; width: 36px; height: 36px; }
 
-  /* 選んだあとは、3つ並びの切り替えに */
-  .cpick.is-picked { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  /* 選んだあとは、2つずつ並べた切り替えに */
+  .cpick.is-picked { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .cpick.is-picked .cpick-card {
     display: flex;
     flex-direction: column;
@@ -4177,18 +4183,26 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-price small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
 .agent-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
 
-/* ページの見出し：左に言葉、右に画像 */
-.agent-head-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: clamp(32px, 4vw, 64px);
-  align-items: center;
+/* ページの見出し：言葉は左に。画像は右の端まで広げ、左と下を背景に溶かす（カードに入れて置かない） */
+.agent-head { isolation: isolate; padding-bottom: clamp(64px, 7vw, 104px); }
+.agent-head-grid { position: relative; z-index: 1; max-width: 600px; }
+.agent-head-visual {
+  position: absolute;
+  z-index: 0;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  width: min(56vw, 940px);
+  margin: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to top, transparent 0%, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to top, transparent 0%, #000 22%);
+  mask-composite: intersect;
 }
+.agent-head-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .agent-head .agent-logo { margin-bottom: 32px; }
 .agent-head .ph-kicker { flex-wrap: wrap; row-gap: 6px; white-space: nowrap; }
 .agent-catch { font-size: clamp(32px, 4.6vw, 64px); }
-.agent-head-visual { margin: 0; overflow: hidden; border-radius: 24px; }
-.agent-head-visual img { width: 100%; height: auto; }
 .agent-terms { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top-color: var(--line); }
 .agent-terms li { padding-right: 28px; font-size: 18px; }
 .agent-terms li + li { padding-left: 28px; border-left-color: var(--line); }
@@ -4227,6 +4241,15 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-guard-list li::before { color: var(--signal); }
 .agent-note { font-size: 13px; line-height: 1.9; color: var(--ink-3); }
 
+/* ピクセルオフィス：ドット絵は、ぼかさずに拡大する */
+.agent-office { margin: 0; }
+.agent-office img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; image-rendering: pixelated; box-shadow: 0 24px 60px -32px rgb(var(--signal-rgb) / 0.35); }
+.agent-office figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+.agent-office-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 40px; }
+.agent-office-points li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+.agent-office-points strong { display: block; margin-bottom: 8px; font-size: 16px; }
+.agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+
 /* 実現できること */
 .agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line-strong); }
 .agent-examples li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.7; }
@@ -4246,7 +4269,6 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-members { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
 .agent-member img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
 .agent-member-team { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
-.agent-member-soon { padding: 2px 8px; border-radius: 99px; background: var(--signal-soft); font-size: 11px; letter-spacing: 0.04em; }
 .agent-member-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 22px; font-weight: 700; }
 .agent-member-name span { font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--ink-3); }
 .agent-member-role { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
@@ -4255,9 +4277,22 @@ body:has(.rdlg[open]) { overflow: hidden; }
 
 @media (max-width: 960px) {
   .agent-top,
-  .agent-head-grid,
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
+  /* スマホ・タブレット：画像は文の下に、画面の幅いっぱいで置き、上を背景に溶かす */
+  .agent-head { display: flex; flex-direction: column; padding-bottom: 0; }
+  .agent-head-grid { max-width: none; }
+  .agent-head-visual {
+    position: relative;
+    top: auto;
+    width: 100%;
+    aspect-ratio: 1112 / 941;
+    max-height: 70vh;
+    margin-top: 24px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  }
+  .agent-office-points { grid-template-columns: 1fr; gap: 20px; }
   .agent-points { grid-template-columns: 1fr; }
   .agent-points li,
   .agent-points li + li { padding: 28px 0 24px; border-left: 0; }

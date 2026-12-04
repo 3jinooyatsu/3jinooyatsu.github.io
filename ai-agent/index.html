@@ -34,6 +34,7 @@
       </a>
       <nav class="gh-nav" id="gh-nav" aria-label="メイン">
         <a href="../about/">About</a>
+        <a href="./" aria-current="page">AI Agent</a>
         <a href="../products/">Products</a>
         <a href="../development/">Development</a>
         <a href="../news.html">News</a>
@@ -69,15 +70,15 @@
               <li><span>セキュリティ対策</span>どのプランにも</li>
             </ul>
             <div class="dhero-actions">
-              <a href="../contact/" class="btn btn--primary">相談してみる<span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a href="../contact/?type=agent" class="btn btn--primary">相談してみる<span class="btn-arrow" aria-hidden="true">→</span></a>
               <a href="#members" class="link-arrow">社内で働くAIエージェント<span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure class="agent-head-visual">
-            <img src="img/office.jpg" alt="湘南のオフィスで、丸いキャラクターのAIエージェントたちが、それぞれの仕事をしている様子" width="1600" height="900" />
-          </figure>
         </div>
       </div>
+      <figure class="agent-head-visual">
+        <img src="img/hero.jpg" alt="海の見えるオフィスで、丸いキャラクターのAIエージェントたちが、それぞれの仕事をしている様子" width="1112" height="941" />
+      </figure>
     </section>
 
     <!-- ========== 01 Features ========== -->
@@ -120,8 +121,35 @@
       </div>
     </section>
 
-    <!-- ========== 02 Examples ========== -->
-    <section class="sec sec--tint" aria-labelledby="examples-title">
+    <!-- ========== 02 Office ========== -->
+    <section class="sec sec--tint" id="office" aria-labelledby="office-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--split" data-reveal>
+          <div>
+            <span class="sec-index" aria-hidden="true"></span>
+            <h2 class="sec-title" id="office-title">Pixel Office</h2>
+            <p class="sec-ja">働く様子が見える、ピクセルのオフィス</p>
+          </div>
+          <div class="sec-head-side">
+            <p class="sec-desc">AIエージェントがいま何をしているかが、ドット絵のオフィスに、リアルタイムで映ります。<br />あなたの会社のAIエージェントにも、専用のオフィスをご用意します。</p>
+          </div>
+        </header>
+
+        <figure class="agent-office" data-reveal>
+          <img src="img/pixel-office.png" alt="ドット絵のオフィス。窓から海が見え、広報、開発、総務の島で、AIエージェントたちがそれぞれの机で働いている。吹き出しに「確認しています」「下書きを書いています」など" width="1572" height="882" loading="lazy" />
+          <figcaption>3時のおやつのオフィス（掲載用に、吹き出しの文面を変えています）</figcaption>
+        </figure>
+
+        <ul class="agent-office-points" data-reveal>
+          <li><strong>いまの様子を、リアルタイムで</strong><p>作業中、返事待ち、休憩中。仕事を渡すときは、相手の机まで歩いて届けます。</p></li>
+          <li><strong>机を押して、話しかける</strong><p>オフィスから、そのまま頼みごとができます。やり取りは、いつものチャットにも残ります。</p></li>
+          <li><strong>育っていく様子が見える</strong><p>覚えたことが増えると、机の資料が増えていきます。今月の目標は、ホワイトボードに。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 03 Examples ========== -->
+    <section class="sec" aria-labelledby="examples-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
           <div>
@@ -145,8 +173,8 @@
       </div>
     </section>
 
-    <!-- ========== 03 Security ========== -->
-    <section class="sec" aria-labelledby="security-title">
+    <!-- ========== 04 Security ========== -->
+    <section class="sec sec--tint" aria-labelledby="security-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <span class="sec-index" aria-hidden="true"></span>
@@ -183,7 +211,7 @@
       </div>
     </section>
 
-    <!-- ========== 04 Pricing ========== -->
+    <!-- ========== 05 Pricing ========== -->
     <section class="sec sec--dark" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -204,12 +232,12 @@
           <li>セキュリティ対策エージェント</li>
         </ul>
         <div class="dev-cta" data-reveal>
-          <a href="../contact/" class="btn btn--light">相談してみる<span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a href="../contact/?type=agent" class="btn btn--light">相談してみる<span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ========== 05 Members ========== -->
+    <!-- ========== 06 Members ========== -->
     <section class="sec" id="members" aria-labelledby="members-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -296,7 +324,7 @@
           </li>
           <li class="agent-member" data-reveal style="--d: 120ms">
             <img src="img/members/okaki.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">セキュリティ<span class="agent-member-soon">準備中</span></p>
+            <p class="agent-member-team">セキュリティ</p>
             <h3 class="agent-member-name">おかき<span lang="en">Okaki</span></h3>
             <p class="agent-member-role">セキュリティ対策</p>
             <p class="agent-member-desc">社内の使い方に目を配り、届いたアラートのメールを、わかりやすく伝えます。</p>
@@ -308,7 +336,7 @@
 
     <!-- ========== Contact ========== -->
     <section class="contact" aria-labelledby="contact-title">
-      <a href="../contact/" class="contact-link">
+      <a href="../contact/?type=agent" class="contact-link">
         <div class="wrap contact-inner">
           <p class="contact-label">お問い合わせ</p>
           <h2 class="contact-title" id="contact-title">Contact<span class="contact-arrow" aria-hidden="true">→</span></h2>
@@ -331,6 +359,7 @@
           <nav aria-label="フッター：会社">
             <p class="gf-head">Company</p>
             <a href="../about/">About</a>
+            <a href="./" aria-current="page">AI Agent</a>
             <a href="../development/">Development</a>
             <a href="../news.html">News</a>
             <a href="../recruit/">Recruit</a>

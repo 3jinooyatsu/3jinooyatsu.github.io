@@ -34,6 +34,7 @@
       </a>
       <nav class="gh-nav" id="gh-nav" aria-label="メイン">
         <a href="../about/">About</a>
+        <a href="../ai-agent/">AI Agent</a>
         <a href="../products/">Products</a>
         <a href="../development/">Development</a>
         <a href="../news.html">News</a>
@@ -68,6 +69,14 @@
         </div>
 
         <nav class="cpick" aria-label="お問い合わせの種類" data-contact-pick data-reveal>
+          <a class="cpick-card" href="?type=agent" data-contact-to="agent" aria-controls="panel-agent">
+            <span class="cpick-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 20c3-6 6-9 10-9s6 5 9 5" pathLength="1" /><circle cx="25" cy="10" r="3" pathLength="1" /><path d="M8 25h16" pathLength="1" /></svg></span>
+            <span class="cpick-en">AI Agent</span>
+            <b class="cpick-name"><span>AIエージェントのご相談</span><small>AIエージェント</small></b>
+            <span class="cpick-text">任せてみたい仕事がある方へ。セキュリティ対策だけのご相談も。</span>
+            <span class="cpick-tag">月額9,800円〜</span>
+            <span class="cpick-arrow" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" /></svg></span>
+          </a>
           <a class="cpick-card" href="?type=development" data-contact-to="development" aria-controls="panel-development">
             <span class="cpick-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3" pathLength="1" /><path d="M4 11h24" pathLength="1" /><path d="M13 15l-3 3 3 3M19 15l3 3-3 3" pathLength="1" /></svg></span>
             <span class="cpick-en">Development</span>
@@ -93,6 +102,109 @@
             <span class="cpick-arrow" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" /></svg></span>
           </a>
         </nav>
+
+        <!-- ---------- 00 AIエージェントのご相談 ---------- -->
+        <div class="cpanel" id="panel-agent" hidden>
+          <aside class="cpanel-aside">
+            <p class="cpanel-en">AI Agent</p>
+            <h2 class="cpanel-title">任せてみたい仕事を、<br />聞かせてください。</h2>
+            <p class="cpanel-text">まだ何を任せるか決まっていなくても大丈夫です。いまの仕事の進め方をうかがって、AIエージェントで実現できることを一緒に考えます。</p>
+            <dl class="cpanel-facts">
+              <div><dt>月額</dt><dd><span class="nobr">9,800<small>円〜</small></span></dd></div>
+              <div><dt>専用システム</dt><dd>月額に<small>含む</small></dd></div>
+            </dl>
+            <ol class="cp-topics">
+              <li><span>01</span>フォームを送信<small>わかる範囲で大丈夫です</small></li>
+              <li><span>02</span>1〜2営業日以内にご連絡<small>担当からメールでご連絡します</small></li>
+              <li><span>03</span>ヒアリング<small>オンラインで、いまの仕事の進め方をうかがいます</small></li>
+              <li><span>04</span>ご提案・お見積り<small>実現できることと、月額をご案内します</small></li>
+            </ol>
+            <a class="link-arrow cpanel-more" href="../ai-agent/">おやつAIエージェントを見る<span aria-hidden="true">→</span></a>
+          </aside>
+
+          <form class="cform" data-contact-form data-form-type="agent" data-subject="【AIエージェントのご相談】" data-to="info@3jino-oyatsu.com" novalidate>
+            <p class="cform-step"><span>01</span>ご相談の内容</p>
+            <fieldset class="cform-row" data-mail-label="ご相談の内容" data-subject-part>
+              <legend class="cform-label">ご相談の内容 <span class="req">必須</span></legend>
+              <div class="chips">
+                <label class="chip-radio"><input type="radio" name="kind" value="agent" data-label="AIエージェントを導入したい" required /><span>AIエージェントを導入したい</span></label>
+                <label class="chip-radio"><input type="radio" name="kind" value="security" data-label="セキュリティ対策エージェントだけ" /><span>セキュリティ対策エージェントだけ</span></label>
+                <label class="chip-radio"><input type="radio" name="kind" value="listen" data-label="まずは話を聞きたい" /><span>まずは話を聞きたい</span></label>
+              </div>
+            </fieldset>
+
+            <div class="cform-row">
+              <label class="cform-label" for="ca-message">任せてみたい仕事・いまの課題 <span class="req">必須</span></label>
+              <textarea id="ca-message" name="message" rows="7" required data-mail-label="任せてみたい仕事・いまの課題" placeholder="例：問い合わせのメールの返事に、毎日1時間かかっている。下書きまで任せられたら助かる。"></textarea>
+            </div>
+
+            <div class="cform-grid">
+              <div class="cform-row">
+                <label class="cform-label" for="ca-business">業種・事業の内容 <span class="opt">任意</span></label>
+                <input id="ca-business" name="business" type="text" data-mail-label="業種・事業の内容" placeholder="例：工務店" />
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-size">従業員数 <span class="opt">任意</span></label>
+                <select id="ca-size" name="size" data-mail-label="従業員数"><option value="">選択してください</option><option>1人（個人事業主）</option><option>2〜5人</option><option>6〜10人</option><option>11〜30人</option><option>31人以上</option></select>
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-tools">いま使っているツール <span class="opt">任意</span></label>
+                <input id="ca-tools" name="tools" type="text" data-mail-label="いま使っているツール" placeholder="例：Gmail、スプレッドシート、LINE WORKS" />
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-timing">ご希望の時期 <span class="opt">任意</span></label>
+                <select id="ca-timing" name="timing" data-mail-label="ご希望の時期"><option>未定</option><option>できるだけ早く</option><option>1〜3ヶ月以内</option><option>3〜6ヶ月以内</option><option>6ヶ月以上先</option></select>
+              </div>
+            </div>
+
+            <p class="cform-step"><span>02</span>ご連絡先</p>
+            <div class="cform-grid">
+              <div class="cform-row">
+                <label class="cform-label" for="ca-company">会社名・団体名 <span class="opt">任意</span></label>
+                <input id="ca-company" name="company" type="text" autocomplete="organization" data-mail-label="会社名・団体名" />
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-name">お名前 <span class="req">必須</span></label>
+                <input id="ca-name" name="name" type="text" required autocomplete="name" data-mail-label="お名前" />
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-email">メールアドレス <span class="req">必須</span></label>
+                <input id="ca-email" name="email" type="email" required autocomplete="email" data-mail-label="メールアドレス" />
+              </div>
+              <div class="cform-row">
+                <label class="cform-label" for="ca-phone">電話番号 <span class="opt">任意</span></label>
+                <input id="ca-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-mail-label="電話番号" />
+              </div>
+            </div>
+
+            <fieldset class="cform-row" data-mail-label="ご希望の連絡方法">
+              <legend class="cform-label">ご希望の連絡方法 <span class="opt">任意</span></legend>
+              <div class="chips">
+                <label class="chip-radio"><input type="radio" name="reply" value="mail" data-label="メール" checked /><span>メール</span></label>
+                <label class="chip-radio"><input type="radio" name="reply" value="phone" data-label="電話" /><span>電話</span></label>
+                <label class="chip-radio"><input type="radio" name="reply" value="online" data-label="オンラインで打ち合わせ" /><span>オンラインで打ち合わせ</span></label>
+              </div>
+            </fieldset>
+
+            <label class="agree">
+              <input type="checkbox" name="agree" required />
+              <span><a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span>
+            </label>
+
+            <div class="cform-actions">
+              <button type="submit" class="btn btn--primary btn--lg">相談する<span class="btn-arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="cform-status" data-form-status role="status" aria-live="polite"></p>
+
+            <div class="cform-done" data-form-done tabindex="-1" hidden>
+              <span class="cform-done-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" pathLength="1" /><path d="M18 28.5l7 7 13-14" pathLength="1" /></svg></span>
+              <p class="cform-done-en">Thank you</p>
+              <h3 class="cform-done-title">ご相談を受け付けました。</h3>
+              <p class="cform-done-text">内容を拝見のうえ、<span class="nobr">1〜2営業日</span>以内に担当からメールでご連絡します。</p>
+              <p class="cform-done-note">数日たっても連絡がない場合は、迷惑メールフォルダもご確認のうえ、<a href="mailto:info@3jino-oyatsu.com">info@3jino-oyatsu.com</a> までお知らせください。</p>
+            </div>
+          </form>
+        </div>
 
         <!-- ---------- 01 開発のご相談・お見積り ---------- -->
         <div class="cpanel" id="panel-development" hidden>
@@ -318,7 +430,7 @@
           <aside class="cpanel-aside">
             <p class="cpanel-en">Company</p>
             <h2 class="cpanel-title">プロダクトのこと、<br />取材や協業の<br />ご相談など。</h2>
-            <p class="cpanel-text">開発のご依頼と採用以外のご用件は、こちらからお送りください。内容を拝見のうえ、<span class="nobr">1〜2営業日</span>を目安にご返信します。</p>
+            <p class="cpanel-text">AIエージェント・開発のご相談と採用以外のご用件は、こちらからお送りください。内容を拝見のうえ、<span class="nobr">1〜2営業日</span>を目安にご返信します。</p>
             <ul class="cpanel-elsewhere">
               <li>開発のご依頼・お見積りは<a href="?type=development" data-contact-to="development">開発のご相談フォーム<span aria-hidden="true">→</span></a></li>
               <li>ご応募・面談のお申し込みは<a href="?type=recruit" data-contact-to="recruit">採用フォーム<span aria-hidden="true">→</span></a></li>
@@ -430,6 +542,7 @@
           <nav aria-label="フッター：会社">
             <p class="gf-head">Company</p>
             <a href="../about/">About</a>
+            <a href="../ai-agent/">AI Agent</a>
             <a href="../development/">Development</a>
             <a href="../news.html">News</a>
             <a href="../recruit/">Recruit</a>
