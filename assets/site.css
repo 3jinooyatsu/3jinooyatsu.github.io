@@ -214,6 +214,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .br-pc { display: inline; }
 @media (max-width: 767px) { .br-pc { display: none; } }
+/* スマホでだけ改行する（.br-pc の逆） */
+.br-sp { display: none; }
+@media (max-width: 767px) { .br-sp { display: inline; } }
 /* 途中で折り返すと読めなくなるもの（「2,980円〜」「1〜2営業日」のような数字と単位）だけに使う */
 .nobr { white-space: nowrap; }
 
