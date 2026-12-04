@@ -4238,6 +4238,44 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-live { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--base); color: var(--ink); font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
 .agent-office-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: office-live 1.6s ease-in-out infinite; }
 @keyframes office-live { 50% { opacity: 0.3; } }
+/* チャット：左に、チャットでのやり取りのイメージ（HTML で描いた絵）。右に、3つの説明と、対応しているツール */
+.chat-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.chat-mock { margin: 0; }
+.chat-mock figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+.chat-window {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--base);
+  box-shadow: 0 30px 60px -36px rgb(var(--signal-rgb) / 0.4);
+}
+.chat-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--fill); }
+.chat-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.chat-bar span { margin-left: 10px; font-size: 14px; font-weight: 700; }
+.chat-msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 10px 20px; }
+.chat-msg:first-of-type { padding-top: 18px; }
+.chat-av { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: var(--signal-soft); }
+.chat-av--you { display: grid; place-items: center; font-size: 15px; font-weight: 700; color: var(--base); background: var(--ink-2); }
+.chat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; }
+.chat-role { font-size: 11px; color: var(--ink-3); }
+.chat-head time { font-size: 11px; color: var(--ink-3); }
+.chat-text { margin-top: 2px; font-size: 14px; line-height: 1.75; color: var(--ink); }
+.chat-at { padding: 0 3px; border-radius: 4px; background: var(--signal-soft); color: var(--signal); }
+.chat-react { margin-top: 6px; }
+.chat-react span { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; background: var(--fill); }
+.chat-input { margin: 8px 16px 16px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 13px; color: var(--ink-3); }
+.chat-points { display: grid; }
+.chat-points li { padding: 20px 0; border-top: 1px solid var(--line-strong); }
+.chat-points strong { display: block; margin-bottom: 6px; font-size: 16px; }
+.chat-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+.chat-tools { margin-top: 28px; }
+.chat-tools-label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-3); }
+.chat-tools-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.chat-tools-list li { display: grid; place-items: center; height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--base); }
+/* 公式のロゴの画像（img）を入れたら、名前の文字の代わりに出す */
+.chat-tools-list img { max-width: 100%; max-height: 30px; width: auto; height: auto; }
+.chat-tool-name { font-family: var(--font); font-size: clamp(12px, 1.2vw, 15px); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+
 /* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
 .agent-office-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
 .agent-office-points { display: grid; }
@@ -4331,6 +4369,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
   .agent-office-grid { grid-template-columns: 1fr; row-gap: 28px; }
+  .chat-grid { grid-template-columns: 1fr; }
   .agent-ex { grid-template-columns: 1fr; }
   /* サービスのページの最初の画面：スマホでは、ロゴ → 画像 → キャッチコピー の順に */
   .agent-top--head { row-gap: 24px; }
@@ -4381,6 +4420,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   /* 高さをそろえたカードでも、余った高さを絵と見出しのあいだに広げない */
   /* スマホのカードでは、オフィスの一場面を、横長でカードの幅いっぱいに出す（右に余白を残さない） */
   .agent-office-points[data-carousel] .agent-office-thumb img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .chat-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li { grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
   .agent-safety[data-carousel] > li { padding: 24px 22px; border-radius: 18px; }

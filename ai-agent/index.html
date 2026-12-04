@@ -114,7 +114,92 @@
       </div>
     </section>
 
-    <!-- ========== 02 Office ========== -->
+    <!-- ========== 02 Chat ========== -->
+    <section class="sec" id="chat" aria-labelledby="chat-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--split" data-reveal>
+          <div>
+            <span class="sec-index" aria-hidden="true"></span>
+            <h2 class="sec-title" id="chat-title">Chat</h2>
+            <p class="sec-ja">いつものチャットで、社員のように</p>
+          </div>
+          <div class="sec-head-side">
+            <p class="sec-desc">AIエージェントとは、社員と同じように、いつものチャットでやり取りします。<br />名前を呼んで頼み、相談して、直してもらい、OK を出す。新しい画面を覚える必要はありません。</p>
+          </div>
+        </header>
+
+        <div class="chat-grid">
+          <figure class="chat-mock" data-reveal>
+            <div class="chat-window" role="img" aria-label="チャットでのやり取りのイメージ。代表が編集長のもなかに記事を頼み、もなかが案を出し、校閲のもちが確かめ、代表が OK を出している">
+              <div class="chat-bar"><i></i><i></i><i></i><span># 広報-記事</span></div>
+              <div class="chat-msg">
+                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:02</time></p>
+                  <p class="chat-text"><span class="chat-at">@もなか</span> 小さな会社のAIの使い方で、記事を1本お願いできる？</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もなか</b><span class="chat-role">編集長</span><time>10:02</time></p>
+                  <p class="chat-text">承知しました！読者は、はじめてAIを使う社長さんでよいですか？構成の案を3つ出しますね。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:05</time></p>
+                  <p class="chat-text">2つ目の案でお願い！</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もなか</b><span class="chat-role">編集長</span><time>10:31</time></p>
+                  <p class="chat-text">下書きができました。いま、校閲のもちが数字と名前を確かめています。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/mochi.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もち</b><span class="chat-role">校閲</span><time>10:34</time></p>
+                  <p class="chat-text">確かめました。直したほうがよいところが、2か所あります。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:40</time></p>
+                  <p class="chat-text">OK</p>
+                  <p class="chat-react" aria-hidden="true"><span>👍 2</span></p>
+                </div>
+              </div>
+              <div class="chat-input">メッセージを送る</div>
+            </div>
+            <figcaption>Slack でのやり取りのイメージ（3時のおやつの社内の使い方をもとに作っています）</figcaption>
+          </figure>
+
+          <div class="chat-side">
+            <ul class="chat-points" data-reveal data-carousel>
+              <li><strong>名前を呼んで、頼む</strong><p>「@もなか」のように名前を呼ぶと、担当のAIエージェントが返事をします。</p></li>
+              <li><strong>1つの仕事は、1つのスレッドで</strong><p>相談から仕上げまで同じスレッドで進むので、あとから経緯を追えます。</p></li>
+              <li><strong>「OK」のひとことで進む</strong><p>ボタンを探さなくても、「OK」や「ここを直して」の返事で、次に進みます。</p></li>
+            </ul>
+            <div class="chat-tools" data-reveal>
+              <p class="chat-tools-label">対応しているチャットツール</p>
+              <ul class="chat-tools-list">
+                <li data-tool="slack"><span class="chat-tool-name">Slack</span></li>
+                <li data-tool="chatwork"><span class="chat-tool-name">Chatwork</span></li>
+                <li data-tool="lineworks"><span class="chat-tool-name">LINE WORKS</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 Office ========== -->
     <section class="sec sec--tint" id="office" aria-labelledby="office-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -143,7 +228,7 @@
       </div>
     </section>
 
-    <!-- ========== 03 Examples ========== -->
+    <!-- ========== 04 Examples ========== -->
     <section class="sec" aria-labelledby="examples-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -250,7 +335,7 @@
       </div>
     </section>
 
-    <!-- ========== 04 Security ========== -->
+    <!-- ========== 05 Security ========== -->
     <section class="sec agent-sec-brand" aria-labelledby="security-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -300,7 +385,7 @@
       </div>
     </section>
 
-    <!-- ========== 05 Pricing ========== -->
+    <!-- ========== 06 Pricing ========== -->
     <section class="sec sec--dark" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -326,7 +411,7 @@
       </div>
     </section>
 
-    <!-- ========== 06 Members ========== -->
+    <!-- ========== 07 Members ========== -->
     <section class="sec" id="members" aria-labelledby="members-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
