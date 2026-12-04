@@ -652,7 +652,50 @@
     dialObserver.observe(animDial);
   }
 
-  // ---------- お問い合わせ：ご用件（開発・採用・会社）を選ぶと、その専用フォームを開く ----------
+  // ---------- AI Agent：ピクセルオフィスの、いまの様子を埋め込む ----------
+  // 公開用の見るだけのオフィス（オフィスの側が、外に出してよいものだけを返す）。見える位置まで来たら、つながるかを確かめ、
+  // つながったときだけ写真と入れかえる（つながらないときは、写真のまま）
+  const officeFig = document.querySelector("[data-office-live]");
+  if (officeFig && "IntersectionObserver" in window) {
+    const base = officeFig.dataset.officeLive;
+    const swap = async () => {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch(`${base}/api/live`, { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok || !(await res.json()).live) return;
+        const wrap = document.createElement("div");
+        wrap.className = "agent-office-frame";
+        const frame = document.createElement("iframe");
+        frame.src = `${base}/live`;
+        frame.title = "3時のおやつのオフィスの、いまの様子";
+        frame.referrerPolicy = "no-referrer";
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        const badge = document.createElement("span");
+        badge.className = "agent-office-live";
+        badge.innerHTML = '<i aria-hidden="true"></i>LIVE';
+        wrap.append(frame, badge);
+        frame.addEventListener("load", () => {
+          officeFig.querySelector("img")?.replaceWith(wrap);
+          const cap = officeFig.querySelector("[data-office-caption]");
+          if (cap) cap.textContent = "いまの3時のおやつのオフィス（リアルタイム。吹き出しは、掲載用の言葉に変えています）";
+        }, { once: true });
+        // 読み込むあいだは、見えない場所に置いておく（読み込めたら、写真と入れかえる）
+        wrap.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;opacity:0";
+        officeFig.append(wrap);
+        frame.addEventListener("load", () => { wrap.style.cssText = ""; }, { once: true });
+      } catch (e) { /* つながらないときは、写真のまま */ }
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      swap();
+    }, { rootMargin: "400px 0px" });
+    io.observe(officeFig);
+  }
+
+  // ---------- お問い合わせ：ご用件（AIエージェント・開発・採用・会社）を選ぶと、その専用フォームを開く ----------
   const contactPick = document.querySelector("[data-contact-pick]");
   if (contactPick) {
     const cards = [...contactPick.querySelectorAll("[data-contact-to]")];
@@ -687,7 +730,7 @@
         const input = value && form.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`);
         if (input) input.checked = true;
       };
-      if (type === "development") check("kind", params.get("kind"));
+      if (type === "agent" || type === "development") check("kind", params.get("kind"));
       if (type === "company") check("topic", params.get("topic") || legacyTopic);
       if (type === "recruit") {
         const role = params.get("role");

@@ -17,6 +17,7 @@ const TIME_ZONE = "Asia/Tokyo";
 
 // サイトのフォーム（data-form-type）→ 記録するシート名と、通知での呼び名
 const FORMS = {
+  agent: { sheet: "AIエージェントのご相談", label: "AIエージェントのご相談" },
   development: { sheet: "開発のご相談", label: "開発のご相談" },
   recruit: { sheet: "採用", label: "採用への応募・面談" },
   company: { sheet: "会社へのお問い合わせ", label: "会社へのお問い合わせ" },
