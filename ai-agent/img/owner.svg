@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- 代表のアイコン（チャットのイメージで使う、人のイラスト） -->
+  <rect width="80" height="80" rx="18" fill="#E8EEFF" />
+  <!-- 体（紺のシャツに、白いえり） -->
+  <path d="M14 80c0-15 11.6-25 26-25s26 10 26 25z" fill="#2B3A67" />
+  <path d="M31 56l9 10 9-10-9-3z" fill="#FFFFFF" />
+  <!-- 首と顔 -->
+  <rect x="35" y="44" width="10" height="12" rx="4" fill="#E9B98F" />
+  <ellipse cx="40" cy="35" rx="14" ry="15.5" fill="#F3CDA6" />
+  <ellipse cx="26.5" cy="37" rx="3" ry="4" fill="#F3CDA6" />
+  <ellipse cx="53.5" cy="37" rx="3" ry="4" fill="#F3CDA6" />
+  <!-- 髪 -->
+  <path d="M25.5 33c-1-11 6.5-18 14.5-18 9.5 0 16 7 14.5 18-3-6-9-8.5-15-8.5-5.5 0-10.5 2.6-14 8.5z" fill="#2E2A2A" />
+  <!-- 目と口 -->
+  <ellipse cx="34.5" cy="36.5" rx="1.8" ry="2.2" fill="#2E2A2A" />
+  <ellipse cx="45.5" cy="36.5" rx="1.8" ry="2.2" fill="#2E2A2A" />
+  <path d="M36 43.5c2.4 2 5.6 2 8 0" stroke="#B9754F" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  <ellipse cx="31" cy="41.5" rx="2.6" ry="1.6" fill="#F2A7A0" opacity=".55" />
+  <ellipse cx="49" cy="41.5" rx="2.6" ry="1.6" fill="#F2A7A0" opacity=".55" />
+</svg>

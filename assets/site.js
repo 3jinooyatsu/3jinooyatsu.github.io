@@ -652,6 +652,15 @@
     dialObserver.observe(animDial);
   }
 
+  // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
+  const fits = [...document.querySelectorAll("[data-fit-width]")];
+  const fitAll = () => fits.forEach((el) => {
+    const want = Number(el.dataset.fitWidth);
+    const room = el.parentElement.clientWidth;
+    el.style.zoom = room && room < want ? String(room / want) : "";
+  });
+  if (fits.length) { fitAll(); window.addEventListener("resize", fitAll); }
+
   // ---------- スマホのカルーセル（data-carousel）：いまどこを見ているかを、下の線で示す ----------
   document.querySelectorAll("[data-carousel]").forEach((list) => {
     const bar = document.createElement("div");

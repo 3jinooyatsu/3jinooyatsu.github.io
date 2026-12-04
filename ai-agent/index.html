@@ -114,7 +114,108 @@
       </div>
     </section>
 
-    <!-- ========== 02 Office ========== -->
+    <!-- ========== 02 Chat ========== -->
+    <section class="sec" id="chat" aria-labelledby="chat-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--split" data-reveal>
+          <div>
+            <span class="sec-index" aria-hidden="true"></span>
+            <h2 class="sec-title" id="chat-title">Chat</h2>
+            <p class="sec-ja">いつものチャットで、社員のように</p>
+          </div>
+          <div class="sec-head-side">
+            <p class="sec-desc">AIエージェントとは、社員と同じように、いつものチャットでやり取りします。<br />名前を呼んで頼み、相談して、直してもらい、OK を出す。新しい画面を覚える必要はありません。</p>
+          </div>
+        </header>
+
+        <div class="chat-grid">
+          <figure class="chat-mock" data-reveal>
+            <div class="chat-window" data-fit-width="720" role="img" aria-label="チャットでのやり取りのイメージ。代表が編集長のもなかに記事を頼み、もなかが案を出し、校閲のもちが確かめ、代表が OK を出している">
+              <div class="chat-bar"><i></i><i></i><i></i><span>3時のおやつ</span></div>
+              <div class="chat-app">
+                <div class="chat-nav">
+                  <p class="chat-nav-head">チャンネル</p>
+                  <span># 全社-おやつ会</span>
+                  <span class="is-on"># 広報-記事</span>
+                  <span># 広報-sns</span>
+                  <span># 開発</span>
+                  <span># 全社-経理</span>
+                  <p class="chat-nav-head">AIエージェント</p>
+                  <span class="chat-nav-dm"><img src="img/agents/monaka.png" alt="" width="180" height="180" />もなか</span>
+                  <span class="chat-nav-dm"><img src="img/agents/mochi.png" alt="" width="180" height="180" />もち</span>
+                  <span class="chat-nav-dm"><img src="img/agents/kinako.png" alt="" width="180" height="180" />きなこ</span>
+                </div>
+                <div class="chat-main">
+                  <p class="chat-channel"># 広報-記事<small>記事を、会話で作る</small></p>
+              <div class="chat-msg">
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:02</time></p>
+                  <p class="chat-text"><span class="chat-at">@もなか</span> 小さな会社のAIの使い方で、記事を1本お願いできる？</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もなか</b><span class="chat-badge">AI</span><span class="chat-role">編集長</span><time>10:02</time></p>
+                  <p class="chat-text">承知しました！読者は、はじめてAIを使う社長さんでよいですか？構成の案を3つ出しますね。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:05</time></p>
+                  <p class="chat-text">2つ目の案でお願い！</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もなか</b><span class="chat-badge">AI</span><span class="chat-role">編集長</span><time>10:31</time></p>
+                  <p class="chat-text">下書きができました。いま、校閲のもちが数字と名前を確かめています。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av" src="img/agents/mochi.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>もち</b><span class="chat-badge">AI</span><span class="chat-role">校閲</span><time>10:34</time></p>
+                  <p class="chat-text">確かめました。直したほうがよいところが、2か所あります。</p>
+                </div>
+              </div>
+              <div class="chat-msg">
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>代表</b><time>10:40</time></p>
+                  <p class="chat-text">OK</p>
+                  <p class="chat-react" aria-hidden="true"><span>👍 2</span></p>
+                </div>
+              </div>
+                  <div class="chat-input">メッセージを送る</div>
+                </div>
+              </div>
+            </div>
+            <figcaption>チャットでのやり取りのイメージ</figcaption>
+          </figure>
+
+          <div class="chat-side" data-reveal>
+            <p class="chat-lead">社員に頼むのと、<br /><em>同じやり方で。</em></p>
+            <table class="chat-table">
+              <thead><tr><th scope="col">すること</th><th scope="col">チャットでは</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">頼む</th><td><span class="chat-tag">@もなか</span>名前を呼んで、ひとこと</td></tr>
+                <tr><th scope="row">相談する</th><td>同じスレッドで、話しながら進める</td></tr>
+                <tr><th scope="row">直してもらう</th><td>「ここを直して」と返す</td></tr>
+                <tr><th scope="row">決める</th><td>「OK」と返すだけ</td></tr>
+                <tr class="chat-table-tools"><th scope="row">対応ツール</th><td><span class="chat-tool-list"><b>Slack</b><b>Chatwork</b><b>LINE WORKS</b></span></td></tr>
+              </tbody>
+            </table>
+            <p class="chat-tools-note">Slack は、米国およびその他の国で登録された Slack Technologies, Inc. の商標およびサービスマークです。Chatwork は株式会社kubell、LINE WORKS は LINE WORKS株式会社の商標または登録商標です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 Office ========== -->
     <section class="sec sec--tint" id="office" aria-labelledby="office-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -143,7 +244,7 @@
       </div>
     </section>
 
-    <!-- ========== 03 Examples ========== -->
+    <!-- ========== 04 Examples ========== -->
     <section class="sec" aria-labelledby="examples-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -250,7 +351,7 @@
       </div>
     </section>
 
-    <!-- ========== 04 Security ========== -->
+    <!-- ========== 05 Security ========== -->
     <section class="sec agent-sec-brand" aria-labelledby="security-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -300,7 +401,7 @@
       </div>
     </section>
 
-    <!-- ========== 05 Pricing ========== -->
+    <!-- ========== 06 Pricing ========== -->
     <section class="sec sec--dark" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -326,7 +427,7 @@
       </div>
     </section>
 
-    <!-- ========== 06 Members ========== -->
+    <!-- ========== 07 Members ========== -->
     <section class="sec" id="members" aria-labelledby="members-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
