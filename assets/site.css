@@ -4266,6 +4266,12 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-system,
   .agent-guard { grid-template-columns: 1fr; }
   .agent-office-points { grid-template-columns: 1fr; gap: 20px; }
+  /* サービスのページの最初の画面：スマホでは、ロゴ → 画像 → キャッチコピー の順に */
+  .agent-top--head { row-gap: 24px; }
+  .agent-top--head .agent-top-body { display: contents; }
+  .agent-top--head .agent-top-body > * { justify-self: start; }
+  .agent-top--head .agent-logo { order: -2; }
+  .agent-top--head .agent-top-visual { order: -1; }
   .agent-points { grid-template-columns: 1fr; }
   .agent-points li,
   .agent-points li + li { padding: 28px 0 24px; border-left: 0; }
