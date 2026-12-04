@@ -130,10 +130,10 @@
 
         <div class="chat-grid">
           <figure class="chat-mock" data-reveal>
-            <div class="chat-window" role="img" aria-label="チャットでのやり取りのイメージ。代表が編集長のもなかに記事を頼み、もなかが案を出し、校閲のもちが確かめ、代表が OK を出している">
+            <div class="chat-window" data-fit-width="640" role="img" aria-label="チャットでのやり取りのイメージ。代表が編集長のもなかに記事を頼み、もなかが案を出し、校閲のもちが確かめ、代表が OK を出している">
               <div class="chat-bar"><i></i><i></i><i></i><span># 広報-記事</span></div>
               <div class="chat-msg">
-                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
                   <p class="chat-head"><b>代表</b><time>10:02</time></p>
                   <p class="chat-text"><span class="chat-at">@もなか</span> 小さな会社のAIの使い方で、記事を1本お願いできる？</p>
@@ -147,7 +147,7 @@
                 </div>
               </div>
               <div class="chat-msg">
-                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
                   <p class="chat-head"><b>代表</b><time>10:05</time></p>
                   <p class="chat-text">2つ目の案でお願い！</p>
@@ -168,7 +168,7 @@
                 </div>
               </div>
               <div class="chat-msg">
-                <span class="chat-av chat-av--you" aria-hidden="true">代</span>
+                <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
                   <p class="chat-head"><b>代表</b><time>10:40</time></p>
                   <p class="chat-text">OK</p>
@@ -177,14 +177,26 @@
               </div>
               <div class="chat-input">メッセージを送る</div>
             </div>
-            <figcaption>Slack でのやり取りのイメージ（3時のおやつの社内の使い方をもとに作っています）</figcaption>
+            <figcaption>チャットでのやり取りのイメージ</figcaption>
           </figure>
 
           <div class="chat-side">
             <ul class="chat-points" data-reveal data-carousel>
-              <li><strong>名前を呼んで、頼む</strong><p>「@もなか」のように名前を呼ぶと、担当のAIエージェントが返事をします。</p></li>
-              <li><strong>1つの仕事は、1つのスレッドで</strong><p>相談から仕上げまで同じスレッドで進むので、あとから経緯を追えます。</p></li>
-              <li><strong>「OK」のひとことで進む</strong><p>ボタンを探さなくても、「OK」や「ここを直して」の返事で、次に進みます。</p></li>
+              <li>
+                <p class="chat-chip" aria-hidden="true"><span class="chat-at">@もなか</span> 記事をお願いできる？</p>
+                <strong>名前を呼んで、頼む</strong>
+                <p>社員に声をかけるように、名前を呼んで頼みます。担当のAIエージェントが、すぐに返事をします。</p>
+              </li>
+              <li>
+                <p class="chat-chip chat-chip--thread" aria-hidden="true"><img src="img/agents/monaka.png" alt="" width="180" height="180" /><img src="img/agents/mochi.png" alt="" width="180" height="180" /><img src="img/agents/anko.png" alt="" width="180" height="180" /><b>12件の返信</b></p>
+                <strong>1つの仕事は、1つのスレッドで</strong>
+                <p>相談から仕上げまで、同じスレッドで進みます。あとから見返しても、経緯がわかります。</p>
+              </li>
+              <li>
+                <p class="chat-chip chat-chip--ok" aria-hidden="true">OK<span>👍</span></p>
+                <strong>「OK」のひとことで進む</strong>
+                <p>ボタンや設定の画面は要りません。「OK」や「ここを直して」の返事で、次に進みます。</p>
+              </li>
             </ul>
             <div class="chat-tools" data-reveal>
               <p class="chat-tools-label">対応しているチャットツール</p>
@@ -193,6 +205,7 @@
                 <li data-tool="chatwork"><span class="chat-tool-name">Chatwork</span></li>
                 <li data-tool="lineworks"><span class="chat-tool-name">LINE WORKS</span></li>
               </ul>
+              <p class="chat-tools-note">Slack は、米国およびその他の国で登録された Slack Technologies, Inc. の商標およびサービスマークです。Chatwork は株式会社kubell、LINE WORKS は LINE WORKS株式会社の商標または登録商標です。</p>
             </div>
           </div>
         </div>
