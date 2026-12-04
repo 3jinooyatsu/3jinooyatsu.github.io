@@ -4264,7 +4264,6 @@ body:has(.rdlg[open]) { overflow: hidden; }
 /* 2人以上のときは、右側の担当を左右反転して、向かい合わせにする（浮かぶ動きと重ならないよう、scale で） */
 .agent-ex-faces img.is-flip { scale: -1 1; }
 .agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
-.agent-ex-names { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); white-space: nowrap; }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
 
 /* 安全への取り組み：線で区切った3列。アイコンは、時間帯の色の淡い四角に */
