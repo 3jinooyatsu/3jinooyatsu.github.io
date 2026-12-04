@@ -4149,6 +4149,134 @@ body:has(.rdlg[open]) { overflow: hidden; }
 }
 
 /* =========================================================
+   AI Agent（トップの紹介と、ai-agent/ のページ）
+   画像は白地なので、明るい面に置く。色は変数だけを使う
+   ========================================================= */
+.agent-logo { width: min(340px, 100%); height: auto; }
+
+/* トップ：画像と、ひとこと・料金 */
+.agent-top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  padding-top: 48px;
+  border-top: 1px solid var(--line-strong);
+}
+.agent-top-visual { display: block; overflow: hidden; border-radius: 20px; }
+.agent-top-visual img { width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+.agent-top-visual:hover img { transform: scale(1.03); }
+.agent-top-body { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.agent-top-catch { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.45; }
+.agent-top-points { display: grid; gap: 8px; }
+.agent-top-points li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
+.agent-top-points li::before { content: "—"; color: var(--signal); }
+.agent-top-price { display: flex; align-items: baseline; gap: 14px; }
+.agent-top-price span { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--ink-3); }
+.agent-top-price b { font-family: var(--font); font-size: clamp(40px, 4.4vw, 56px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
+.agent-top-price small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.agent-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
+
+/* ページの見出し：左に言葉、右に画像 */
+.agent-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+.agent-head .agent-logo { margin-bottom: 32px; }
+.agent-head .ph-kicker { flex-wrap: wrap; row-gap: 6px; white-space: nowrap; }
+.agent-catch { font-size: clamp(32px, 4.6vw, 64px); }
+.agent-head-visual { margin: 0; overflow: hidden; border-radius: 24px; }
+.agent-head-visual img { width: 100%; height: auto; }
+.agent-terms { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top-color: var(--line); }
+.agent-terms li { padding-right: 28px; font-size: 18px; }
+.agent-terms li + li { padding-left: 28px; border-left-color: var(--line); }
+.agent-terms span { color: var(--ink-3); }
+.agent-terms b { font-weight: 700; }
+
+/* 特徴の3つ */
+.agent-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.agent-points li { padding: 32px 32px 8px 0; }
+.agent-points li + li { padding-left: 32px; border-left: 1px solid var(--line); }
+.agent-points .pl-no { color: var(--signal); }
+.agent-points h3 { margin: 16px 0 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 700; line-height: 1.5; }
+.agent-points p { font-size: 14px; line-height: 1.95; color: var(--ink-2); }
+
+/* 専用システム・セキュリティ対策エージェント：画像と文の2列 */
+.agent-system,
+.agent-guard {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.agent-system-visual,
+.agent-guard-visual { margin: 0; overflow: hidden; border-radius: 20px; }
+.agent-system-visual img,
+.agent-guard-visual img { width: 100%; height: auto; }
+.agent-system-text,
+.agent-guard-text { display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 2; color: var(--ink-2); }
+.agent-system-text .sub-title { margin-bottom: 0; color: var(--ink); }
+.agent-guard-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--signal); }
+.agent-guard-title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.5; color: var(--ink); }
+.agent-guard-list { margin: 0; }
+.agent-guard-list li,
+.agent-included li { color: var(--ink); line-height: 1.8; }
+.agent-guard-list li::before { color: var(--signal); }
+.agent-note { font-size: 13px; line-height: 1.9; color: var(--ink-3); }
+
+/* 実現できること */
+.agent-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line-strong); }
+.agent-examples li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.7; }
+.agent-ex-cat { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
+
+/* 安全への取り組み */
+.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.agent-safety li { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--fill); }
+.agent-safety strong { display: block; margin-bottom: 10px; font-size: 17px; }
+.agent-safety p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+
+/* 料金（暗い面） */
+.agent-included { margin: 32px 0 0; }
+.sec--dark .agent-included li { color: var(--night-ink); }
+
+/* 社内で働くAIエージェント：一般的なメンバー紹介の形 */
+.agent-members { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.agent-member img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
+.agent-member-team { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
+.agent-member-soon { padding: 2px 8px; border-radius: 99px; background: var(--signal-soft); font-size: 11px; letter-spacing: 0.04em; }
+.agent-member-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 22px; font-weight: 700; }
+.agent-member-name span { font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.agent-member-role { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.agent-member-desc { margin-top: 12px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
+.agent-members-note { margin-top: 40px; }
+
+@media (max-width: 960px) {
+  .agent-top,
+  .agent-head-grid,
+  .agent-system,
+  .agent-guard { grid-template-columns: 1fr; }
+  .agent-points { grid-template-columns: 1fr; }
+  .agent-points li,
+  .agent-points li + li { padding: 28px 0 24px; border-left: 0; }
+  .agent-points li + li { border-top: 1px solid var(--line); }
+  .agent-safety { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .agent-examples,
+  .agent-safety { grid-template-columns: 1fr; }
+  .agent-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .agent-member-name { font-size: 19px; }
+  .agent-terms { grid-template-columns: 1fr; }
+  .agent-terms li { padding: 14px 0 0; }
+  .agent-terms li + li { padding-left: 0; border-left: 0; }
+  .agent-logo { width: 260px; }
+}
+
+/* =========================================================
    Reduced motion
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
