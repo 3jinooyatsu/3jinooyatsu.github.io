@@ -8,6 +8,9 @@
   --brand-1: #3B5BF6;
   --brand-2: #8B5CF6;
   --brand-3: #22D3EE;
+  --brand-navy: #141B3D;
+  --brand-navy-2: #1C2552;
+  --brand-navy-3: #27326A;
   --ink: #0F1A24;
   --ink-2: #4A5563;
   --ink-3: #8A93A0;
@@ -4238,34 +4241,49 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-live { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--base); color: var(--ink); font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
 .agent-office-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: office-live 1.6s ease-in-out infinite; }
 @keyframes office-live { 50% { opacity: 0.3; } }
-/* チャット：左に、チャットでのやり取りのイメージ（HTML で描いた絵）。右に、3つの説明と、対応しているツール */
-.chat-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+/* チャット：左に、チャットでのやり取りのイメージ（HTML で描いた絵）。右に、3つの説明と、対応しているツール
+   左右の高さをそろえ、右は、説明を上に、ツールを下に置く */
+.chat-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: stretch; }
 .chat-mock { margin: 0; min-width: 0; overflow: hidden; }
 .chat-mock figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+/* チャットの画面は、いつもブランドの紺（時間帯の色では変えない） */
 .chat-window {
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 18px;
-  background: var(--base);
-  box-shadow: 0 30px 60px -36px rgb(var(--signal-rgb) / 0.4);
+  background: var(--brand-navy);
+  color: var(--night-ink);
+  box-shadow: 0 30px 70px -36px color-mix(in srgb, var(--brand-1) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--base) 10%, transparent) inset;
 }
-.chat-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--fill); }
-.chat-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-.chat-bar span { margin-left: 10px; font-size: 14px; font-weight: 700; }
-.chat-msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 10px 20px; }
-.chat-msg:first-of-type { padding-top: 18px; }
-.chat-av { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: var(--signal-soft); }
+.chat-bar { display: flex; align-items: center; gap: 6px; padding: 11px 16px; }
+.chat-bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--base) 22%, transparent); }
+.chat-bar span { margin-left: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--night-sub); }
+.chat-app { display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+.chat-nav { display: flex; flex-direction: column; gap: 2px; padding: 4px 10px 16px; font-size: 12px; color: var(--night-sub); }
+.chat-nav-head { margin: 10px 8px 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: color-mix(in srgb, var(--night-sub) 70%, transparent); }
+.chat-nav span { padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.chat-nav .is-on { color: var(--base); background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); }
+.chat-nav-dm { display: flex; align-items: center; gap: 6px; }
+.chat-nav-dm img { width: 18px; height: 18px; border-radius: 5px; background: var(--brand-navy-3); object-fit: contain; }
+.chat-main { margin: 0 8px 8px 0; border-radius: 12px; background: var(--brand-navy-2); }
+.chat-channel { display: flex; align-items: baseline; gap: 10px; padding: 12px 18px; border-bottom: 1px solid color-mix(in srgb, var(--base) 10%, transparent); font-size: 14px; font-weight: 700; color: var(--night-ink); }
+.chat-channel small { font-size: 11px; font-weight: 400; color: var(--night-sub); }
+.chat-msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 8px 18px; }
+.chat-msg:first-of-type { padding-top: 14px; }
+.chat-av { width: 36px; height: 36px; border-radius: 10px; object-fit: contain; background: var(--brand-navy-3); }
 .chat-av--you { object-fit: cover; background: none; }
-.chat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; }
-.chat-role { font-size: 11px; color: var(--ink-3); }
-.chat-head time { font-size: 11px; color: var(--ink-3); }
-.chat-text { margin-top: 2px; font-size: 14px; line-height: 1.75; color: var(--ink); }
-.chat-at { padding: 0 3px; border-radius: 4px; background: var(--signal-soft); color: var(--signal); }
+.chat-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; color: var(--night-ink); }
+.chat-badge { padding: 0 5px; border-radius: 4px; font-size: 9px; font-weight: 700; line-height: 15px; color: var(--base); background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); }
+.chat-role { font-size: 11px; color: var(--night-sub); }
+.chat-head time { font-size: 10px; color: var(--night-sub); }
+.chat-text { margin-top: 2px; font-size: 13px; line-height: 1.75; color: var(--night-text); }
+.chat-at { padding: 0 3px; border-radius: 4px; background: color-mix(in srgb, var(--brand-3) 18%, transparent); color: var(--brand-3); }
 .chat-react { margin-top: 6px; }
-.chat-react span { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; background: var(--fill); }
-.chat-input { margin: 8px 16px 16px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 13px; color: var(--ink-3); }
+.chat-react span { display: inline-block; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--brand-3) 45%, transparent); border-radius: 99px; font-size: 11px; background: color-mix(in srgb, var(--brand-3) 12%, transparent); }
+.chat-input { margin: 8px 14px 14px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--base) 16%, transparent); border-radius: 10px; font-size: 12px; color: var(--night-sub); }
+.chat-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .chat-points { display: grid; }
-.chat-points li { padding: 22px 0; border-top: 1px solid var(--line-strong); }
+.chat-points li { padding: 20px 0; border-top: 1px solid var(--line-strong); }
+.chat-points li:first-child { padding-top: 0; border-top: 0; }
 .chat-points strong { display: block; margin: 14px 0 6px; font-size: 16px; }
 .chat-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 /* 説明に添える、チャットの一場面（吹き出し） */
@@ -4276,25 +4294,22 @@ body:has(.rdlg[open]) { overflow: hidden; }
   gap: 6px;
   padding: 7px 14px;
   border-radius: 14px 14px 14px 4px;
-  background: var(--fill);
-  border: 1px solid var(--line);
+  background: var(--brand-navy-2);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--night-ink);
 }
-.chat-chip--thread { padding-left: 8px; background: var(--base); }
-.chat-chip--thread img { width: 26px; height: 26px; margin-right: -12px; border-radius: 8px; border: 2px solid var(--base); background: var(--signal-soft); object-fit: contain; }
+.chat-chip--thread { padding-left: 8px; }
+.chat-chip--thread img { width: 26px; height: 26px; margin-right: -12px; border-radius: 8px; border: 2px solid var(--brand-navy-2); background: var(--brand-navy-3); object-fit: contain; }
 .chat-chip--thread img:last-of-type { margin-right: 4px; }
-.chat-chip--thread b { font-weight: 700; color: var(--signal); }
-.chat-chip--ok { font-weight: 700; background: var(--signal-soft); border-color: transparent; color: var(--signal); }
-.chat-tools { margin-top: 28px; padding: 22px; border-radius: 18px; background: var(--fill); }
-.chat-tools-label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-3); }
-.chat-tools-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.chat-tools-list li { display: grid; place-items: center; height: 56px; padding: 8px 10px; border-radius: 12px; background: var(--base); box-shadow: 0 1px 0 var(--line); }
-/* 公式のロゴの画像（img）を入れたら、名前の文字の代わりに出す */
-.chat-tools-list img { max-width: 100%; max-height: 30px; width: auto; height: auto; }
-.chat-tools-note { margin-top: 12px; font-size: 10px; line-height: 1.7; color: var(--ink-3); }
-.chat-tool-name { font-family: var(--font); font-size: clamp(12px, 1.2vw, 15px); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.chat-chip--thread b { font-weight: 700; color: var(--brand-3); }
+.chat-chip--ok { font-weight: 700; background: linear-gradient(120deg, var(--brand-1), var(--brand-2)) !important; color: var(--base) !important; }
+/* 対応しているツール：小さな文字で、横に並べるだけ */
+.chat-tools { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.chat-tools-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-3); }
+.chat-tools-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chat-tools-list li { padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 99px; font-family: var(--font); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chat-tools-note { margin-top: 10px; font-size: 10px; line-height: 1.7; color: var(--ink-3); }
 
 /* PC は、オフィスを左（幅の6割ほど）、説明を右に縦に並べる */
 .agent-office-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
@@ -4441,7 +4456,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
   /* スマホのカードでは、オフィスの一場面を、横長でカードの幅いっぱいに出す（右に余白を残さない） */
   .agent-office-points[data-carousel] .agent-office-thumb img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .chat-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
-  .chat-window[data-fit-width] { width: 640px; }
+  .chat-window[data-fit-width] { width: 720px; }
+  .chat-tools { padding-top: 0; border-top: 0; }
   .agent-office-points[data-carousel] > li { grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
   .agent-safety[data-carousel] > li { padding: 24px 22px; border-radius: 18px; }
