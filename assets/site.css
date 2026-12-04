@@ -4349,6 +4349,21 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
 
+/* AI Agent のページの、各セクションの英語の見出し（Features、Chat など）は、時間帯の色のグラデーションにする
+   幅を文字に合わせ、下に少し余白をとって、p や y の下が切れないようにする */
+.agent-page .sec-title {
+  width: fit-content;
+  padding-bottom: 0.08em;
+  background: linear-gradient(120deg, var(--signal-hover) 0%, var(--signal) 45%, var(--signal-on-dark-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* 暗い面（料金）では、明るい側の色で */
+.agent-page .sec--dark .sec-title { background-image: linear-gradient(120deg, var(--signal-on-dark) 0%, var(--signal-on-dark-2) 55%, var(--night-ink) 100%); }
+/* 青むらさきのセクション（安全への取り組み）では、ブランドの色で */
+.agent-page .agent-sec-brand .sec-title { background-image: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)); }
+
 /* 安全への取り組み：このセクションだけ、時間帯の色ではなく、ブランドの色（青むらさき）で見せる
    背景に光の帯が流れ、その上に、すりガラスのカードを並べる。番号は、細い数字にグラデーション */
 .agent-sec-brand { overflow: hidden; background: linear-gradient(180deg, var(--base), color-mix(in srgb, var(--brand-1) 6%, var(--base))); }
