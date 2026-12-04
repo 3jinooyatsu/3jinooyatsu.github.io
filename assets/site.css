@@ -4261,6 +4261,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-ex-faces { display: flex; align-items: flex-end; }
 .agent-ex-faces img { width: 76px; height: auto; filter: drop-shadow(0 8px 10px rgb(var(--signal-rgb) / 0.18)); animation: agent-float 4.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.2s); }
 .agent-ex-faces img + img { margin-left: -18px; }
+/* 2人以上のときは、右側の担当を左右反転して、向かい合わせにする（浮かぶ動きと重ならないよう、scale で） */
+.agent-ex-faces img.is-flip { scale: -1 1; }
 .agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
 .agent-ex-names { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); white-space: nowrap; }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
