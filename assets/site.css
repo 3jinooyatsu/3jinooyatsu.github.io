@@ -4163,17 +4163,19 @@ body:has(.rdlg[open]) { overflow: hidden; }
 /* トップ：画像と、ひとこと・料金 */
 .agent-top {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(32px, 4vw, 64px);
   align-items: center;
   padding-top: 48px;
   border-top: 1px solid var(--line-strong);
 }
+/* PC は、文を左、画像を右に（スマホは、画像を上に） */
+@media (min-width: 961px) { .agent-top-visual { order: 2; } }
 .agent-top-visual { display: block; overflow: hidden; border-radius: 20px; }
 .agent-top-visual img { width: 100%; height: auto; transition: transform 1.2s var(--ease); }
 .agent-top-visual:hover img { transform: scale(1.03); }
 .agent-top-body { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.agent-top-catch { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.45; }
+.agent-top-catch { font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; line-height: 1.45; }
 .agent-top-points { display: grid; gap: 8px; }
 .agent-top-points li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .agent-top-points li::before { content: "—"; color: var(--signal); }
@@ -4202,7 +4204,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-head-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .agent-head .agent-logo { margin-bottom: 32px; }
 .agent-head .ph-kicker { flex-wrap: wrap; row-gap: 6px; white-space: nowrap; }
-.agent-catch { font-size: clamp(32px, 4.6vw, 64px); }
+.agent-catch { font-size: clamp(24px, 3.6vw, 52px); }
 .agent-terms { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top-color: var(--line); }
 .agent-terms li { padding-right: 28px; font-size: 18px; }
 .agent-terms li + li { padding-left: 28px; border-left-color: var(--line); }
