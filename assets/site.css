@@ -4239,7 +4239,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-office-points { display: grid; }
 .agent-office-points li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line-strong); }
 /* オフィスの一場面を切り出した、小さなドット絵（アイコンの代わり） */
-.agent-office-thumb { width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--line); image-rendering: pixelated; object-fit: cover; }
+.agent-office-thumb img { display: block; width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; }
 .agent-office-points li:last-child { border-bottom: 1px solid var(--line-strong); }
 .agent-office-points strong { display: block; margin-bottom: 6px; font-size: 16px; }
 .agent-office-points p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
@@ -4347,6 +4347,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-points[data-carousel] > li,
   .agent-points[data-carousel] > li + li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
   /* 高さをそろえたカードでも、余った高さを絵と見出しのあいだに広げない */
+  /* スマホのカードでは、オフィスの一場面を、横長でカードの幅いっぱいに出す（右に余白を残さない） */
+  .agent-office-points[data-carousel] .agent-office-thumb img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .agent-office-points[data-carousel] > li { grid-template-columns: 1fr; align-content: start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
   .agent-office-points[data-carousel] > li:last-child { border-bottom: 1px solid var(--line); }
   .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
