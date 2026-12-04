@@ -4265,10 +4265,12 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-ex-names { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); white-space: nowrap; }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
 
-/* 安全への取り組み */
-.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.agent-safety li { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--fill); }
-.agent-safety strong { display: block; margin-bottom: 10px; font-size: 17px; }
+/* 安全への取り組み：線で区切った3列。アイコンは、時間帯の色の淡い四角に */
+.agent-safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+.agent-safety li { padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+.agent-safety-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--signal-soft); color: var(--signal); }
+.agent-safety-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.agent-safety strong { display: block; margin: 18px 0 8px; font-size: 17px; }
 .agent-safety p { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 
 /* 料金（暗い面） */
@@ -4311,6 +4313,35 @@ body:has(.rdlg[open]) { overflow: hidden; }
   .agent-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .agent-member-name { font-size: 19px; }
   .agent-logo { width: 260px; }
+}
+
+/* =========================================================
+   スマホのカルーセル（data-carousel）：縦に長くなる一覧を、横にめくる形にする。
+   となりのカードが少し見えるので、めくれることがわかる。下の線は、いまの位置（site.js が動かす）
+   ========================================================= */
+.carousel-bar { display: none; }
+@media (max-width: 760px) {
+  [data-carousel] {
+    display: flex !important;
+    gap: 12px !important;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  [data-carousel]::-webkit-scrollbar { display: none; }
+  [data-carousel] > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .agent-members[data-carousel] > * { flex-basis: 46%; }
+  /* カルーセルにすると、縦に積むための区切り線は要らない */
+  .agent-points[data-carousel] > li,
+  .agent-points[data-carousel] > li + li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-office-points[data-carousel] > li { padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .agent-safety[data-carousel] > li { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; }
+  .carousel-bar { display: block; position: relative; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .carousel-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--signal); }
 }
 
 /* =========================================================

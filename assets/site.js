@@ -652,6 +652,25 @@
     dialObserver.observe(animDial);
   }
 
+  // ---------- スマホのカルーセル（data-carousel）：いまどこを見ているかを、下の線で示す ----------
+  document.querySelectorAll("[data-carousel]").forEach((list) => {
+    const bar = document.createElement("div");
+    bar.className = "carousel-bar";
+    bar.setAttribute("aria-hidden", "true");
+    const knob = document.createElement("i");
+    bar.append(knob);
+    list.after(bar);
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      const show = list.scrollWidth ? list.clientWidth / list.scrollWidth : 1;
+      knob.style.width = `${Math.min(100, show * 100)}%`;
+      knob.style.transform = `translateX(${max > 0 ? (list.scrollLeft / max) * (1 / show - 1) * 100 : 0}%)`;
+    };
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   // ---------- AI Agent：ピクセルオフィスの、いまの様子を埋め込む ----------
   // 公開用の見るだけのオフィス（オフィスの側が、外に出してよいものだけを返す）。見える位置まで来たら、つながるかを確かめ、
   // つながったときだけ写真と入れかえる（つながらないときは、写真のまま）
