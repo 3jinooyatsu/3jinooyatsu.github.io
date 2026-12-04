@@ -695,19 +695,18 @@
         badge.className = "agent-office-live";
         badge.innerHTML = '<i aria-hidden="true"></i>LIVE';
         wrap.append(frame, badge);
+        // 写真の上に重ねて置き、読み込めたら浮かび上がらせる（あとから動かすと、読み込み直しになるので、置く場所は変えない）
         frame.addEventListener("load", () => {
-          officeFig.querySelector("img")?.replaceWith(wrap);
+          wrap.classList.add("is-on");
           const cap = officeFig.querySelector("[data-office-caption]");
           if (cap) cap.textContent = "いまの3時のおやつのオフィス（リアルタイム。吹き出しは、掲載用の言葉に変えています）";
         }, { once: true });
-        // 読み込むあいだは、見えない場所に置いておく（読み込めたら、写真と入れかえる）
-        wrap.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;opacity:0";
-        officeFig.append(wrap);
-        frame.addEventListener("load", () => { wrap.style.cssText = ""; }, { once: true });
+        officeFig.querySelector("img")?.before(wrap);
       } catch (e) { /* つながらないときは、写真のまま */ }
     };
     const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
+      // 見える位置に来たとき（速くスクロールして通り過ぎたときも）につなぐ
+      if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) return;
       io.disconnect();
       swap();
     }, { rootMargin: "400px 0px" });
