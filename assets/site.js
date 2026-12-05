@@ -705,6 +705,7 @@
         frame.title = "3時のおやつのオフィスの、いまの様子";
         frame.referrerPolicy = "no-referrer";
         frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        frame.setAttribute("scrolling", "no");
         const badge = document.createElement("span");
         badge.className = "agent-office-live";
         badge.innerHTML = '<i aria-hidden="true"></i>LIVE';
