@@ -4345,6 +4345,45 @@ body:has(.rdlg[open]) { overflow: hidden; }
 /* 2人以上のときは、右側の担当を左右反転して、向かい合わせにする（浮かぶ動きと重ならないよう、scale で） */
 .agent-ex-faces img.is-flip { scale: -1 1; }
 .agent-ex:hover .agent-ex-faces img { animation-duration: 2.4s; }
+
+/* Models：会社ごとに、仕事に合わせて AI モデルを選ぶ。モデルのカードと、組み合わせの例 */
+.agent-models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.agent-model {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--base) 45%, var(--signal-soft) 160%);
+  transition: border-color .3s ease, box-shadow .4s var(--ease);
+}
+.agent-model:hover { border-color: var(--line-strong); box-shadow: 0 20px 40px -28px rgb(var(--signal-rgb) / 0.45); }
+.agent-model-maker { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-3); }
+.agent-model-name { font-family: var(--font); font-size: 24px; font-weight: 700; line-height: 1.3; }
+.agent-model-good { align-self: start; margin: 4px 0 8px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--signal); background: var(--signal-soft); }
+.agent-model-ex { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.agent-model-ex li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.agent-model-ex li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); }
+.agent-flows { margin-top: clamp(40px, 5vw, 64px); }
+.agent-flows-head { margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+.agent-flows > ul { display: grid; gap: 10px; }
+.agent-flow { display: grid; grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 12px 20px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--base); }
+.agent-flow-title { font-size: 14px; font-weight: 700; }
+.agent-flow-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.agent-flow-step { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--fill); font-size: 13px; color: var(--ink-2); }
+.agent-flow-step b { font-family: var(--font); font-weight: 700; color: var(--signal); white-space: nowrap; }
+.agent-flow-arrow { width: 16px; height: 1px; background: var(--line-strong); position: relative; }
+.agent-flow-arrow::after { content: ""; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left: 5px solid var(--line-strong); border-right: 0; }
+.agent-models-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
+@media (max-width: 1080px) { .agent-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .agent-flow { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .agent-flow-steps { flex-direction: column; align-items: stretch; gap: 6px; }
+  .agent-flow-step { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
+  .agent-flow-arrow { display: none; }
+  .agent-models-note { font-size: 11px; }
+}
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
 
 /* AI Agent のページの、各セクションの英語の見出し（Features、Chat など）は、時間帯の色のグラデーションにする
