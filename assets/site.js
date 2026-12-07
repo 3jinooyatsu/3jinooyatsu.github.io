@@ -653,6 +653,27 @@
   }
 
   // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
+  // 数字のカウントアップ（画面に入ったら 0 から上げる。動きを減らす設定の人には、そのまま見せる）
+  const counters = [...document.querySelectorAll("[data-count-to]")];
+  if (counters.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const run = (el) => {
+      const to = Number(el.dataset.countTo);
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 1600);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const countIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      countIo.unobserve(e.target);
+      run(e.target);
+    }), { threshold: 0.6 });
+    counters.forEach((el) => { el.textContent = "0"; countIo.observe(el); });
+  }
+
   const fits = [...document.querySelectorAll("[data-fit-width]")];
   // zoom は iPhone の Safari で崩れるので、transform で縮め、縮めた分の高さを下の余白で詰める
   // 縮めるのは、組んだ幅（スマホでは data-fit-width の幅）が、置き場所より広いときだけ（PC は置き場所の幅に合わせて組むので、縮めない）

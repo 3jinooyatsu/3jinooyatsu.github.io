@@ -4399,6 +4399,26 @@ body:has(.rdlg[open]) { overflow: hidden; }
 }
 .agent-models-stat-post { margin-top: 8px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.6; color: var(--night-ink); }
 .agent-models-stat small { margin-left: 2px; font-size: 11px; font-weight: 500; vertical-align: super; color: var(--night-sub); }
+/* 後ろに、モデルの名前を薄く流す（数え切れないほどの中から選ぶ、の印）。行ごとに向きと速さを変える */
+.agent-models-marquee {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.agent-models-row { display: flex; width: max-content; gap: 0 clamp(28px, 3vw, 48px); padding-right: clamp(28px, 3vw, 48px); font-family: var(--font); font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; white-space: nowrap; color: color-mix(in srgb, var(--night-ink) 6%, transparent); animation: agent-models-flow 70s linear infinite; }
+.agent-models-row span { display: block; }
+.agent-models-row:nth-child(2) { animation-direction: reverse; animation-duration: 90s; }
+.agent-models-row:nth-child(3) { animation-duration: 80s; }
+.agent-models-row:nth-child(4) { animation-direction: reverse; animation-duration: 100s; }
+@keyframes agent-models-flow { to { transform: translateX(-50%); } }
+.agent-models-stat, .agent-models-more-text { position: relative; z-index: 1; }
+.agent-models-stat b { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .agent-models-row { animation: none; } }
 .agent-models-more-text { max-width: 30em; justify-self: end; font-size: 14px; line-height: 2; color: var(--night-text); }
 .agent-models-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
 @media (max-width: 1080px) { .agent-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
