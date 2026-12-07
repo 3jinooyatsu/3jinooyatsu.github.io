@@ -369,71 +369,58 @@
           <li class="agent-model" data-reveal>
             <p class="agent-model-maker">Anthropic・米国</p>
             <h3 class="agent-model-name">Claude</h3>
-            <p class="agent-model-good">慎重に読む・判断する</p>
-            <ul class="agent-model-ex"><li>公開前の記事の事実確認</li><li>契約書や見積書の見落としチェック</li><li>メッセージの仕分け（軽いモデル）</li></ul>
+            <p class="agent-model-good">安全性と信頼性を重視</p>
+            <p class="agent-model-desc">長い文章や資料を正確に読み解き、考える力と、文章・コードを書く力をあわせ持つAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 60ms">
             <p class="agent-model-maker">OpenAI・米国</p>
             <h3 class="agent-model-name">GPT</h3>
-            <p class="agent-model-good">文章を書く・案を広げる</p>
-            <ul class="agent-model-ex"><li>ブログやお知らせの下書き</li><li>SNSの投稿案を、いくつも出す</li></ul>
+            <p class="agent-model-good">幅広い仕事をこなす汎用モデル</p>
+            <p class="agent-model-desc">文章の作成から、推論、画像の読み取りまで、幅広く対応するAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 120ms">
             <p class="agent-model-maker">Google・米国</p>
             <h3 class="agent-model-name">Gemini</h3>
-            <p class="agent-model-good">長い資料を一度に読む</p>
-            <ul class="agent-model-ex"><li>何十ページもの資料の要約</li><li>Gmail・スプレッドシートの整理</li></ul>
+            <p class="agent-model-good">マルチモーダル</p>
+            <p class="agent-model-desc">文章・画像・音声・動画をまとめて扱え、とても長い資料も一度に読めるAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 180ms">
             <p class="agent-model-maker">Meta・米国</p>
             <h3 class="agent-model-name">Llama</h3>
-            <p class="agent-model-good">自社のサーバーで動かせる</p>
-            <ul class="agent-model-ex"><li>社外に出したくないデータを、社内のサーバーだけで扱う</li><li>同じ形の書類を、まとめて処理</li></ul>
+            <p class="agent-model-good">オープンなモデル</p>
+            <p class="agent-model-desc">モデルが公開されていて、自分たちのサーバーでも動かせるAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal>
             <p class="agent-model-maker">xAI・米国</p>
             <h3 class="agent-model-name">Grok</h3>
-            <p class="agent-model-good">いまの話題に強い</p>
-            <ul class="agent-model-ex"><li>SNSの話題やトレンドの調べもの</li><li>投稿の切り口の案</li></ul>
+            <p class="agent-model-good">リアルタイムの情報</p>
+            <p class="agent-model-desc">X の投稿や Web から、いまの情報を取り入れて答えるAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 60ms">
             <p class="agent-model-maker">Sakana AI・日本</p>
             <h3 class="agent-model-name">Sakana AI</h3>
-            <p class="agent-model-good">日本語に強い国産のモデル</p>
-            <ul class="agent-model-ex"><li>社内の書類を、決まった形に整える</li><li>敬語や言い回しを整える</li></ul>
+            <p class="agent-model-good">日本語に強い国産のAI</p>
+            <p class="agent-model-desc">日本語と、日本の文化や仕事の進め方に合わせて作られたAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 120ms">
             <p class="agent-model-maker">GPT Image・Sora・Veo など</p>
             <h3 class="agent-model-name">画像・動画</h3>
-            <p class="agent-model-good">絵と動画を作る</p>
-            <ul class="agent-model-ex"><li>記事のサムネイルやチラシの画像</li><li>SNS用の短い動画や、商品紹介の動画</li></ul>
+            <p class="agent-model-good">絵と動画を生み出す</p>
+            <p class="agent-model-desc">言葉から、画像や動画を作るAIモデル。</p>
           </li>
           <li class="agent-model" data-reveal style="--d: 180ms">
             <p class="agent-model-maker">ElevenLabs・Meshy など</p>
             <h3 class="agent-model-name">音・3D</h3>
-            <p class="agent-model-good">音と立体を作る</p>
-            <ul class="agent-model-ex"><li>動画やゲームの効果音・BGM</li><li>商品やキャラクターの3Dモデル</li></ul>
+            <p class="agent-model-good">音と立体を生み出す</p>
+            <p class="agent-model-desc">言葉から、声・効果音・音楽や、3Dのモデルを作るAI。</p>
           </li>
         </ul>
 
-        <div class="agent-flows">
-          <p class="agent-flows-head" data-reveal>組み合わせの例</p>
-          <ul>
-            <li class="agent-flow" data-reveal>
-              <p class="agent-flow-title">工務店の見積もり</p>
-              <p class="agent-flow-steps"><span class="agent-flow-step"><b>Claude（軽量）</b>依頼を仕分ける</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>GPT</b>見積書を下書きする</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>Claude（上位）</b>金額と抜けを確かめる</span></p>
-            </li>
-            <li class="agent-flow" data-reveal>
-              <p class="agent-flow-title">飲食店のSNS</p>
-              <p class="agent-flow-steps"><span class="agent-flow-step"><b>Grok</b>いまの話題を調べる</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>GPT</b>投稿文を書く</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>GPT Image</b>画像の案を作る</span></p>
-            </li>
-            <li class="agent-flow" data-reveal>
-              <p class="agent-flow-title">個人情報を扱う事務所</p>
-              <p class="agent-flow-steps"><span class="agent-flow-step"><b>Llama</b>社内のサーバーで書類を読む</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>Sakana AI</b>文面を整える</span><span class="agent-flow-arrow" aria-hidden="true"></span><span class="agent-flow-step"><b>Claude</b>抜けを確かめる</span></p>
-            </li>
-          </ul>
-          <p class="agent-models-note" data-reveal>ここにないモデルも、ご要望に応じて用意します。お客さんのデータを扱う前に、そのモデルの規約と、データの行き先を確かめます。<br />Claude は Anthropic, PBC、GPT は OpenAI、Gemini は Google LLC、Llama は Meta Platforms, Inc.、Grok は xAI、Sora は OpenAI、Veo は Google LLC の商標または登録商標です。そのほかの名前も、各社の商標または登録商標です。</p>
+        <div class="agent-models-more" data-reveal>
+          <p class="agent-models-stat"><span>世界の</span><b>400</b><span>以上のAIモデルから<small>※</small></span></p>
+          <p class="agent-models-more-text">ここに挙げたのは、ほんの一部です。世界で公開されている AIモデルの中から、会社ごとの仕事・データの扱い・費用に合わせて選び、組み合わせて使います。お客さんのデータを扱う前には、そのモデルの規約と、データの行き先を確かめます。</p>
         </div>
+        <p class="agent-models-note">※ 複数のAIモデルをまとめて呼び出せるサービスで公開されているモデルの数（2026年11月時点）。<br />Claude は Anthropic, PBC、GPT・Sora は OpenAI、Gemini・Veo は Google LLC、Llama は Meta Platforms, Inc.、Grok は xAI の商標または登録商標です。そのほかの名前も、各社の商標または登録商標です。</p>
       </div>
     </section>
 
