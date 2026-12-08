@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261208h" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261208i" />
   <script src="../assets/theme.js"></script>
 </head>
 <body>
@@ -151,13 +151,34 @@
             <p class="sec-ja">専用システムも、月額に</p>
           </div>
           <div class="sec-head-side">
-            <p class="sec-desc">AIエージェントだけを置いても、仕事の材料がばらばらだと力を発揮できません。データの置き場所や、確かめる画面など、そのAIエージェントが働くための仕組みごと作ります。構築と保守は、月額に含みます。</p>
+            <p class="sec-desc">AIエージェントだけを置いても、仕事の材料がばらばらだと力を発揮できません。だから、働くための仕組みごと作ります。</p>
           </div>
         </header>
 
+        <div class="agent-flow" data-reveal>
+          <p class="agent-flow-bracket"><b>3時のおやつが作る</b><span>構築と保守は、月額に</span></p>
+          <ol class="agent-flow-steps">
+            <li style="--i: 0"><b>仕事の材料</b><span>レシート・表・メール</span></li>
+            <li class="is-built" style="--i: 1"><em class="agent-flow-tag" aria-hidden="true">ここから3つを、3時のおやつが作る。構築と保守は、月額に</em><b>データの置き場所</b><span>ばらばらを、1か所に</span></li>
+            <li class="is-built is-agent" style="--i: 2"><b>AIエージェント</b><span>置き場所を見て、働く</span></li>
+            <li class="is-built" style="--i: 3"><b>確かめる画面</b><span>AIの仕事を、見て直せる</span></li>
+            <li style="--i: 4"><b>会社の人</b><span>結果を受け取って、使う</span></li>
+          </ol>
+        </div>
+
         <div class="agent-system agent-system--sec" data-reveal>
-          <figure class="agent-system-visual">
+          <figure class="agent-system-visual agent-system-visual--gather">
             <img src="img/system.jpg" alt="AIエージェントが、専用の管理画面と、書類・予定・データをつないで働く様子" width="1400" height="717" loading="lazy" />
+            <span class="agent-gather-glow" aria-hidden="true"></span>
+            <ul class="agent-gather" aria-hidden="true">
+              <li style="--x: 6%; --y: 14%; --r: -6deg; --i: 0"><span>レシート</span></li>
+              <li style="--x: 36%; --y: 5%; --r: 4deg; --i: 1"><span>エクセルの表</span></li>
+              <li style="--x: 76%; --y: 4%; --r: -3deg; --i: 2"><span>メール</span></li>
+              <li style="--x: 8%; --y: 84%; --r: 5deg; --i: 3"><span>紙の請求書</span></li>
+              <li style="--x: 42%; --y: 93%; --r: -4deg; --i: 4"><span>チャットのメモ</span></li>
+              <li style="--x: 80%; --y: 90%; --r: 3deg; --i: 5"><span>共有フォルダ</span></li>
+            </ul>
+            <span class="agent-gather-done" aria-hidden="true">ひとつの仕組みに、まとまりました</span>
           </figure>
           <div class="agent-system-text">
             <h3 class="agent-system-title">たとえば、3時のおやつでは。</h3>
@@ -730,6 +751,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261208h"></script>
+  <script src="../assets/site.js?v=20261208i"></script>
 </body>
 </html>
