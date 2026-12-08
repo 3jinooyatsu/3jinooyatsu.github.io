@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261208i" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261208j" />
   <script src="../assets/theme.js"></script>
 </head>
 <body>
@@ -198,70 +198,74 @@
             <p class="sec-ja">いつものチャットで、社員のように</p>
           </div>
           <div class="sec-head-side">
-            <p class="sec-desc">AIエージェントとは、社員と同じように、いつものチャットでやり取りします。<br />名前を呼んで頼み、相談して、直してもらい、OK を出す。新しい画面を覚える必要はありません。</p>
+            <p class="sec-desc">AIエージェントとは、社員と同じように、いつものチャットでやり取りします。<br />名前を呼んで頼み、相談して、直してもらう。新しい画面を覚える必要はありません。</p>
           </div>
         </header>
 
         <div class="chat-grid">
           <figure class="chat-mock" data-reveal>
-            <div class="chat-window" data-fit-width="720" role="img" aria-label="チャットでのやり取りのイメージ。代表が編集長のもなかに記事を頼み、もなかが案を出し、校閲のもちが確かめ、代表が OK を出している">
+            <div class="chat-window" data-fit-width="720" role="img" aria-label="チャットでのやり取りのイメージ。代表が経理のきんつばにレシートを渡し、きんつばが科目の候補を出して人数を聞き、代表が人数を直すと、きんつばが記録を直している">
               <div class="chat-bar"><i></i><i></i><i></i><span>3時のおやつ</span></div>
               <div class="chat-app">
                 <div class="chat-nav">
                   <p class="chat-nav-head">チャンネル</p>
-                  <span># 全社-おやつ会</span>
-                  <span class="is-on"># 広報-記事</span>
-                  <span># 広報-sns</span>
+                  <span># 全社-秘書</span>
+                  <span class="is-on"># 全社-経理</span>
+                  <span># 全社-問い合わせ</span>
+                  <span># 広報-記事</span>
                   <span># 開発</span>
-                  <span># 全社-経理</span>
                   <p class="chat-nav-head">AIエージェント</p>
+                  <span class="chat-nav-dm"><img src="img/agents/kintsuba.png" alt="" width="180" height="180" />きんつば</span>
+                  <span class="chat-nav-dm"><img src="img/agents/kohaku.png" alt="" width="180" height="180" />こはく</span>
                   <span class="chat-nav-dm"><img src="img/agents/monaka.png" alt="" width="180" height="180" />もなか</span>
-                  <span class="chat-nav-dm"><img src="img/agents/mochi.png" alt="" width="180" height="180" />もち</span>
-                  <span class="chat-nav-dm"><img src="img/agents/kinako.png" alt="" width="180" height="180" />きなこ</span>
                 </div>
                 <div class="chat-main">
-                  <p class="chat-channel"># 広報-記事<small>記事を、会話で作る</small></p>
-              <div class="chat-msg">
+                  <p class="chat-channel"># 全社-経理<small>レシートを登録する</small></p>
+              <div class="chat-msg" style="--t: 0.4s">
                 <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
                   <p class="chat-head"><b>代表</b><time>10:02</time></p>
-                  <p class="chat-text"><span class="chat-at">@もなか</span> 小さな会社のAIの使い方で、記事を1本お願いできる？</p>
+                  <p class="chat-text"><span class="chat-at">@きんつば</span> 昨日の打ち合わせのレシートです。</p>
+                  <p class="chat-file"><b>JPG</b>レシート.jpg</p>
                 </div>
               </div>
-              <div class="chat-msg">
-                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+              <div class="chat-msg chat-msg--ai" style="--t: 1.2s">
+                <img class="chat-av" src="img/agents/kintsuba.png" alt="" width="180" height="180" />
                 <div class="chat-body">
-                  <p class="chat-head"><b>もなか</b><span class="chat-badge">AI</span><span class="chat-role">編集長</span><time>10:02</time></p>
-                  <p class="chat-text">承知しました！読者は、はじめてAIを使う社長さんでよいですか？構成の案を3つ出しますね。</p>
+                  <p class="chat-head"><b>きんつば</b><span class="chat-badge">AI</span><span class="chat-role">経理</span><time>10:02</time></p>
+                  <p class="chat-text">受け取りました。駅前のカフェで、2,640円ですね。前回もこのお店は会議費だったので、科目は「会議費」が候補です。相手と人数を教えてください。</p>
+                  <span class="chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
                 </div>
               </div>
-              <div class="chat-msg">
+              <div class="chat-msg" style="--t: 3.3s">
                 <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
                   <p class="chat-head"><b>代表</b><time>10:05</time></p>
-                  <p class="chat-text">2つ目の案でお願い！</p>
+                  <p class="chat-text">取引先の方と、新しいサービスの相談。3人です。</p>
                 </div>
               </div>
-              <div class="chat-msg">
-                <img class="chat-av" src="img/agents/monaka.png" alt="" width="180" height="180" />
+              <div class="chat-msg chat-msg--ai" style="--t: 4.1s">
+                <img class="chat-av" src="img/agents/kintsuba.png" alt="" width="180" height="180" />
                 <div class="chat-body">
-                  <p class="chat-head"><b>もなか</b><span class="chat-badge">AI</span><span class="chat-role">編集長</span><time>10:31</time></p>
-                  <p class="chat-text">下書きができました。いま、校閲のもちが数字と名前を確かめています。</p>
+                  <p class="chat-head"><b>きんつば</b><span class="chat-badge">AI</span><span class="chat-role">経理</span><time>10:05</time></p>
+                  <p class="chat-text">記録を作りました。1人あたり880円なので、会議費で入れておきます。</p>
+                  <span class="chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
                 </div>
               </div>
-              <div class="chat-msg">
-                <img class="chat-av" src="img/agents/mochi.png" alt="" width="180" height="180" />
-                <div class="chat-body">
-                  <p class="chat-head"><b>もち</b><span class="chat-badge">AI</span><span class="chat-role">校閲</span><time>10:34</time></p>
-                  <p class="chat-text">確かめました。直したほうがよいところが、2か所あります。</p>
-                </div>
-              </div>
-              <div class="chat-msg">
+              <div class="chat-msg" style="--t: 6.0s">
                 <img class="chat-av chat-av--you" src="img/owner.svg" alt="" width="80" height="80" />
                 <div class="chat-body">
-                  <p class="chat-head"><b>代表</b><time>10:40</time></p>
-                  <p class="chat-text">OK</p>
-                  <p class="chat-react" aria-hidden="true"><span>👍 2</span></p>
+                  <p class="chat-head"><b>代表</b><time>10:06</time></p>
+                  <p class="chat-text">ごめん、私を入れて4人だった！</p>
+                </div>
+              </div>
+              <div class="chat-msg chat-msg--ai" style="--t: 6.8s">
+                <img class="chat-av" src="img/agents/kintsuba.png" alt="" width="180" height="180" />
+                <div class="chat-body">
+                  <p class="chat-head"><b>きんつば</b><span class="chat-badge">AI</span><span class="chat-role">経理</span><time>10:06</time></p>
+                  <p class="chat-text">直しました。1人あたり660円です。確定は、おやつブックスの画面からお願いします。</p>
+                  <span class="chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <p class="chat-react" aria-hidden="true"><span>👍 1</span></p>
                 </div>
               </div>
                   <div class="chat-input">メッセージを送る</div>
@@ -276,10 +280,9 @@
             <table class="chat-table">
               <thead><tr><th scope="col">すること</th><th scope="col">チャットでは</th></tr></thead>
               <tbody>
-                <tr><th scope="row">頼む</th><td><span class="chat-tag">@もなか</span>名前を呼んで、ひとこと</td></tr>
+                <tr><th scope="row">頼む</th><td><span class="chat-tag">@きんつば</span>名前を呼んで、ひとこと</td></tr>
                 <tr><th scope="row">相談する</th><td>同じスレッドで、話しながら進める</td></tr>
                 <tr><th scope="row">直してもらう</th><td>「ここを直して」と返す</td></tr>
-                <tr><th scope="row">決める</th><td>「OK」と返すだけ</td></tr>
                 <tr class="chat-table-tools"><th scope="row">対応ツール</th><td><span class="chat-tool-list"><b>Slack</b><b>Chatwork</b><b>LINE WORKS</b></span></td></tr>
               </tbody>
             </table>
@@ -751,6 +754,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261208i"></script>
+  <script src="../assets/site.js?v=20261208j"></script>
 </body>
 </html>
