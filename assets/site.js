@@ -653,6 +653,45 @@
   }
 
   // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
+  // 見出しの絵のまわりの、仕事の札（置き場所に1枚ずつ出し、順に、まだ出ていない札と入れ替える）
+  const jobs = document.querySelector(".agent-jobs");
+  if (jobs) {
+    const items = [...jobs.children];
+    const wide = window.matchMedia("(min-width: 961px)");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slots = () => (wide.matches ? [0, 1, 2, 3] : [0, 2]);
+    let shown = [];
+    let next = 0;
+    const lay = () => {
+      items.forEach((li) => { li.classList.remove("is-on"); li.removeAttribute("data-slot"); });
+      shown = slots().map((slot, i) => { const li = items[i]; li.dataset.slot = String(slot); return li; });
+      next = shown.length;
+      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 500 + i * 250));
+    };
+    lay();
+    wide.addEventListener("change", lay);
+    if (!still && items.length > shown.length) {
+      let turn = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const k = turn % shown.length;
+        turn += 1;
+        const out = shown[k];
+        const slot = out.dataset.slot;
+        out.classList.remove("is-on");
+        setTimeout(() => {
+          out.removeAttribute("data-slot");
+          let li = items[next % items.length];
+          while (shown.includes(li)) { next += 1; li = items[next % items.length]; }
+          next += 1;
+          li.dataset.slot = slot;
+          shown[k] = li;
+          requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-on")));
+        }, 650);
+      }, 2400);
+    }
+  }
+
   // 数字のカウントアップ（画面に入ったら 0 から上げる。動きを減らす設定の人には、そのまま見せる）
   // .agent-models-more の中の数字は、はじめはカードいっぱいに大きく見せ、数え終わったら、決まった場所に収まって言葉が出てくる
   const counters = [...document.querySelectorAll("[data-count-to]")];

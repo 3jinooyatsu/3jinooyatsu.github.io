@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261208b" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261208c" />
   <script src="../assets/theme.js"></script>
 </head>
 <body>
@@ -58,7 +58,22 @@
         <!-- トップの AI Agent の紹介と同じ形。特徴の箇条書きの代わりに、説明の文を置く -->
         <div class="agent-top agent-top--head">
           <figure class="agent-top-visual">
-            <img src="img/hero.jpg" alt="海の見えるオフィスで、丸いキャラクターのAIエージェントたちが、それぞれの仕事をしている様子" width="1112" height="941" />
+            <span class="agent-top-photo"><img src="img/hero.jpg" alt="海の見えるオフィスで、丸いキャラクターのAIエージェントたちが、それぞれの仕事をしている様子" width="1112" height="941" /></span>
+            <!-- 絵のまわりに浮かぶ、仕事の札。site.js が、1枚ずつ入れ替える（はじめの4枚が出ている。動きを減らす設定の人には、入れ替えない） -->
+            <ul class="agent-jobs" aria-hidden="true">
+              <li><span class="agent-job"><b>請求書</b>を作りました</span></li>
+              <li><span class="agent-job"><b>経費</b>を入力しました</span></li>
+              <li><span class="agent-job"><b>問い合わせ</b>への返事の案</span></li>
+              <li><span class="agent-job"><b>SNSの投稿</b>の案を3つ</span></li>
+              <li><span class="agent-job"><b>見積書</b>の下書き</span></li>
+              <li><span class="agent-job"><b>会議の議事録</b>をまとめました</span></li>
+              <li><span class="agent-job"><b>来週の予定</b>を調整しました</span></li>
+              <li><span class="agent-job"><b>日報</b>をまとめました</span></li>
+              <li><span class="agent-job"><b>在庫</b>を確かめました</span></li>
+              <li><span class="agent-job"><b>共有の設定</b>を見直しました</span></li>
+              <li><span class="agent-job"><b>ブログの記事</b>の下書き</span></li>
+              <li><span class="agent-job"><b>新しい取引先</b>を調べました</span></li>
+            </ul>
           </figure>
           <div class="agent-top-body">
             <img class="agent-logo" src="img/logo.png" alt="Oyatsu AI Agent" width="1000" height="118" />
@@ -677,6 +692,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261208b"></script>
+  <script src="../assets/site.js?v=20261208c"></script>
 </body>
 </html>
