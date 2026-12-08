@@ -663,10 +663,10 @@
     let shown = [];
     let next = 0;
     const lay = () => {
-      items.forEach((li) => { li.classList.remove("is-on"); li.removeAttribute("data-slot"); });
+      items.forEach((li) => { li.classList.remove("is-on", "is-leaving"); li.removeAttribute("data-slot"); });
       shown = slots().map((slot, i) => { const li = items[i]; li.dataset.slot = String(slot); return li; });
       next = shown.length;
-      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 500 + i * 250));
+      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 500 + i * 350));
     };
     lay();
     wide.addEventListener("change", lay);
@@ -678,8 +678,10 @@
         turn += 1;
         const out = shown[k];
         const slot = out.dataset.slot;
+        out.classList.add("is-leaving");
         out.classList.remove("is-on");
         setTimeout(() => {
+          out.classList.remove("is-leaving");
           out.removeAttribute("data-slot");
           let li = items[next % items.length];
           while (shown.includes(li)) { next += 1; li = items[next % items.length]; }
@@ -687,8 +689,8 @@
           li.dataset.slot = slot;
           shown[k] = li;
           requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-on")));
-        }, 650);
-      }, 2400);
+        }, 800);
+      }, 3000);
     }
   }
 
