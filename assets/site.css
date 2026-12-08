@@ -1023,6 +1023,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   transition-delay: var(--d, 0ms);
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
+/* AI Agent のページは、ゆっくり出す */
+.js .agent-page [data-reveal] { transition: opacity 1.8s ease, transform 2s var(--ease); transition-delay: var(--d, 0ms); }
 
 /* =========================================================
    01 About
@@ -4210,8 +4212,8 @@ body:has(.rdlg[open]) { overflow: hidden; }
   background-clip: text;
   color: transparent;
 }
-.js .agent-catch-line > span { animation: agent-catch-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both, agent-catch-shine 1.6s ease-in-out 1.3s both; }
-.js .agent-catch-line + .agent-catch-line > span { animation-delay: 0.42s, 1.45s; }
+.js .agent-catch-line > span { animation: agent-catch-rise 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both, agent-catch-shine 3.2s ease-in-out 2.6s both; }
+.js .agent-catch-line + .agent-catch-line > span { animation-delay: 0.85s, 2.9s; }
 @keyframes agent-catch-rise { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
 @keyframes agent-catch-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
 
@@ -4227,14 +4229,14 @@ body:has(.rdlg[open]) { overflow: hidden; }
   opacity: 0;
   filter: blur(6px);
   transform: translateY(14px) scale(0.94);
-  transition: opacity 1.1s cubic-bezier(0.45, 0, 0.25, 1), transform 1.4s cubic-bezier(0.25, 0.8, 0.25, 1), filter 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+  transition: opacity 2.2s cubic-bezier(0.45, 0, 0.25, 1), transform 2.8s cubic-bezier(0.25, 0.8, 0.25, 1), filter 2.2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .agent-jobs li.is-on { opacity: 1; filter: none; transform: none; }
 .agent-jobs li.is-leaving {
   opacity: 0;
   filter: blur(4px);
   transform: translateY(-10px) scale(0.98);
-  transition: opacity 1s cubic-bezier(0.45, 0, 0.55, 1), transform 1.1s cubic-bezier(0.45, 0, 0.55, 1), filter 1s cubic-bezier(0.45, 0, 0.55, 1);
+  transition: opacity 2s cubic-bezier(0.45, 0, 0.55, 1), transform 2.2s cubic-bezier(0.45, 0, 0.55, 1), filter 2s cubic-bezier(0.45, 0, 0.55, 1);
 }
 /* 札の置き場所は、PC は7つ（一度に出るのは4枚。どこに出るかは毎回変わる）、スマホは絵の内側の2つ */
 .agent-jobs li[data-slot="0"] { top: -20px; left: 8%; }
@@ -4334,11 +4336,11 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 }
 .agent-statement mark:nth-of-type(2) { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--brand-1) 24%, transparent) 62%); }
 .agent-statement mark:nth-of-type(3) { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--brand-2) 28%, transparent) 62%); }
-.js .agent-statement[data-reveal] mark { background-size: 0% 100%; transition: background-size 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+.js .agent-statement[data-reveal] mark { background-size: 0% 100%; transition: background-size 2.2s cubic-bezier(0.65, 0, 0.35, 1); }
 .js .agent-statement[data-reveal].is-in mark { background-size: 100% 100%; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(1) { transition-delay: 0.5s; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(2) { transition-delay: 1.1s; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(3) { transition-delay: 1.7s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(1) { transition-delay: 1s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(2) { transition-delay: 2.2s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(3) { transition-delay: 3.4s; }
 /* 一文の下の3つは、小さく、罫線だけで */
 .agent-statement + .agent-points .pl-no { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
 .agent-statement + .agent-points h3 { margin: 12px 0 12px; font-size: clamp(17px, 1.5vw, 20px); }
@@ -4363,8 +4365,8 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-vs-note { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3); }
 .agent-vs-br { display: none; }
 .agent-vs-b::before { content: ""; position: absolute; left: 0; top: calc(22px + 0.55em); width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
-.js .agent-vs[data-reveal] .agent-vs-a > span::after { transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.4s + var(--i, 0) * 0.18s); }
-.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 0.7s ease, transform 0.8s var(--ease); transition-delay: calc(0.75s + var(--i, 0) * 0.18s); }
+.js .agent-vs[data-reveal] .agent-vs-a > span::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.8s + var(--i, 0) * 0.36s); }
+.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 1.4s ease, transform 1.6s var(--ease); transition-delay: calc(1.5s + var(--i, 0) * 0.36s); }
 .js .agent-vs[data-reveal].is-in .agent-vs-a > span::after { transform: none; }
 .js .agent-vs[data-reveal].is-in .agent-vs-b { opacity: 1; transform: none; }
 
@@ -4398,11 +4400,11 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-flow-steps li.is-agent { padding-top: calc(14px + 22px); }
 .agent-flow-steps li.is-agent::before { top: -4px; }
 /* 動き：線が左から右へ引かれ、点と言葉が順に出て、最後に括弧が出る */
-.js .agent-flow[data-reveal] .agent-flow-steps li::after { transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.5s + var(--i) * 0.45s); }
+.js .agent-flow[data-reveal] .agent-flow-steps li::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(1s + var(--i) * 0.9s); }
 .js .agent-flow[data-reveal] .agent-flow-steps li > * ,
-.js .agent-flow[data-reveal] .agent-flow-steps li::before { opacity: 0; transition: opacity 0.6s ease, transform 0.7s var(--ease); transition-delay: calc(0.3s + var(--i) * 0.45s); }
+.js .agent-flow[data-reveal] .agent-flow-steps li::before { opacity: 0; transition: opacity 1.2s ease, transform 1.4s var(--ease); transition-delay: calc(0.6s + var(--i) * 0.9s); }
 .js .agent-flow[data-reveal] .agent-flow-steps li > * { transform: translateY(8px); }
-.js .agent-flow[data-reveal] .agent-flow-bracket { opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.9s var(--ease); transition-delay: 2.6s; }
+.js .agent-flow[data-reveal] .agent-flow-bracket { opacity: 0; transform: translateY(10px); transition: opacity 1.6s ease, transform 1.8s var(--ease); transition-delay: 5.2s; }
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li::after { transform: none; }
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li > *,
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li::before,
@@ -4459,9 +4461,9 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 }
 .agent-gather-done::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
 .agent-gather-done::after { content: ""; position: absolute; left: 20px; top: 50%; width: 7px; height: 4px; border-left: 2px solid var(--paper); border-bottom: 2px solid var(--paper); transform: translateY(-70%) rotate(-45deg); }
-.js .agent-system--sec.is-in .agent-gather li { animation: agent-gather 3.4s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
-.js .agent-system--sec.is-in .agent-gather-glow { animation: agent-gather-glow 1.6s ease both; animation-delay: 2.9s; }
-.js .agent-system--sec.is-in .agent-gather-done { opacity: 1; transform: translate(-50%, 0); transition: opacity 0.8s ease, transform 0.9s var(--ease); transition-delay: 3.6s; }
+.js .agent-system--sec.is-in .agent-gather li { animation: agent-gather 6.8s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.6s + var(--i) * 0.24s); }
+.js .agent-system--sec.is-in .agent-gather-glow { animation: agent-gather-glow 3.2s ease both; animation-delay: 5.8s; }
+.js .agent-system--sec.is-in .agent-gather-done { opacity: 1; transform: translate(-50%, 0); transition: opacity 1.6s ease, transform 1.8s var(--ease); transition-delay: 7.2s; }
 html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 @keyframes agent-gather {
   0% { opacity: 0; left: var(--x); top: var(--y); transform: translate(-50%, -50%) translateY(14px) rotate(var(--r)) scale(0.92); }
@@ -4536,7 +4538,7 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .agent-office figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
 /* いまのオフィス（埋め込み）。つながったときだけ、写真と入れかえる */
 .agent-office { position: relative; }
-.agent-office-frame { position: absolute; z-index: 1; top: 0; left: 0; right: 0; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.agent-office-frame { position: absolute; z-index: 1; top: 0; left: 0; right: 0; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
 .agent-office-frame.is-on { opacity: 1; pointer-events: auto; }
 /* 枠は、場所をとらない影で描く（線で描くと中が16:9より1px低くなり、オフィスの中がスクロールできてしまう） */
 .agent-office-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: var(--fill); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -32px rgb(var(--signal-rgb) / 0.35); }
@@ -4617,13 +4619,13 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .chat-msg--ai .chat-body { position: relative; }
 .chat-typing { position: absolute; top: 28px; left: 0; display: flex; gap: 4px; padding: 4px 0; opacity: 0; pointer-events: none; }
 .chat-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--night-sub); }
-.js .chat-mock[data-reveal] .chat-msg { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.6s var(--ease); transition-delay: var(--t, 0s); }
-.js .chat-mock[data-reveal] .chat-msg--ai .chat-text { opacity: 0; transition: opacity 0.5s ease; transition-delay: calc(var(--t, 0s) + 0.9s); }
-.js .chat-mock[data-reveal] .chat-react { opacity: 0; transform: scale(0.6); transform-origin: 0 50%; transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--t, 0s) + 1.6s); }
+.js .chat-mock[data-reveal] .chat-msg { opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1.2s var(--ease); transition-delay: var(--t, 0s); }
+.js .chat-mock[data-reveal] .chat-msg--ai .chat-text { opacity: 0; transition: opacity 0.9s ease; transition-delay: calc(var(--t, 0s) + 1.8s); }
+.js .chat-mock[data-reveal] .chat-react { opacity: 0; transform: scale(0.6); transform-origin: 0 50%; transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--t, 0s) + 3.2s); }
 .js .chat-mock[data-reveal].is-in .chat-msg,
 .js .chat-mock[data-reveal].is-in .chat-msg--ai .chat-text,
 .js .chat-mock[data-reveal].is-in .chat-react { opacity: 1; transform: none; }
-.js .chat-mock[data-reveal].is-in .chat-typing { animation: chat-typing 0.95s linear var(--t, 0s) both; }
+.js .chat-mock[data-reveal].is-in .chat-typing { animation: chat-typing 1.9s linear var(--t, 0s) both; }
 .js .chat-mock[data-reveal].is-in .chat-typing i { animation: chat-dot 0.6s ease-in-out infinite alternate; }
 .js .chat-mock[data-reveal].is-in .chat-typing i:nth-child(2) { animation-delay: 0.15s; }
 .js .chat-mock[data-reveal].is-in .chat-typing i:nth-child(3) { animation-delay: 0.3s; }
@@ -4747,9 +4749,9 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .agent-models-stat b { transform-origin: center; }
 .agent-models-more.is-intro .agent-models-stat-pre,
 .agent-models-more.is-intro .agent-models-stat-post { opacity: 0; transform: translateY(12px); }
-.agent-models-more.is-settled .agent-models-stat b { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.agent-models-more.is-settled .agent-models-stat b { transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .agent-models-more.is-settled .agent-models-stat-pre,
-.agent-models-more.is-settled .agent-models-stat-post { transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s; }
+.agent-models-more.is-settled .agent-models-stat-post { transition: opacity 1.2s ease 1s, transform 1.2s ease 1s; }
 .agent-models-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
 @media (max-width: 1080px) { .agent-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1080px) {
