@@ -4434,6 +4434,14 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 }
 .agent-system--sec .agent-system-text { margin-top: clamp(40px, 4vw, 56px); }
 .agent-system-title { font-size: clamp(20px, 2vw, 26px); font-weight: 700; line-height: 1.5; color: var(--ink); }
+.agent-system-points { display: grid; gap: 6px; }
+.agent-system-points li { display: flex; gap: 10px; }
+.agent-system-points li::before { content: "—"; flex: none; color: var(--brand-1); }
+/* PC は、文を左、絵を右に（スマホは、絵が上、文が下） */
+@media (min-width: 961px) {
+  .agent-system--sec { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .agent-system--sec .agent-system-text { order: -1; margin-top: 0; }
+}
 
 /* 専用システム：ばらばらの材料が、画面に集まってまとまる */
 .agent-system-visual.agent-system-visual--gather { position: relative; overflow: visible; }
