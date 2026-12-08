@@ -4198,17 +4198,22 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-visual { margin: 0; }
 /* 見出しを主役に：英語の見出しと同じ、ブランドの色の移り変わりで、大きく。PC は文と絵を半分ずつに */
 @media (min-width: 961px) { .agent-top--head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.agent-top--head .agent-top-catch {
-  width: fit-content;
-  padding-bottom: 0.06em;
-  font-size: clamp(28px, 2.9vw, 42px);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+.agent-top--head .agent-top-catch { font-size: clamp(28px, 2.9vw, 42px); line-height: 1.4; letter-spacing: 0.02em; }
+/* 1行ずつ、下からせり上がる。そのあと、光が1度だけ文字の上を走る（動きを減らす設定では、止まった形だけ） */
+.agent-catch-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.agent-catch-line > span {
+  display: inline-block;
+  background:
+    linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--base) 75%, transparent) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat,
+    linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.js .agent-catch-line > span { animation: agent-catch-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both, agent-catch-shine 1.6s ease-in-out 1.3s both; }
+.js .agent-catch-line + .agent-catch-line > span { animation-delay: 0.42s, 1.45s; }
+@keyframes agent-catch-rise { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
+@keyframes agent-catch-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
 
 /* 見出しの絵のまわりに、仕事の札を浮かべる（札は絵からはみ出すので、絵は内側の枠で丸く切る） */
 .agent-top--head .agent-top-visual { position: relative; overflow: visible; border-radius: 0; }
