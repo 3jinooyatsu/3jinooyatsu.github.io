@@ -4368,9 +4368,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 20px clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: clamp(28px, 3vw, 40px);
   padding: clamp(32px, 4.5vw, 64px) clamp(28px, 4.5vw, 64px);
   border-radius: 28px;
@@ -4382,13 +4380,17 @@ body:has(.rdlg[open]) { overflow: hidden; }
   color: var(--night-ink);
   box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--brand-1) 80%, transparent);
 }
-.agent-models-stat { display: grid; gap: 4px; font-weight: 700; }
-.agent-models-stat-pre { font-size: clamp(16px, 1.6vw, 20px); color: var(--night-ink); }
+/* 左に「世界の」と数字、右に言葉 */
+.agent-models-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 4px clamp(32px, 4vw, 56px); font-weight: 700; }
+.agent-models-stat-pre { grid-column: 1; grid-row: 1; font-size: clamp(18px, 2vw, 24px); color: var(--night-ink); }
 .agent-models-stat b {
   display: inline-flex;
   align-items: flex-start;
   font-family: var(--font);
-  font-size: clamp(104px, 14vw, 184px);
+  grid-column: 1;
+  grid-row: 2;
+  justify-content: center;
+  font-size: clamp(120px, 17vw, 240px);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -4397,7 +4399,7 @@ body:has(.rdlg[open]) { overflow: hidden; }
   background-clip: text;
   color: transparent;
 }
-.agent-models-stat-post { margin-top: 8px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.6; color: var(--night-ink); }
+.agent-models-stat-post { grid-column: 2; grid-row: 2; padding-bottom: 0.4em; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.5; color: var(--night-ink); }
 .agent-models-stat small { margin-left: 2px; font-size: 11px; font-weight: 500; vertical-align: super; color: var(--night-sub); }
 /* 後ろに、モデルの名前を薄く流す（数え切れないほどの中から選ぶ、の印）。行ごとに向きと速さを変える */
 .agent-models-marquee {
@@ -4416,18 +4418,26 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-models-row:nth-child(3) { animation-duration: 80s; }
 .agent-models-row:nth-child(4) { animation-direction: reverse; animation-duration: 100s; }
 @keyframes agent-models-flow { to { transform: translateX(-50%); } }
-.agent-models-stat, .agent-models-more-text { position: relative; z-index: 1; }
+.agent-models-stat { position: relative; z-index: 1; }
 .agent-models-stat b { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .agent-models-row { animation: none; } }
-.agent-models-more-text { max-width: 30em; justify-self: end; font-size: 14px; line-height: 2; color: var(--night-text); }
+/* はじめはカードいっぱいの数字だけを見せ、400 になったら、数字が左に収まり、言葉が出てくる（site.js が is-intro と is-settled を付ける） */
+.agent-models-stat b { transform-origin: center; }
+.agent-models-more.is-intro .agent-models-stat-pre,
+.agent-models-more.is-intro .agent-models-stat-post { opacity: 0; transform: translateY(12px); }
+.agent-models-more.is-settled .agent-models-stat b { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.agent-models-more.is-settled .agent-models-stat-pre,
+.agent-models-more.is-settled .agent-models-stat-post { transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s; }
 .agent-models-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
 @media (max-width: 1080px) { .agent-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1080px) {
-  .agent-models-more { grid-template-columns: minmax(0, 1fr); }
-  .agent-models-more-text { justify-self: start; }
 }
 @media (max-width: 760px) {
-  .agent-models-stat-post { font-size: min(18px, 4.6vw); }
+  .agent-models-stat { grid-template-columns: minmax(0, 1fr); }
+  .agent-models-stat-pre, .agent-models-stat b, .agent-models-stat-post { grid-column: 1; grid-row: auto; }
+  .agent-models-stat b { justify-self: start; font-size: min(30vw, 128px); }
+  .agent-models-stat-pre { font-size: 15px; }
+  .agent-models-stat-post { padding-bottom: 0; margin-top: 8px; font-size: min(18px, 4.6vw); }
   .agent-models-note { font-size: 11px; }
 }
 @keyframes agent-float { 50% { transform: translateY(-5px); } }
