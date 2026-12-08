@@ -654,24 +654,59 @@
 
   // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
   // 数字のカウントアップ（画面に入ったら 0 から上げる。動きを減らす設定の人には、そのまま見せる）
+  // .agent-models-more の中の数字は、はじめはカードいっぱいに大きく見せ、数え終わったら、決まった場所に収まって言葉が出てくる
   const counters = [...document.querySelectorAll("[data-count-to]")];
   if (counters.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const run = (el) => {
+    counters.forEach((el) => {
       const to = Number(el.dataset.countTo);
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / 1600);
-        el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) requestAnimationFrame(step);
+      const stage = el.closest(".agent-models-more");
+      let settled = false;
+      // 数字の幅を「400」のときにそろえ、数えている途中で横にずれないようにする
+      const fitWidth = () => { el.style.width = ""; el.textContent = String(to); el.style.width = `${el.getBoundingClientRect().width}px`; };
+      // 決まった場所から、カードのまんなかへ、カードいっぱいの大きさに動かしておく
+      const place = () => {
+        if (!stage || settled) return;
+        el.style.transform = "";
+        const r = el.getBoundingClientRect();
+        const c = stage.getBoundingClientRect();
+        const scale = Math.min((c.width * 0.86) / r.width, (c.height * 0.8) / r.height);
+        const dx = c.left + c.width / 2 - (r.left + r.width / 2);
+        const dy = c.top + c.height / 2 - (r.top + r.height / 2);
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
       };
-      requestAnimationFrame(step);
-    };
-    const countIo = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      countIo.unobserve(e.target);
-      run(e.target);
-    }), { threshold: 0.6 });
-    counters.forEach((el) => { el.textContent = "0"; countIo.observe(el); });
+      const settle = () => {
+        settled = true;
+        stage.classList.add("is-settled");
+        stage.classList.remove("is-intro");
+        el.style.transform = "";
+        // 動き終わったら、幅の固定を外す（画面の幅が変わったときに、文字の大きさに合わせるため）
+        setTimeout(() => { el.style.width = ""; }, 1000);
+      };
+      const count = () => {
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / 1600);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(step);
+          else if (stage) setTimeout(settle, 350);
+          else el.style.width = "";
+        };
+        requestAnimationFrame(step);
+      };
+      fitWidth();
+      if (stage) {
+        stage.classList.add("is-intro");
+        place();
+        window.addEventListener("resize", () => { if (settled) return; const text = el.textContent; fitWidth(); el.textContent = text; place(); });
+      }
+      el.textContent = "0";
+      const countIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        countIo.disconnect();
+        count();
+      }), { threshold: 0.6 });
+      countIo.observe(stage || el);
+    });
   }
 
   const fits = [...document.querySelectorAll("[data-fit-width]")];
