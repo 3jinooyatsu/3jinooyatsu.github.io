@@ -4218,11 +4218,15 @@ body:has(.rdlg[open]) { overflow: hidden; }
   transform: translateY(-10px) scale(0.98);
   transition: opacity 1s cubic-bezier(0.45, 0, 0.55, 1), transform 1.1s cubic-bezier(0.45, 0, 0.55, 1), filter 1s cubic-bezier(0.45, 0, 0.55, 1);
 }
-/* 札の置き場所は4つ（スマホは、絵の内側の2つ） */
+/* 札の置き場所は、PC は7つ（一度に出るのは4枚。どこに出るかは毎回変わる）、スマホは絵の内側の2つ */
 .agent-jobs li[data-slot="0"] { top: -20px; left: 8%; }
 .agent-jobs li[data-slot="1"] { top: 20%; left: -28px; }
 .agent-jobs li[data-slot="2"] { top: 46%; right: -24px; }
 .agent-jobs li[data-slot="3"] { bottom: -20px; left: 22%; }
+/* PC だけで使う置き場所（site.js が、空いている場所から選んで出す） */
+.agent-jobs li[data-slot="4"] { top: 7%; right: -24px; }
+.agent-jobs li[data-slot="5"] { top: 62%; left: -28px; }
+.agent-jobs li[data-slot="6"] { bottom: 14%; right: -24px; }
 /* JavaScript が動かないときは、はじめの4枚を、決まった場所に出しておく */
 html:not(.js) .agent-jobs li:nth-child(-n + 4) { opacity: 1; filter: none; transform: none; }
 html:not(.js) .agent-jobs li:nth-child(1) { top: -20px; left: 8%; }

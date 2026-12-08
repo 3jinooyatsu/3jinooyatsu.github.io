@@ -653,23 +653,32 @@
   }
 
   // ---------- 決まった幅で組んだ絵（data-fit-width）を、親の幅まで縮める。並びは PC と同じまま ----------
-  // 見出しの絵のまわりの、仕事の札（置き場所に1枚ずつ出し、順に、まだ出ていない札と入れ替える）
+  // 見出しの絵のまわりの、仕事の札
+  // PC は、7つ（狭い PC は6つ）の置き場所のうち4つに出し、入れ替えるたびに、空いている別の場所を選ぶ（毎回、出る場所が変わる）
+  // スマホとタブレットは、絵の内側の2つの場所で、順に入れ替える
   const jobs = document.querySelector(".agent-jobs");
   if (jobs) {
     const items = [...jobs.children];
     const wide = window.matchMedia("(min-width: 961px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const slots = () => (wide.matches ? [0, 1, 2, 3] : [0, 2]);
+    const roomy = window.matchMedia("(min-width: 1260px)");
+    // 画面が狭い PC では、右上の場所（4）が、左上の札とぶつかるので使わない
+    const places = () => (wide.matches ? (roomy.matches ? ["0", "1", "2", "3", "4", "5", "6"] : ["0", "1", "2", "3", "5", "6"]) : ["0", "2"]);
+    const count = () => (wide.matches ? 4 : 2);
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     let shown = [];
     let next = 0;
     const lay = () => {
       items.forEach((li) => { li.classList.remove("is-on", "is-leaving"); li.removeAttribute("data-slot"); });
-      shown = slots().map((slot, i) => { const li = items[i]; li.dataset.slot = String(slot); return li; });
+      const first = wide.matches && !still ? shuffle(places()).slice(0, count()) : places().slice(0, count());
+      shown = first.map((slot, i) => { const li = items[i]; li.dataset.slot = slot; return li; });
       next = shown.length;
       shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 500 + i * 350));
     };
     lay();
     wide.addEventListener("change", lay);
+    roomy.addEventListener("change", lay);
     if (!still && items.length > shown.length) {
       let turn = 0;
       setInterval(() => {
@@ -677,7 +686,7 @@
         const k = turn % shown.length;
         turn += 1;
         const out = shown[k];
-        const slot = out.dataset.slot;
+        const freed = out.dataset.slot;
         out.classList.add("is-leaving");
         out.classList.remove("is-on");
         setTimeout(() => {
@@ -686,7 +695,10 @@
           let li = items[next % items.length];
           while (shown.includes(li)) { next += 1; li = items[next % items.length]; }
           next += 1;
-          li.dataset.slot = slot;
+          // 空いている場所のうち、いま消えた場所とは別のところに出す（空きがなければ、同じ場所）
+          const used = shown.filter((x) => x !== out).map((x) => x.dataset.slot);
+          const open = places().filter((p) => !used.includes(p) && p !== freed);
+          li.dataset.slot = open.length ? pick(open) : freed;
           shown[k] = li;
           requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-on")));
         }, 800);
