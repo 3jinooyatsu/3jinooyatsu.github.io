@@ -674,7 +674,7 @@
       const first = wide.matches && !still ? shuffle(places()).slice(0, count()) : places().slice(0, count());
       shown = first.map((slot, i) => { const li = items[i]; li.dataset.slot = slot; return li; });
       next = shown.length;
-      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 700 + i * 500));
+      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 1000 + i * 700));
     };
     lay();
     wide.addEventListener("change", lay);
@@ -701,8 +701,8 @@
           li.dataset.slot = open.length ? pick(open) : freed;
           shown[k] = li;
           requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-on")));
-        }, 1200);
-      }, 4500);
+        }, 1600);
+      }, 6000);
     }
   }
 
@@ -733,15 +733,15 @@
         stage.classList.remove("is-intro");
         el.style.transform = "";
         // 動き終わったら、幅の固定を外す（画面の幅が変わったときに、文字の大きさに合わせるため）
-        setTimeout(() => { el.style.width = ""; }, 1500);
+        setTimeout(() => { el.style.width = ""; }, 2000);
       };
       const count = () => {
         const start = performance.now();
         const step = (now) => {
-          const t = Math.min(1, (now - start) / 2400);
+          const t = Math.min(1, (now - start) / 3200);
           el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
           if (t < 1) requestAnimationFrame(step);
-          else if (stage) setTimeout(settle, 500);
+          else if (stage) setTimeout(settle, 700);
           else el.style.width = "";
         };
         requestAnimationFrame(step);
