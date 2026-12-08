@@ -4197,6 +4197,71 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-lead { font-size: 15px; line-height: 2; color: var(--ink-2); }
 .agent-top-visual { margin: 0; }
 
+/* 見出しの絵のまわりに、仕事の札を浮かべる（札は絵からはみ出すので、絵は内側の枠で丸く切る） */
+.agent-top--head .agent-top-visual { position: relative; overflow: visible; border-radius: 0; }
+.agent-top-photo { display: block; overflow: hidden; border-radius: 20px; }
+.agent-top--head .agent-top-visual:hover img { transform: none; }
+.agent-top-photo:hover img { transform: scale(1.03); }
+.agent-jobs { position: absolute; inset: 0; pointer-events: none; }
+.agent-jobs li { position: absolute; opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.agent-jobs li.is-on { opacity: 1; transform: none; }
+/* 札の置き場所は4つ（スマホは、絵の内側の2つ） */
+.agent-jobs li[data-slot="0"] { top: -20px; left: 8%; }
+.agent-jobs li[data-slot="1"] { top: 20%; left: -28px; }
+.agent-jobs li[data-slot="2"] { top: 46%; right: -24px; }
+.agent-jobs li[data-slot="3"] { bottom: -20px; left: 22%; }
+/* JavaScript が動かないときは、はじめの4枚を、決まった場所に出しておく */
+html:not(.js) .agent-jobs li:nth-child(-n + 4) { opacity: 1; transform: none; }
+html:not(.js) .agent-jobs li:nth-child(1) { top: -20px; left: 8%; }
+html:not(.js) .agent-jobs li:nth-child(2) { top: 20%; left: -28px; }
+html:not(.js) .agent-jobs li:nth-child(3) { top: 46%; right: -24px; }
+html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
+.agent-job {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 32px -14px color-mix(in srgb, var(--brand-1) 50%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--ink-3);
+  animation: agent-float 5s ease-in-out infinite;
+}
+.agent-jobs li:nth-child(even) .agent-job { animation-delay: -2.5s; }
+.agent-job::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat,
+    linear-gradient(135deg, var(--brand-1), var(--brand-3));
+}
+.agent-job b { font-size: 14px; font-weight: 700; color: var(--ink); }
+.agent-job i { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--brand-1) 10%, transparent); font-size: 11px; font-style: normal; font-weight: 700; letter-spacing: 0.04em; color: var(--brand-1); }
+@media (max-width: 960px) {
+  .agent-jobs li[data-slot="0"], html:not(.js) .agent-jobs li:nth-child(1) { top: 14px; left: 14px; }
+  .agent-jobs li[data-slot="2"], html:not(.js) .agent-jobs li:nth-child(3) { top: auto; bottom: 14px; right: 14px; }
+  html:not(.js) .agent-jobs li:nth-child(2), html:not(.js) .agent-jobs li:nth-child(4) { display: none; }
+}
+@media (max-width: 760px) {
+  .agent-job { padding: 7px 12px 7px 9px; gap: 6px; font-size: 11px; }
+  .agent-job b { font-size: 12px; }
+  .agent-job i { padding: 1px 6px; font-size: 10px; }
+  .agent-job::before { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-job { animation: none; }
+  .agent-jobs li { transition: none; }
+}
+
 /* 特徴の3つ */
 .agent-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
 .agent-points li { padding: 32px 32px 8px 0; }
