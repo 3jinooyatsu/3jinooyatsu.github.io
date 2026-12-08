@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261208f" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261208g" />
   <script src="../assets/theme.js"></script>
 </head>
 <body>
@@ -98,38 +98,75 @@
           <p class="sec-ja">おやつAIエージェントの特徴</p>
         </header>
 
-        <ol class="agent-points" data-carousel>
+        <!-- 大きな一文で言い切る。画面に入ると、3つの言葉にマーカーが順に引かれる（site.css。動きを減らす設定の人には、はじめから引いておく） -->
+        <p class="agent-statement" data-reveal><mark>会社ごとに生まれ</mark>、<br /><mark>いまの仕組みにつながり</mark>、<br /><mark>セキュリティまで見る</mark>AIエージェント。</p>
+
+        <ol class="agent-points">
           <li data-reveal>
             <span class="pl-no">01</span>
             <h3>会社ごとに生まれる、<br />専属のAIエージェント。</h3>
             <p>決まった型から選ぶのではなく、仕事の進め方をうかがってから、その会社のためだけに作ります。使うほどやり方を覚え、名前も会社でつけられます。</p>
           </li>
-          <li data-reveal style="--d: 80ms">
+          <li data-reveal style="--d: 120ms">
             <span class="pl-no">02</span>
             <h3>いまの仕組みにも、<br />新しい仕組みづくりにも。</h3>
             <p>いま使っているツールにつないで働きます。足りない仕組みは、その会社専用に作ります。構築と保守は、月額に含みます。</p>
           </li>
-          <li data-reveal style="--d: 160ms">
+          <li data-reveal style="--d: 240ms">
             <span class="pl-no">03</span>
             <h3>セキュリティ対策も、<br />いっしょに。</h3>
             <p>どのプランにも、セキュリティ対策エージェントが付きます。スプレッドシートの共有や、届いたアラートのメールなど、毎日の使い方に目を配ります。</p>
           </li>
         </ol>
 
-        <div class="agent-system" data-reveal>
+        <!-- 人を雇う場合とのくらべ。画面に入ると、1行ずつ、左の言葉に線が引かれ、右の言葉が現れる -->
+        <div class="agent-vs" data-reveal>
+          <h3 class="agent-vs-title">人を1人雇う前に、<br />くらべてみてください。</h3>
+          <table class="agent-vs-table">
+            <caption>人を1人雇う場合と、おやつAIエージェントのちがい</caption>
+            <thead>
+              <tr><td></td><th scope="col">人を1人雇う</th><th scope="col">おやつAIエージェント</th></tr>
+            </thead>
+            <tbody>
+              <tr style="--i: 0"><th scope="row">働き始めるまで</th><td class="agent-vs-a"><span>募集・面接で、数か月</span></td><td class="agent-vs-b">聞き取りから、すぐに試せる</td></tr>
+              <tr style="--i: 1"><th scope="row">教える手間</th><td class="agent-vs-a"><span>一から教える</span></td><td class="agent-vs-b">会社のやり方を、使うほど覚える</td></tr>
+              <tr style="--i: 2"><th scope="row">働く時間</th><td class="agent-vs-a"><span>決まった時間</span></td><td class="agent-vs-b">夜も、休みの日も</td></tr>
+              <tr style="--i: 3"><th scope="row">辞めたとき</th><td class="agent-vs-a"><span>引き継ぎと、また採用</span></td><td class="agent-vs-b">覚えたことは、会社に残る</td></tr>
+              <tr style="--i: 4"><th scope="row">仕組みづくり</th><td class="agent-vs-a"><span>別に頼む</span></td><td class="agent-vs-b">専用の仕組みも、月額に</td></tr>
+              <tr style="--i: 5"><th scope="row">セキュリティ</th><td class="agent-vs-a"><span>本人しだい</span></td><td class="agent-vs-b">セキュリティ対策エージェントが付く</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 Custom system ========== -->
+    <section class="sec" id="system" aria-labelledby="system-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--split" data-reveal>
+          <div>
+            <span class="sec-index" aria-hidden="true"></span>
+            <h2 class="sec-title" id="system-title">Custom system</h2>
+            <p class="sec-ja">専用システムも、月額に</p>
+          </div>
+          <div class="sec-head-side">
+            <p class="sec-desc">AIエージェントだけを置いても、仕事の材料がばらばらだと力を発揮できません。データの置き場所や、確かめる画面など、そのAIエージェントが働くための仕組みごと作ります。構築と保守は、月額に含みます。</p>
+          </div>
+        </header>
+
+        <div class="agent-system agent-system--sec" data-reveal>
           <figure class="agent-system-visual">
             <img src="img/system.jpg" alt="AIエージェントが、専用の管理画面と、書類・予定・データをつないで働く様子" width="1400" height="717" loading="lazy" />
           </figure>
           <div class="agent-system-text">
-            <h3 class="sub-title">Custom system<span>専用システムも、月額に</span></h3>
-            <p>AIエージェントだけを置いても、仕事の材料がばらばらだと力を発揮できません。データの置き場所や、確かめる画面など、そのAIエージェントが働くための仕組みごと作ります。</p>
-            <p>たとえば3時のおやつでは、自社で作った会計システムの中で、経理のAIエージェントがレシートの整理を手伝っています。</p>
+            <h3 class="agent-system-title">たとえば、3時のおやつでは。</h3>
+            <p>自社で作った会計システムの中で、経理のAIエージェントがレシートの整理を手伝っています。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== 02 Chat ========== -->
+    <!-- ========== 03 Chat ========== -->
     <section class="sec" id="chat" aria-labelledby="chat-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -230,7 +267,7 @@
       </div>
     </section>
 
-    <!-- ========== 03 Office ========== -->
+    <!-- ========== 04 Office ========== -->
     <section class="sec sec--tint" id="office" aria-labelledby="office-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -259,7 +296,7 @@
       </div>
     </section>
 
-    <!-- ========== 04 Examples ========== -->
+    <!-- ========== 05 Examples ========== -->
     <section class="sec" aria-labelledby="examples-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -366,7 +403,7 @@
       </div>
     </section>
 
-    <!-- ========== 05 Models ========== -->
+    <!-- ========== 06 Models ========== -->
     <section class="sec" id="models" aria-labelledby="models-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -440,7 +477,7 @@
       </div>
     </section>
 
-    <!-- ========== 06 Security ========== -->
+    <!-- ========== 07 Security ========== -->
     <section class="sec agent-sec-brand" aria-labelledby="security-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -490,7 +527,7 @@
       </div>
     </section>
 
-    <!-- ========== 07 Pricing ========== -->
+    <!-- ========== 08 Pricing ========== -->
     <section class="sec sec--dark" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="sec-head" data-reveal>
@@ -516,7 +553,7 @@
       </div>
     </section>
 
-    <!-- ========== 08 Members ========== -->
+    <!-- ========== 09 Members ========== -->
     <section class="sec" id="members" aria-labelledby="members-title">
       <div class="wrap">
         <header class="sec-head sec-head--split" data-reveal>
@@ -692,6 +729,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261208f"></script>
+  <script src="../assets/site.js?v=20261208g"></script>
 </body>
 </html>
