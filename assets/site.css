@@ -4374,9 +4374,9 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-system--sec { margin-top: 0; }
 
 /* 専用システム：材料から会社の人までを1本の流れにして、作る範囲に括弧をかける */
-.agent-flow { --dot: 14px; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 clamp(64px, 8vw, 112px); }
+.agent-flow { --dot: 14px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 clamp(64px, 8vw, 112px); }
 .agent-flow-bracket {
-  grid-column: 2 / 5; grid-row: 1; position: relative;
+  grid-column: 2 / 4; grid-row: 1; position: relative;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   margin: 0 0 28px; padding-bottom: 18px; text-align: center;
 }
@@ -4390,13 +4390,13 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-flow-steps li:last-child::after { display: none; }
 .agent-flow-steps li.is-built::before { border: 0; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
 .agent-flow-steps li.is-built::after { background: var(--brand-1); }
-.agent-flow-steps li:nth-child(4)::after { background: linear-gradient(90deg, var(--brand-1), var(--ink-3)); }
+.agent-flow-steps li:nth-child(3)::after { background: linear-gradient(90deg, var(--brand-1), var(--ink-3)); }
 .agent-flow-steps li.is-agent { --dot: 22px; }
 .agent-flow-steps li.is-agent::before { box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand-1) 14%, transparent); }
 .agent-flow-steps b { font-size: clamp(15px, 1.35vw, 18px); font-weight: 700; color: var(--ink); }
 .agent-flow-steps li:not(.is-built) b { color: var(--ink-2); }
 .agent-flow-tag { display: none; }
-.agent-flow-steps span { font-size: 12px; line-height: 1.7; color: var(--ink-3); }
+.agent-flow-steps span { font-size: 13px; line-height: 1.7; color: var(--ink-3); }
 .agent-flow-steps li.is-agent { padding-top: calc(14px + 22px); }
 .agent-flow-steps li.is-agent::before { top: -4px; }
 /* 動き：線が左から右へ引かれ、点と言葉が順に出て、最後に括弧が出る */
@@ -4421,7 +4421,7 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
   .agent-flow-steps li.is-agent::before { top: 0; left: 0; }
   .agent-flow-steps li::after { top: 10px; left: 10.25px; width: 1.5px; height: 100%; background: linear-gradient(180deg, var(--ink-3), var(--brand-1)); transform-origin: center top; }
   .agent-flow-steps li.is-built::after { background: var(--brand-1); }
-  .agent-flow-steps li:nth-child(4)::after { background: linear-gradient(180deg, var(--brand-1), var(--ink-3)); }
+  .agent-flow-steps li:nth-child(3)::after { background: linear-gradient(180deg, var(--brand-1), var(--ink-3)); }
   .agent-flow-steps li.is-built { background: linear-gradient(90deg, color-mix(in srgb, var(--brand-1) 7%, transparent), transparent 80%); padding-top: 14px; }
   .agent-flow-steps li.is-built + li:not(.is-built) { padding-top: 14px; }
   .agent-flow-steps li.is-built::before { top: 18px; }
@@ -4434,6 +4434,14 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 }
 .agent-system--sec .agent-system-text { margin-top: clamp(40px, 4vw, 56px); }
 .agent-system-title { font-size: clamp(20px, 2vw, 26px); font-weight: 700; line-height: 1.5; color: var(--ink); }
+.agent-system-points { display: grid; gap: 6px; }
+.agent-system-points li { display: flex; gap: 10px; }
+.agent-system-points li::before { content: "—"; flex: none; color: var(--brand-1); }
+/* PC は、文を左、絵を右に（スマホは、絵が上、文が下） */
+@media (min-width: 961px) {
+  .agent-system--sec { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .agent-system--sec .agent-system-text { order: -1; margin-top: 0; }
+}
 
 /* 専用システム：ばらばらの材料が、画面に集まってまとまる */
 .agent-system-visual.agent-system-visual--gather { position: relative; overflow: visible; }
