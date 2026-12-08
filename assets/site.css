@@ -4245,6 +4245,7 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
     linear-gradient(135deg, var(--brand-1), var(--brand-3));
 }
 .agent-job b { font-size: 14px; font-weight: 700; color: var(--ink); }
+.agent-job i { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--brand-1) 10%, transparent); font-size: 11px; font-style: normal; font-weight: 700; letter-spacing: 0.04em; color: var(--brand-1); }
 @media (max-width: 960px) {
   .agent-jobs li[data-slot="0"], html:not(.js) .agent-jobs li:nth-child(1) { top: 14px; left: 14px; }
   .agent-jobs li[data-slot="2"], html:not(.js) .agent-jobs li:nth-child(3) { top: auto; bottom: 14px; right: 14px; }
@@ -4253,6 +4254,7 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 @media (max-width: 760px) {
   .agent-job { padding: 7px 12px 7px 9px; gap: 6px; font-size: 11px; }
   .agent-job b { font-size: 12px; }
+  .agent-job i { padding: 1px 6px; font-size: 10px; }
   .agent-job::before { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
