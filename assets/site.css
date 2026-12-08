@@ -4196,6 +4196,19 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top--head { padding-top: 0; border-top: 0; }
 .agent-top-lead { font-size: 15px; line-height: 2; color: var(--ink-2); }
 .agent-top-visual { margin: 0; }
+/* 見出しを主役に：英語の見出しと同じ、ブランドの色の移り変わりで、大きく。PC は文と絵を半分ずつに */
+@media (min-width: 961px) { .agent-top--head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.agent-top--head .agent-top-catch {
+  width: fit-content;
+  padding-bottom: 0.06em;
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* 見出しの絵のまわりに、仕事の札を浮かべる（札は絵からはみ出すので、絵は内側の枠で丸く切る） */
 .agent-top--head .agent-top-visual { position: relative; overflow: visible; border-radius: 0; }
@@ -4236,43 +4249,51 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-job {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px 10px 12px;
+  gap: 10px;
+  padding: 13px 22px 13px 14px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in srgb, var(--brand-navy) 92%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px var(--line), 0 14px 32px -14px color-mix(in srgb, var(--brand-1) 50%, transparent);
-  font-size: 12px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--base) 14%, transparent), 0 18px 36px -14px color-mix(in srgb, var(--brand-navy) 70%, transparent);
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-  color: var(--ink-3);
+  color: color-mix(in srgb, var(--base) 72%, transparent);
   animation: agent-float 5s ease-in-out infinite;
 }
 .agent-jobs li:nth-child(even) .agent-job { animation-delay: -2.5s; }
 .agent-job::before {
   content: "";
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat,
     linear-gradient(135deg, var(--brand-1), var(--brand-3));
 }
-.agent-job b { font-size: 14px; font-weight: 700; color: var(--ink); }
-.agent-job i { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--brand-1) 10%, transparent); font-size: 11px; font-style: normal; font-weight: 700; letter-spacing: 0.04em; color: var(--brand-1); }
+.agent-job b { font-size: 17px; font-weight: 700; color: var(--base); }
+.agent-job i { padding: 3px 10px; border-radius: 999px; background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: 0.04em; color: var(--base); }
 @media (max-width: 960px) {
   .agent-jobs li[data-slot="0"], html:not(.js) .agent-jobs li:nth-child(1) { top: 14px; left: 14px; }
   .agent-jobs li[data-slot="2"], html:not(.js) .agent-jobs li:nth-child(3) { top: auto; bottom: 14px; right: 14px; }
   html:not(.js) .agent-jobs li:nth-child(2), html:not(.js) .agent-jobs li:nth-child(4) { display: none; }
 }
 @media (max-width: 760px) {
-  .agent-job { padding: 7px 12px 7px 9px; gap: 6px; font-size: 11px; }
-  .agent-job b { font-size: 12px; }
+  .agent-job { padding: 9px 15px 9px 10px; gap: 7px; font-size: 12px; }
+  .agent-job b { font-size: 14px; }
+  .agent-job i { padding: 2px 7px; font-size: 11px; }
+  .agent-job::before { width: 20px; height: 20px; }
+  .agent-top--head .agent-top-catch { font-size: min(26px, 6.3vw); }
+}
+/* iPhone SE などの狭い幅では、札が絵からはみ出さないよう、もう一回り小さく */
+@media (max-width: 374px) {
+  .agent-job { padding: 8px 12px 8px 8px; gap: 5px; font-size: 11px; }
+  .agent-job b { font-size: 13px; }
   .agent-job i { padding: 1px 6px; font-size: 10px; }
-  .agent-job::before { width: 16px; height: 16px; }
+  .agent-job::before { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .agent-statement mark,
