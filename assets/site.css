@@ -4268,7 +4268,6 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
   .agent-jobs li[data-slot="2"], html:not(.js) .agent-jobs li:nth-child(3) { top: auto; bottom: 14px; right: 14px; }
   html:not(.js) .agent-jobs li:nth-child(2), html:not(.js) .agent-jobs li:nth-child(4) { display: none; }
 }
-}
 @media (max-width: 760px) {
   .agent-job { padding: 7px 12px 7px 9px; gap: 6px; font-size: 11px; }
   .agent-job b { font-size: 12px; }
@@ -4366,6 +4365,7 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
   .agent-vs-br { display: inline; }
   .agent-vs-note { font-size: 11px; }
   .agent-vs-b::before { top: 0.5em; width: 8px; height: 8px; }
+}
 
 /* 専用システム・セキュリティ対策エージェント：画像と文の2列 */
 .agent-system,
