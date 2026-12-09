@@ -5224,8 +5224,10 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 }
 .gh-trial:hover { color: #fff; }
 @media (min-width: 961px) {
-  .gh.is-compact:not(.is-expanded) .gh-trial { display: inline-flex; margin-left: auto; margin-right: -4px; animation: gh-menu-in .45s var(--ease) .25s both; }
-  .gh.is-compact:not(.is-expanded) .gh-nav { position: absolute; }
+  /* ファーストビューの「無料で始める」が上に流れてきたら、そのボタンが右上へ飛んで、小さく形を変えて出る（動きは ai-agent/float-cta.js） */
+  .gh.is-compact.has-trial:not(.is-expanded) .gh-trial { display: inline-flex; margin-left: auto; margin-right: -4px; }
+  .gh.is-compact.has-trial:not(.is-expanded) .gh-nav { position: absolute; }
+  .agent-wake.is-handed .agent-wake-btn { visibility: hidden; }
 }
 @media (max-width: 960px) {
   .gh-trial { display: inline-flex; height: 36px; padding: 0 14px; margin-left: auto; margin-right: -28px; font-size: 12px; }
