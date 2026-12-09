@@ -1,5 +1,6 @@
 // AIエージェントのキャラクター（3D）。申込みのページと、準備の様子のページで使う。
 // ページには #stage（舞台）・#bubble（吹き出し）・.zzz（眠っているときの z）を置く。
+// AI Agent のページの「無料で始める」のとなりでも使う（そこでは、吹き出しを出さない）。
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -270,7 +271,9 @@ function resize() {
 addEventListener("resize", resize); resize();
 const clock = new THREE.Clock();
 let simT = 0;
-function frame() { const dt = Math.min(clock.getDelta(), 0.05); simT += dt; step(dt, simT); requestAnimationFrame(frame); }
+// 画面の外にあるあいだは、描かない（ページから loop.on を切りかえる）
+export const loop = { on: true };
+function frame() { const dt = Math.min(clock.getDelta(), 0.05); if (loop.on) { simT += dt; step(dt, simT); } requestAnimationFrame(frame); }
 // 確かめる用：動きを一気に最後まで進めて描く
 window.__settle = () => { for (let i = 0; i < 160; i++) { simT += 0.05; step(0.05, simT); } };
 // 目覚めの時間表（秒）

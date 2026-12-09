@@ -4193,13 +4193,23 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-price b { font-family: var(--font); font-size: clamp(40px, 4.4vw, 56px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
 .agent-top-price small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
 .agent-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
-/* 「無料で始める」：眠っている AI の頭が、ボタンの上からのぞく。乗せると、顔を上げる（申込みページの、眠っている AI につながる） */
-.btn--wake { position: relative; isolation: isolate; height: 58px; padding-left: 30px; padding-right: 11px; font-size: 16px; font-weight: 700; }
-.agent-top-actions:has(.btn--wake) { padding-top: 22px; }
-.btn--wake .btn-arrow--circle { width: 36px; height: 36px; background: rgb(255 255 255 / .18); color: var(--on-signal); }
-.btn-wake-bot { position: absolute; z-index: -1; left: 22px; top: -26px; width: 46px; height: 34px; overflow: hidden; border-radius: 46px 46px 0 0; background: radial-gradient(circle at 40% 35%, var(--base), var(--signal-soft) 75%); transition: transform .4s var(--ease); }
-.btn-wake-bot i { position: absolute; left: 12px; top: 15px; width: 22px; height: 6px; border-bottom: 2.5px solid var(--signal); border-radius: 0 0 50% 50%; }
-.btn--wake:hover .btn-wake-bot { transform: translateY(-6px); }
+/* 「無料で始める」：右どなりで、申込みページと同じ 3D の AI が眠っている。ボタンに乗せると起きる（動きは ai-agent/agent-wake.js） */
+.agent-wake { position: relative; display: inline-flex; align-items: center; }
+.agent-wake-btn { height: 58px; padding-left: 30px; padding-right: 11px; font-size: 16px; font-weight: 700; }
+.agent-wake-btn .btn-arrow--circle { width: 36px; height: 36px; background: rgb(255 255 255 / .18); color: var(--on-signal); }
+.agent-wake:hover .agent-wake-btn { background: var(--signal-fill-hover); }
+.agent-wake:hover .btn-arrow--circle { transform: scale(1.1); }
+.agent-wake:hover .btn-arrow--circle svg { transform: translateX(2px); }
+.agent-wake-stage { position: relative; display: block; flex: none; width: 190px; height: 190px; margin: -50px -40px -50px -16px; pointer-events: none; }
+.agent-wake-stage canvas { display: block; width: 100%; height: 100%; }
+.agent-wake .zzz { position: absolute; font-family: var(--font); font-weight: 600; color: var(--signal); opacity: 0; }
+.agent-wake .bubble { display: none; }
+.agent-wake-hello { position: absolute; left: 82%; top: 38px; padding: 6px 12px; border-radius: 12px; background: var(--base); box-shadow: 0 8px 20px -10px rgb(28 37 82 / .4); font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--ink); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+.agent-wake.is-awake .agent-wake-hello { opacity: 1; transform: none; transition-delay: 1.6s; }
+@media (max-width: 767px) {
+  .agent-wake-stage { width: 150px; height: 150px; margin: -40px -30px -40px -14px; }
+  .agent-wake-hello { left: auto; right: 24px; top: -14px; }
+}
 
 /* ページの見出し：トップの紹介と同じ形（罫線と上の余白だけ外す）。文は、説明の文 */
 .agent-top--head { padding-top: 0; border-top: 0; }
