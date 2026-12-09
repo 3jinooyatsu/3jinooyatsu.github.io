@@ -5223,8 +5223,6 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   white-space: nowrap;
 }
 .gh-trial:hover { color: #fff; }
-.gh-trial span { transition: transform .3s var(--ease); }
-.gh-trial:hover span { transform: translateX(3px); }
 @media (min-width: 961px) {
   .gh.is-compact:not(.is-expanded) .gh-trial { display: inline-flex; margin-left: auto; margin-right: -4px; animation: gh-menu-in .45s var(--ease) .25s both; }
   .gh.is-compact:not(.is-expanded) .gh-nav { position: absolute; }
