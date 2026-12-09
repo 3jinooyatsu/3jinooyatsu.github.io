@@ -4761,6 +4761,9 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.05em;
+  /* 字間を詰めると、最後の「0」が箱の右からはみ出し、色が塗られずに切れる。右に余白を足して塗る範囲を広げ、並びは外側の負の余白で戻す */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
   background: linear-gradient(110deg, var(--night-ink) 0%, var(--brand-3) 40%, var(--brand-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -4987,4 +4990,81 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ch, .js [data-reveal], .js .hero-lead, .js .hero-actions, .js .hero-dial, .js .hero-meta { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- AI Agent の料金：無料トライアルが主役、続けるなら は控えめに ---------- */
+.agent-price { display: grid; grid-template-columns: minmax(0, 1.35fr) 72px minmax(0, 1fr); align-items: stretch; margin-top: clamp(28px, 3vw, 44px); }
+.agent-price-card { display: flex; flex-direction: column; padding: clamp(30px, 3.6vw, 46px); border-radius: 28px; }
+.agent-price-card--trial {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 100% at 0% 0%, color-mix(in srgb, var(--brand-1) 50%, transparent), transparent 70%),
+    radial-gradient(70% 100% at 100% 100%, color-mix(in srgb, var(--brand-2) 35%, transparent), transparent 70%),
+    var(--brand-navy-2);
+  box-shadow: 0 50px 90px -50px color-mix(in srgb, var(--brand-1) 90%, transparent);
+}
+.agent-price-card--trial::before { content: ""; position: absolute; inset: 0; z-index: -1; padding: 2px; border-radius: inherit; background: linear-gradient(130deg, var(--brand-1), var(--brand-2), var(--brand-3)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.agent-price-card--paid { background: color-mix(in srgb, var(--base) 4%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--base) 10%, transparent) inset; }
+.agent-price-when { margin-bottom: 6px; font: 700 12px / 1 var(--font); letter-spacing: 0.14em; color: var(--brand-3); }
+.agent-price-card--paid .agent-price-when { color: var(--night-sub); }
+.agent-price-name { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--night-ink); }
+.agent-price-card--paid .agent-price-name { color: var(--night-sub); }
+.agent-price-num { display: flex; align-items: baseline; gap: 6px; margin: 0; font-weight: 700; color: var(--night-ink); }
+.agent-price-num b { display: inline-block; padding-right: 0.06em; font: 700 clamp(64px, 7vw, 96px) / 1 var(--font); letter-spacing: -0.03em; background: linear-gradient(110deg, var(--night-ink), var(--brand-3) 45%, var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-price-num small { font-size: clamp(16px, 1.5vw, 20px); }
+.agent-price-num--paid { color: var(--night-sub); }
+.agent-price-num--paid b { font-size: clamp(36px, 3.4vw, 48px); background: none; color: var(--night-ink); }
+.agent-price-num--paid small { font-size: 14px; }
+.agent-price-desc { margin: 14px 0 24px; padding-bottom: 24px; border-bottom: 1px solid color-mix(in srgb, var(--base) 12%, transparent); font-size: 15px; line-height: 1.7; color: var(--night-sub); }
+.agent-price-list { display: grid; flex: 1; align-content: start; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.agent-price-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--night-ink); }
+.agent-price-list svg { flex: none; width: 20px; height: 20px; margin-top: 2px; padding: 4px; border-radius: 50%; color: var(--base); background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
+.agent-price-card--paid .agent-price-list li { font-size: 14px; color: color-mix(in srgb, var(--night-ink) 80%, transparent); }
+.agent-price-card--paid .agent-price-list svg { background: color-mix(in srgb, var(--base) 16%, transparent); }
+.agent-price-btn { align-self: stretch; justify-content: center; margin-top: 30px; padding-block: 18px; font-size: 16px; }
+.agent-price-link { align-self: flex-start; margin-top: auto; padding-top: 28px; font-size: 14px; font-weight: 700; color: var(--night-sub); text-decoration: none; transition: color 0.2s ease; }
+.agent-price-link:hover { color: var(--night-ink); }
+/* 2枚のあいだ：点線と「気に入ったら」 */
+.agent-price-then { position: relative; display: grid; place-items: center; }
+.agent-price-then::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1.5px dashed color-mix(in srgb, var(--base) 30%, transparent); transform-origin: left center; }
+.agent-price-then span { position: relative; padding: 8px 0; writing-mode: vertical-rl; font-size: 12px; letter-spacing: 0.2em; color: var(--night-sub); background: var(--night); }
+/* 動き：無料のカードが先に、少し弾んで現れ、点線が右へ伸びて、続けるなら が追いかける。チェックは1つずつ */
+.js .agent-price[data-reveal] { opacity: 1; transform: none; }
+.js .agent-price[data-reveal] .agent-price-card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.12); }
+.js .agent-price[data-reveal] .agent-price-card--paid { transition-delay: 0.75s; }
+.js .agent-price[data-reveal] .agent-price-then::before { transform: scaleX(0); transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.4s; }
+.js .agent-price[data-reveal] .agent-price-then span { opacity: 0; transition: opacity 0.4s ease 0.6s; }
+.js .agent-price[data-reveal] .agent-price-list li { opacity: 0; transform: translateX(-8px); transition: opacity 0.4s ease, transform 0.5s var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.08s); }
+.js .agent-price[data-reveal] .agent-price-card--paid .agent-price-list li { transition-delay: calc(1s + var(--i, 0) * 0.08s); }
+.js .agent-price[data-reveal].is-in .agent-price-card,
+.js .agent-price[data-reveal].is-in .agent-price-list li { opacity: 1; transform: none; }
+.js .agent-price[data-reveal].is-in .agent-price-then::before { transform: none; }
+.js .agent-price[data-reveal].is-in .agent-price-then span { opacity: 1; }
+/* 「0」は、現れたあとに一度だけ、ぽんと弾む */
+.js .agent-price[data-reveal].is-in .agent-price-card--trial .agent-price-num b { animation: agent-price-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s both; }
+@keyframes agent-price-pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (hover: hover) {
+  .agent-price-card--trial .agent-price-btn { transition: transform 0.25s var(--ease), box-shadow 0.25s ease; }
+  .agent-price-card--trial .agent-price-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--brand-1) 90%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .agent-price[data-reveal] .agent-price-card,
+  .js .agent-price[data-reveal] .agent-price-list li,
+  .js .agent-price[data-reveal] .agent-price-then span { opacity: 1; transform: none; transition: none; }
+  .js .agent-price[data-reveal] .agent-price-then::before { transform: none; transition: none; }
+  .js .agent-price[data-reveal].is-in .agent-price-card--trial .agent-price-num b { animation: none; }
+}
+@media (max-width: 860px) {
+  .agent-price { grid-template-columns: minmax(0, 1fr); }
+  .agent-price-then { height: 64px; }
+  .agent-price-then::before { left: 50%; right: auto; top: 8px; bottom: 8px; border-top: 0; border-left: 1.5px dashed color-mix(in srgb, var(--base) 30%, transparent); transform-origin: center top; }
+  .agent-price-then span { padding: 0 10px; writing-mode: horizontal-tb; }
+  /* 1文字だけ次の行に落ちないよう、余白と文字を少し詰める */
+  .agent-price-card { padding: 26px 20px; border-radius: 22px; }
+  .agent-price-desc { font-size: min(14px, 3.7vw); }
+  .agent-price-list li, .agent-price-card--paid .agent-price-list li { gap: 10px; font-size: min(14px, 3.7vw); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .js .agent-price[data-reveal] .agent-price-then::before { transform: scaleY(0); }
 }
