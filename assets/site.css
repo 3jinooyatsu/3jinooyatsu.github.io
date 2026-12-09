@@ -4638,6 +4638,15 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .chat-steps b { font-size: clamp(17px, 1.5vw, 21px); }
 .chat-steps p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .chat-tag { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--night-ink); background: var(--brand-navy-2); }
+/* 見えてきたら、カードが1枚ずつ下からふわっと現れ、番号が少し遅れて浮かぶ */
+.js .chat-side[data-reveal] .chat-steps li { opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15); transition-delay: calc(0.25s + var(--i, 0) * 0.14s); }
+.js .chat-side[data-reveal] .chat-step-n { opacity: 0; transform: translateX(-8px); transition: opacity 0.5s ease, transform 0.6s var(--ease); transition-delay: calc(0.45s + var(--i, 0) * 0.14s); }
+.js .chat-side[data-reveal].is-in .chat-steps li,
+.js .chat-side[data-reveal].is-in .chat-step-n { opacity: 1; transform: none; }
+.js .chat-side[data-reveal].is-in .chat-steps li:hover, .chat-steps li:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-1) 30%, var(--line)) inset, 0 22px 44px -28px rgb(var(--signal-rgb) / .6); transition: transform 0.25s var(--ease), box-shadow 0.25s ease; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .chat-side[data-reveal] .chat-steps li, .js .chat-side[data-reveal] .chat-step-n { opacity: 1; transform: none; transition: none; }
+}
 /* 対応ツールは、カードより控えめに */
 .chat-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 4px 0 0; font-size: 14px; }
 .chat-tools span { font-size: 12px; color: var(--ink-3); }
