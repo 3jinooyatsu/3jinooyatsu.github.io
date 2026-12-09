@@ -4761,6 +4761,9 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.05em;
+  /* 字間を詰めると、最後の「0」が箱の右からはみ出し、色が塗られずに切れる。右に余白を足して塗る範囲を広げ、並びは外側の負の余白で戻す */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
   background: linear-gradient(110deg, var(--night-ink) 0%, var(--brand-3) 40%, var(--brand-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
