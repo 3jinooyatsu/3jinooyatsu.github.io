@@ -5151,3 +5151,86 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-ex-live i, .agent-name-plate i, .agent-name-card-face img { animation: none; }
   .agent-name-zzz i { animation: none; opacity: 0.5; }
 }
+
+/* ---------- 押せるボタンに見えるように：ふくらみ（上の光、下の影）と、押したときの沈み ---------- */
+.btn--primary,
+.agent-ex-yours-go,
+.agent-name-card-cta,
+.gh-trial {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14),
+    0 1px 2px rgb(15 26 36 / 0.12),
+    0 8px 18px -8px rgb(var(--signal-rgb) / 0.6);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 55%);
+  transition: background-color .25s ease, color .25s ease, transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn--primary:hover,
+.agent-wake:hover .agent-wake-btn,
+.agent-ex-yours:hover .agent-ex-yours-go,
+.agent-name-card-cta:hover,
+.gh-trial:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.36),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14),
+    0 2px 4px rgb(15 26 36 / 0.12),
+    0 16px 28px -12px rgb(var(--signal-rgb) / 0.7);
+}
+.btn--primary:active,
+.agent-wake:active .agent-wake-btn,
+.agent-ex-yours:active .agent-ex-yours-go,
+.agent-name-card-cta:active,
+.gh-trial:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.18),
+    0 1px 2px rgb(15 26 36 / 0.1);
+  transition-duration: .08s;
+}
+/* AI Agent のページと、トップの AI Agent の紹介のボタンは、ブランドの色の移り変わりの上に光を重ねる */
+.agent-page .btn--primary,
+.btn--primary.agent-home-btn,
+.agent-ex-yours-go,
+.agent-name-card-cta,
+.gh-trial {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%), linear-gradient(120deg, var(--brand-1), var(--brand-2));
+}
+.agent-page .btn--primary:hover { background-color: var(--signal-fill); }
+/* 右上のお問い合わせ（黒）にも、同じふくらみを */
+.gh-cta { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.4), 0 8px 18px -10px rgb(0 0 0 / 0.55); transition: background-color .25s ease, transform .25s var(--ease), box-shadow .25s var(--ease), opacity .4s ease, translate .55s var(--ease), visibility 0s; }
+.gh-cta:hover { transform: translateY(-1px); }
+.gh-cta:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.4); }
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary:hover, .btn--primary:active, .agent-name-card-cta:hover, .gh-trial:hover, .gh-cta:hover { transform: none; }
+}
+
+/* ---------- 右上の「無料で始める」（AI Agent のページ）：スクロールしてメニューが小さくなったら、Menu のとなりに出る ---------- */
+.gh-trial {
+  --signal-rgb: 59 91 246;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: var(--brand-1);
+  color: #fff;
+  font-family: var(--font-ja);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.gh-trial:hover { color: #fff; }
+.gh-trial span { transition: transform .3s var(--ease); }
+.gh-trial:hover span { transform: translateX(3px); }
+@media (min-width: 961px) {
+  .gh.is-compact:not(.is-expanded) .gh-trial { display: inline-flex; margin-left: auto; margin-right: -4px; animation: gh-menu-in .45s var(--ease) .25s both; }
+  .gh.is-compact:not(.is-expanded) .gh-nav { position: absolute; }
+}
+@media (max-width: 960px) {
+  .gh-trial { display: inline-flex; height: 36px; padding: 0 14px; margin-left: auto; margin-right: -28px; font-size: 12px; }
+  .gh.is-open .gh-trial { visibility: hidden; }
+}
+
