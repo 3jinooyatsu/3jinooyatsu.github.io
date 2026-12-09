@@ -5087,10 +5087,6 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 }
 
 /* ---------- 見出しの横の説明をやめたあと、残した一言を、節のデザインの中に入れる ---------- */
-/* Live Office：一覧の4つ目として「あなたの会社にも」 */
-.agent-office-thumb--yours { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)); box-shadow: 0 10px 24px -14px rgb(var(--signal-rgb) / 0.6); }
-.agent-office-thumb--yours svg { width: 26px; height: 26px; fill: none; stroke: var(--base); stroke-width: 2.4; stroke-linecap: round; }
-.agent-office-yours strong { background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Examples：上に「社内で、いま動いている」の札、下に「あなたの会社なら」の帯 */
 .agent-ex-live { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 8px 16px 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--base); font-size: 13px; font-weight: 500; color: var(--ink-2); }
@@ -5122,7 +5118,6 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-ex-live { align-items: flex-start; border-radius: 14px; font-size: 12px; line-height: 1.7; }
   .agent-ex-live i { flex: none; margin-top: 6px; }
   .agent-ex-yours { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
-  .agent-office-points[data-carousel] .agent-office-thumb--yours { width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .agent-name-card { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; margin-top: 32px; padding-top: 28px; }
   .agent-name-plate { min-width: 0; width: 100%; font-size: 18px; }
   .pc-only { display: none; }
