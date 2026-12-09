@@ -1024,7 +1024,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 /* AI Agent のページは、ゆっくり出す */
-.js .agent-page [data-reveal] { transition: opacity 1.8s ease, transform 2s var(--ease); transition-delay: var(--d, 0ms); }
+.js .agent-page [data-reveal] { transition: opacity 0.9s ease, transform 1s var(--ease); transition-delay: var(--d, 0ms); }
 
 /* =========================================================
    01 About
@@ -4264,30 +4264,29 @@ body:has(.rdlg[open]) { overflow: hidden; }
   opacity: 0;
   filter: blur(6px);
   transform: translateY(14px) scale(0.94);
-  transition: opacity 2.2s cubic-bezier(0.45, 0, 0.25, 1), transform 2.8s cubic-bezier(0.25, 0.8, 0.25, 1), filter 2.2s cubic-bezier(0.45, 0, 0.25, 1);
+  transition: opacity 0.9s cubic-bezier(0.45, 0, 0.25, 1), transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.9s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .agent-jobs li.is-on { opacity: 1; filter: none; transform: none; }
 .agent-jobs li.is-leaving {
   opacity: 0;
   filter: blur(4px);
   transform: translateY(-10px) scale(0.98);
-  transition: opacity 2s cubic-bezier(0.45, 0, 0.55, 1), transform 2.2s cubic-bezier(0.45, 0, 0.55, 1), filter 2s cubic-bezier(0.45, 0, 0.55, 1);
+  transition: opacity 0.7s cubic-bezier(0.45, 0, 0.55, 1), transform 0.8s cubic-bezier(0.45, 0, 0.55, 1), filter 0.7s cubic-bezier(0.45, 0, 0.55, 1);
 }
-/* 札の置き場所は、PC は7つ（一度に出るのは4枚。どこに出るかは毎回変わる）、スマホは絵の内側の2つ */
-.agent-jobs li[data-slot="0"] { top: -20px; left: 8%; }
-.agent-jobs li[data-slot="1"] { top: 20%; left: -28px; }
-.agent-jobs li[data-slot="2"] { top: 46%; right: -24px; }
-.agent-jobs li[data-slot="3"] { bottom: -20px; left: 22%; }
-/* PC だけで使う置き場所（site.js が、空いている場所から選んで出す） */
-.agent-jobs li[data-slot="4"] { top: 7%; right: -24px; }
-.agent-jobs li[data-slot="5"] { top: 62%; left: -28px; }
-.agent-jobs li[data-slot="6"] { bottom: 14%; right: -24px; }
-/* JavaScript が動かないときは、はじめの4枚を、決まった場所に出しておく */
-html:not(.js) .agent-jobs li:nth-child(-n + 4) { opacity: 1; filter: none; transform: none; }
-html:not(.js) .agent-jobs li:nth-child(1) { top: -20px; left: 8%; }
-html:not(.js) .agent-jobs li:nth-child(2) { top: 20%; left: -28px; }
-html:not(.js) .agent-jobs li:nth-child(3) { top: 46%; right: -24px; }
-html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
+/* 札の置き場所は、エージェントの顔にかからないところだけ。上は空と窓（t）、下は机の手前（b）。左右に2つずつ。
+   一度に出るのは2枚で、上に1枚・下に1枚を、左右反対の側に出す（site.js） */
+.agent-jobs li[data-slot="tl1"] { top: -20px; left: 6%; }
+.agent-jobs li[data-slot="tl2"] { top: 15%; left: -28px; }
+.agent-jobs li[data-slot="tr1"] { top: -20px; right: 6%; }
+.agent-jobs li[data-slot="tr2"] { top: 5%; right: -24px; }
+.agent-jobs li[data-slot="bl1"] { bottom: -20px; left: 4%; }
+.agent-jobs li[data-slot="bl2"] { bottom: 5%; left: -28px; }
+.agent-jobs li[data-slot="br1"] { bottom: -20px; right: 6%; }
+.agent-jobs li[data-slot="br2"] { bottom: 10%; right: -24px; }
+/* JavaScript が動かないときは、はじめの2枚を、決まった場所に出しておく */
+html:not(.js) .agent-jobs li:nth-child(-n + 2) { opacity: 1; filter: none; transform: none; }
+html:not(.js) .agent-jobs li:nth-child(1) { top: -20px; left: 6%; }
+html:not(.js) .agent-jobs li:nth-child(2) { bottom: -20px; right: 6%; }
 .agent-job {
   display: inline-flex;
   align-items: center;
@@ -4319,9 +4318,9 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-job b { font-size: 17px; font-weight: 700; color: var(--base); }
 .agent-job i { padding: 3px 10px; border-radius: 999px; background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: 0.04em; color: var(--base); }
 @media (max-width: 960px) {
-  .agent-jobs li[data-slot="0"], html:not(.js) .agent-jobs li:nth-child(1) { top: 14px; left: 14px; }
-  .agent-jobs li[data-slot="2"], html:not(.js) .agent-jobs li:nth-child(3) { top: auto; bottom: 14px; right: 14px; }
-  html:not(.js) .agent-jobs li:nth-child(2), html:not(.js) .agent-jobs li:nth-child(4) { display: none; }
+  /* 狭い画面では、絵の内側の左上と右下 */
+  .agent-jobs li[data-slot^="t"], html:not(.js) .agent-jobs li:nth-child(1) { top: 12px; left: 12px; right: auto; bottom: auto; }
+  .agent-jobs li[data-slot^="b"], html:not(.js) .agent-jobs li:nth-child(2) { top: auto; left: auto; bottom: 12px; right: 12px; }
 }
 @media (max-width: 760px) {
   .agent-job { padding: 9px 15px 9px 10px; gap: 7px; font-size: 12px; }
@@ -4370,11 +4369,11 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 }
 .agent-statement mark:nth-of-type(2) { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--brand-1) 24%, transparent) 62%); }
 .agent-statement mark:nth-of-type(3) { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--brand-2) 28%, transparent) 62%); }
-.js .agent-statement[data-reveal] mark { background-size: 0% 100%; transition: background-size 2.2s cubic-bezier(0.65, 0, 0.35, 1); }
+.js .agent-statement[data-reveal] mark { background-size: 0% 100%; transition: background-size 1s cubic-bezier(0.65, 0, 0.35, 1); }
 .js .agent-statement[data-reveal].is-in mark { background-size: 100% 100%; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(1) { transition-delay: 1s; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(2) { transition-delay: 2.2s; }
-.js .agent-statement[data-reveal].is-in mark:nth-of-type(3) { transition-delay: 3.4s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(1) { transition-delay: 0.4s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(2) { transition-delay: 0.95s; }
+.js .agent-statement[data-reveal].is-in mark:nth-of-type(3) { transition-delay: 1.5s; }
 /* 一文の下の3つは、小さく、罫線だけで */
 .agent-statement + .agent-points .pl-no { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
 .agent-statement + .agent-points h3 { margin: 12px 0 12px; font-size: clamp(17px, 1.5vw, 20px); }
@@ -4403,7 +4402,7 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-vs-b::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1em; height: 1em; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .agent-vs-note { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3); }
 /* 見えてきたら：右の答えが1行ずつ現れる */
-.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 1.2s ease, transform 1.4s var(--ease); transition-delay: calc(0.6s + var(--i, 0) * 0.3s); }
+.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 0.6s ease, transform 0.7s var(--ease); transition-delay: calc(0.3s + var(--i, 0) * 0.12s); }
 .js .agent-vs[data-reveal].is-in .agent-vs-b { opacity: 1; transform: none; }
 
 /* 専用システムのセクション：画像と文の2列（上に見出しがあるので、上の余白は詰める） */
@@ -4436,11 +4435,11 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 .agent-flow-steps li.is-agent { padding-top: calc(14px + 22px); }
 .agent-flow-steps li.is-agent::before { top: -4px; }
 /* 動き：線が左から右へ引かれ、点と言葉が順に出て、最後に括弧が出る */
-.js .agent-flow[data-reveal] .agent-flow-steps li::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(1s + var(--i) * 0.9s); }
+.js .agent-flow[data-reveal] .agent-flow-steps li::after { transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.45s + var(--i) * 0.4s); }
 .js .agent-flow[data-reveal] .agent-flow-steps li > * ,
-.js .agent-flow[data-reveal] .agent-flow-steps li::before { opacity: 0; transition: opacity 1.2s ease, transform 1.4s var(--ease); transition-delay: calc(0.6s + var(--i) * 0.9s); }
+.js .agent-flow[data-reveal] .agent-flow-steps li::before { opacity: 0; transition: opacity 0.6s ease, transform 0.7s var(--ease); transition-delay: calc(0.25s + var(--i) * 0.4s); }
 .js .agent-flow[data-reveal] .agent-flow-steps li > * { transform: translateY(8px); }
-.js .agent-flow[data-reveal] .agent-flow-bracket { opacity: 0; transform: translateY(10px); transition: opacity 1.6s ease, transform 1.8s var(--ease); transition-delay: 5.2s; }
+.js .agent-flow[data-reveal] .agent-flow-bracket { opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.9s var(--ease); transition-delay: 2s; }
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li::after { transform: none; }
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li > *,
 .js .agent-flow[data-reveal].is-in .agent-flow-steps li::before,
@@ -4510,9 +4509,9 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat,
     linear-gradient(135deg, var(--brand-1), var(--brand-3));
 }
-.js .agent-system--sec.is-in .agent-gather li { animation: agent-gather 6.8s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.6s + var(--i) * 0.24s); }
-.js .agent-system--sec.is-in .agent-gather-glow { animation: agent-gather-glow 3.2s ease both; animation-delay: 5.8s; }
-.js .agent-system--sec.is-in .agent-gather-done { opacity: 1; transform: translate(-50%, 0); transition: opacity 1.6s ease, transform 1.8s var(--ease); transition-delay: 7.2s; }
+.js .agent-system--sec.is-in .agent-gather li { animation: agent-gather 3.6s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+.js .agent-system--sec.is-in .agent-gather-glow { animation: agent-gather-glow 1.8s ease both; animation-delay: 3s; }
+.js .agent-system--sec.is-in .agent-gather-done { opacity: 1; transform: translate(-50%, 0); transition: opacity 0.8s ease, transform 0.9s var(--ease); transition-delay: 3.7s; }
 html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 @keyframes agent-gather {
   0% { opacity: 0; left: var(--x); top: var(--y); transform: translate(-50%, -50%) translateY(14px) rotate(var(--r)) scale(0.92); }
@@ -4575,7 +4574,7 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .agent-office figcaption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
 /* いまのオフィス（埋め込み）。つながったときだけ、写真と入れかえる */
 .agent-office { position: relative; }
-.agent-office-frame { position: absolute; z-index: 1; top: 0; left: 0; right: 0; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+.agent-office-frame { position: absolute; z-index: 1; top: 0; left: 0; right: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
 .agent-office-frame.is-on { opacity: 1; pointer-events: auto; }
 /* 枠は、場所をとらない影で描く（線で描くと中が16:9より1px低くなり、オフィスの中がスクロールできてしまう） */
 .agent-office-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: var(--fill); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -32px rgb(var(--signal-rgb) / 0.35); }
@@ -4786,9 +4785,9 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .agent-models-stat b { transform-origin: center; }
 .agent-models-more.is-intro .agent-models-stat-pre,
 .agent-models-more.is-intro .agent-models-stat-post { opacity: 0; transform: translateY(12px); }
-.agent-models-more.is-settled .agent-models-stat b { transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.agent-models-more.is-settled .agent-models-stat b { transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .agent-models-more.is-settled .agent-models-stat-pre,
-.agent-models-more.is-settled .agent-models-stat-post { transition: opacity 1.2s ease 1s, transform 1.2s ease 1s; }
+.agent-models-more.is-settled .agent-models-stat-post { transition: opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s; }
 .agent-models-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
 @media (max-width: 1080px) { .agent-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1080px) {

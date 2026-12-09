@@ -692,26 +692,22 @@
   const jobs = document.querySelector(".agent-jobs");
   if (jobs) {
     const items = [...jobs.children];
-    const wide = window.matchMedia("(min-width: 961px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const roomy = window.matchMedia("(min-width: 1260px)");
-    // 画面が狭い PC では、右上の場所（4）が、左上の札とぶつかるので使わない
-    const places = () => (wide.matches ? (roomy.matches ? ["0", "1", "2", "3", "4", "5", "6"] : ["0", "1", "2", "3", "5", "6"]) : ["0", "2"]);
-    const count = () => (wide.matches ? 4 : 2);
+    // 置き場所は、エージェントの顔にかからないところだけ（site.css）。上に1枚・下に1枚を、左右反対の側に出す
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
-    const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     let shown = [];
     let next = 0;
     const lay = () => {
       items.forEach((li) => { li.classList.remove("is-on", "is-leaving"); li.removeAttribute("data-slot"); });
-      const first = wide.matches && !still ? shuffle(places()).slice(0, count()) : places().slice(0, count());
-      shown = first.map((slot, i) => { const li = items[i]; li.dataset.slot = slot; return li; });
+      // 場所の名前は「段（t 上・b 下）＋側（l 左・r 右）＋番号」
+      const left = still || Math.random() < 0.5;
+      const top = `t${left ? "l" : "r"}${still ? 1 : pick([1, 2])}`;
+      const bottom = `b${left ? "r" : "l"}${still ? 1 : pick([1, 2])}`;
+      shown = [top, bottom].map((slot, i) => { const li = items[i]; li.dataset.slot = slot; return li; });
       next = shown.length;
-      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 1000 + i * 700));
+      shown.forEach((li, i) => setTimeout(() => li.classList.add("is-on"), still ? 0 : 500 + i * 450));
     };
     lay();
-    wide.addEventListener("change", lay);
-    roomy.addEventListener("change", lay);
     if (!still && items.length > shown.length) {
       let turn = 0;
       setInterval(() => {
@@ -728,14 +724,12 @@
           let li = items[next % items.length];
           while (shown.includes(li)) { next += 1; li = items[next % items.length]; }
           next += 1;
-          // 空いている場所のうち、いま消えた場所とは別のところに出す（空きがなければ、同じ場所）
-          const used = shown.filter((x) => x !== out).map((x) => x.dataset.slot);
-          const open = places().filter((p) => !used.includes(p) && p !== freed);
-          li.dataset.slot = open.length ? pick(open) : freed;
+          // 同じ段・同じ側の、もう1つの場所に出す（左右の釣り合いは保ったまま、場所だけ変わる）
+          li.dataset.slot = freed.slice(0, 2) + (freed[2] === "1" ? "2" : "1");
           shown[k] = li;
           requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-on")));
-        }, 1600);
-      }, 6000);
+        }, 750);
+      }, 3500);
     }
   }
 
@@ -779,10 +773,10 @@
       const count = () => {
         const start = performance.now();
         const step = (now) => {
-          const t = Math.min(1, (now - start) / 3200);
+          const t = Math.min(1, (now - start) / 1800);
           el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
           if (t < 1) requestAnimationFrame(step);
-          else if (stage) setTimeout(settle, 700);
+          else if (stage) setTimeout(settle, 350);
           else el.style.width = "";
         };
         requestAnimationFrame(step);
