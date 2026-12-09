@@ -5120,6 +5120,12 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 .agent-name-plate i { width: 2px; height: 1.1em; background: var(--brand-1); animation: agent-caret 1.1s steps(1) infinite; }
 @keyframes agent-caret { 50% { opacity: 0; } }
 .agent-name-card-desc { text-wrap: pretty; margin-top: 14px; font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+.agent-name-card-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 13px 22px; border-radius: 99px; background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); color: var(--base); font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.agent-name-card-cta b { font-weight: 700; line-height: 1.5; }
+.agent-name-card-cta small { flex: none; white-space: nowrap; padding: 2px 8px; border-radius: 99px; background: rgb(255 255 255 / 0.22); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.agent-name-card-cta > span { flex: none; transition: transform .3s var(--ease); }
+.agent-name-card-cta:hover { color: var(--base); transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(var(--signal-rgb) / 0.7); }
+.agent-name-card-cta:hover > span { transform: translateX(3px); }
 .agent-name-card-hints { padding-left: 36px; border-left: 1px solid var(--line); }
 .agent-name-card-hints p { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--signal); }
 .agent-name-card-hints ul { display: grid; gap: 10px; margin-top: 14px; }
@@ -5135,6 +5141,8 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-ex-yours { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
   .agent-name-card { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 36px; padding: 24px 20px; }
   .agent-name-card-face { width: 140px; }
+  .agent-name-card-cta { display: flex; padding: 14px 20px; font-size: 13px; }
+  .agent-name-card-cta b { flex: 1; }
   .agent-name-card-title { font-size: 16px; }
   .agent-name-plate { font-size: 18px; }
   .agent-name-card-hints { grid-column: 1 / -1; }
