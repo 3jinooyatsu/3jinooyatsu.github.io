@@ -4805,6 +4805,8 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   --night-sub: #8D97A6;
   --night-text: #C3CAD4;
 }
+/* お問い合わせの帯は、ロゴと同じ、青・むらさき・水色の移り変わりにする（水色の端は、白い文字が読めるよう少し青に寄せる） */
+.agent-page .contact { background: linear-gradient(120deg, var(--brand-1) 0%, var(--brand-2) 55%, color-mix(in srgb, var(--brand-3) 75%, var(--brand-1)) 100%); }
 .agent-page .sec-title {
   width: fit-content;
   padding-bottom: 0.08em;
