@@ -5068,3 +5068,21 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
   .js .agent-price[data-reveal] .agent-price-then::before { transform: scaleY(0); }
 }
+
+/* ---------- トップの AI Agent の紹介：AI Agent のページと同じ色で ---------- */
+.agent-top-visual--jobs { position: relative; overflow: visible; border-radius: 0; }
+.agent-top-visual--jobs .agent-top-photo:hover img { transform: scale(1.03); }
+.agent-top-visual--jobs .agent-top-photo img { transition: transform 1.2s var(--ease); }
+.agent-home-catch { font-size: clamp(22px, 2.3vw, 34px); font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.agent-home-catch em { font-style: normal; background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-home-points { display: grid; gap: 10px; }
+.agent-home-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--ink-2); }
+.agent-home-points svg { flex: none; width: 20px; height: 20px; margin-top: 2px; padding: 4px; border-radius: 50%; color: var(--base); background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
+/* 無料で始められること：箱に入れず、細い色の線と色の文字で静かに */
+.agent-home-free { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 2px solid var(--brand-1); border-image: linear-gradient(180deg, var(--brand-1), var(--brand-3)) 1; }
+.agent-home-free b { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; letter-spacing: 0.04em; background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-home-free > span { font-size: 13px; color: var(--ink-3); }
+.btn--primary.agent-home-btn, .btn--primary.agent-home-btn:hover { background: linear-gradient(120deg, var(--brand-1), var(--brand-2)); color: var(--base); }
+@media (max-width: 760px) {
+  .agent-home-catch { font-size: min(24px, 6.2vw); }
+}

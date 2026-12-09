@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=20261210e" />
+  <link rel="stylesheet" href="assets/site.css?v=20261210f" />
   <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -157,22 +157,36 @@
           </div>
         </header>
 
-        <div class="agent-top" data-reveal>
-          <a href="ai-agent/" class="agent-top-visual" tabindex="-1" aria-hidden="true">
-            <img src="ai-agent/img/hero.jpg" alt="" width="1112" height="941" loading="lazy" />
-          </a>
+        <div class="agent-top agent-top--home" data-reveal>
+          <!-- 写真のまわりに、仕事の札を2枚ずつ出す（AI Agent のページと同じ。site.js） -->
+          <figure class="agent-top-visual agent-top-visual--jobs">
+            <a href="ai-agent/" class="agent-top-photo" tabindex="-1" aria-hidden="true"><img src="ai-agent/img/hero.jpg" alt="" width="1112" height="941" loading="lazy" /></a>
+            <ul class="agent-jobs" aria-hidden="true">
+              <li><span class="agent-job"><i>事務</i><b>請求書</b>を発行しました</span></li>
+              <li><span class="agent-job"><i>営業</i><b>新規のアポ</b>を獲得しました</span></li>
+              <li><span class="agent-job"><i>広告運用</i><b>新しいバナー</b>を作成しました</span></li>
+              <li><span class="agent-job"><i>経理</i><b>経費</b>を入力しました</span></li>
+              <li><span class="agent-job"><i>経営企画</i><b>売上の改善案</b>を出しました</span></li>
+              <li><span class="agent-job"><i>秘書</i><b>来週の予定</b>を調整しました</span></li>
+              <li><span class="agent-job"><i>マーケ</i><b>競合の動き</b>をまとめました</span></li>
+              <li><span class="agent-job"><i>カスタマー</i><b>問い合わせ</b>に返信しました</span></li>
+              <li><span class="agent-job"><i>総務</i><b>補助金の申請書</b>を作成しました</span></li>
+              <li><span class="agent-job"><i>広報</i><b>SNSの投稿</b>を3本作成しました</span></li>
+              <li><span class="agent-job"><i>採用</i><b>求人票</b>を作成しました</span></li>
+              <li><span class="agent-job"><i>情シス</i><b>共有の設定</b>を見直しました</span></li>
+            </ul>
+          </figure>
           <div class="agent-top-body">
             <img class="agent-logo" src="ai-agent/img/logo.png" alt="Oyatsu AI Agent" width="1000" height="118" loading="lazy" />
-            <p class="agent-top-catch">その会社のために生まれる、<br />AIエージェント。</p>
-            <ul class="agent-top-points">
-              <li>会社ごとに生まれる、専属のAIエージェント</li>
-              <li>いまの仕組みにも、新しい仕組みづくりにも対応</li>
-              <li>セキュリティ対策も、いっしょに</li>
+            <p class="agent-home-catch">その会社のために生まれる、<br /><em>AIエージェント。</em></p>
+            <ul class="agent-home-points">
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>会社ごとに生まれる、専属のAIエージェント</li>
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>いまの仕組みにも、新しい仕組みづくりにも対応</li>
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>セキュリティ対策も、いっしょに</li>
             </ul>
-            <p class="agent-top-price"><span>月額</span><b class="nobr">9,800<small>円〜</small></b></p>
+            <p class="agent-home-free"><b>無料で始められる</b><span>気に入ったら、月額<span class="nobr">9,800円〜</span>で続けられます</span></p>
             <div class="agent-top-actions">
-              <a href="ai-agent/" class="btn btn--primary btn--circle">サービスを見る<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
-              <a href="ai-agent/#members" class="link-arrow">社内で働くAIエージェント<span aria-hidden="true">→</span></a>
+              <a href="ai-agent/" class="btn btn--primary btn--circle agent-home-btn">サービスを見る<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
             </div>
           </div>
         </div>
