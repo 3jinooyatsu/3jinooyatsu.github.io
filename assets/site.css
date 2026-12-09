@@ -4233,6 +4233,24 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .js .agent-catch-line + .agent-catch-line > span { animation-delay: 0.85s, 2.9s; }
 @keyframes agent-catch-rise { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
 @keyframes agent-catch-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+/* site.js が1文字ずつに分けたら：小さな粒から、ふくらんで、少し弾んで現れる（動きを減らす設定では、止まった形だけ） */
+.agent-top-catch.is-split .agent-catch-line { overflow: visible; }
+.agent-top-catch.is-split .agent-catch-line > span { position: relative; background: none; color: inherit; animation: none; }
+.agent-catch-ch {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)) no-repeat;
+  background-size: var(--w, 100%) var(--h, 100%);
+  background-position: calc(var(--x, 0px) * -1) calc(var(--y, 0px) * -1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.js .agent-catch-ch { animation: agent-catch-pop .7s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(.4s + var(--i, 0) * 55ms); }
+@keyframes agent-catch-pop {
+  0% { opacity: 0; transform: translateY(.35em) scale(.3); filter: blur(4px); }
+  60% { opacity: 1; transform: translateY(-.06em) scale(1.08); filter: none; }
+  100% { opacity: 1; transform: none; }
+}
 
 /* 見出しの絵のまわりに、仕事の札を浮かべる（札は絵からはみ出すので、絵は内側の枠で丸く切る） */
 .agent-top--head .agent-top-visual { position: relative; overflow: visible; border-radius: 0; }
