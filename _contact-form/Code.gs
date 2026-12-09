@@ -4,6 +4,8 @@
  * 3時のおやつ サイトのお問い合わせフォーム（開発・採用・会社、各アプリのサポート）と、AIエージェントの無料お試しの受け口。
  * サイトから届いた内容を、このスプレッドシートに記録し、メールで知らせ、Slack に通知する。
  * 無料お試しは、申し込みごとに合言葉を作り、専用ページ（準備の様子）に、表示に要るものだけを返す。
+ * 無料お試しの15分の相談は、このアカウントのカレンダーの空きから選んでもらい、Google Meet つきの予定を作る（申し込んだ人だけが、合言葉で予約できる）。
+ *   カレンダーの予定を作るには、Apps Script の「サービス」に「Google Calendar API」を足す（手順は README.md）。
  *
  * 置き場所：記録用スプレッドシートの「拡張機能 → Apps Script」に貼り、ウェブアプリとして公開する（手順は README.md）。
  * 設定（Apps Script の「プロジェクトの設定 → スクリプト プロパティ」。変えるとすぐ反映され、再デプロイは不要）：
@@ -11,6 +13,11 @@
  *   SLACK_WEBHOOK_URL_RECRUIT    採用だけ別のチャンネルに送りたいとき（_DEVELOPMENT / _COMPANY / _APP も同じ）
  *   MAIL_TO                      通知メールの宛先（ないときは info@3jino-oyatsu.com）
  *   MAIL_TO_RECRUIT              採用だけ別の宛先にしたいとき（_DEVELOPMENT / _COMPANY / _APP も同じ）
+ *   BOOKING_HOURS                相談を受ける時間（ないときは 10:00-18:00。平日だけ、祝日は除く）
+ *   BOOKING_DAYS                 何日先まで選べるか（ないときは 14）
+ *   BOOKING_PER_DAY              1日に受ける相談の数（ないときは 2）
+ *   BOOKING_BUFFER               ほかの予定との間に空ける分（ないときは 105＝1時間45分。相談が長くなることがあるため）
+ *   BOOKING_INVITE               none にすると、お客さんに招待のメールを送らない（ないときは送る）
  */
 
 const DEFAULT_MAIL_TO = "info@3jino-oyatsu.com";
@@ -42,10 +49,11 @@ const BASE_COLUMNS = ["受付日時", "対応状況"];
 // 自動送信が続いたときに止める目安（10分間に受け付ける件数）
 const LIMIT_PER_10MIN = 30;
 
-// ブラウザで URL を開いたときの動作確認用。?status=合言葉 のときは、無料お試しの進み具合を返す
+// ブラウザで URL を開いたときの動作確認用。?status=合言葉 のときは、無料お試しの進み具合を返す。?slots=合言葉 のときは、相談の空き枠を返す
 function doGet(e) {
-  const token = e && e.parameter && e.parameter.status;
-  if (token != null) return json_(trialStatus_(String(token)));
+  const p = (e && e.parameter) || {};
+  if (p.status != null) return json_(trialStatus_(String(p.status)));
+  if (p.slots != null) return json_(trialSlots_(String(p.slots)));
   return json_({ ok: true, service: "3jino-oyatsu contact form" });
 }
 
@@ -54,6 +62,8 @@ function doPost(e) {
     const data = JSON.parse((e && e.parameter && e.parameter.payload) || "{}");
     // 人には見えない欄（website）が埋まっているのは自動送信。受け付けたふりをして捨てる
     if (data.website) return json_({ ok: true });
+    // 無料お試しの相談の予約（申込みとは別に、合言葉で受け付ける）
+    if (data.form === "book") return json_(bookTrial_(data));
     const entry = parse_(data);
     if (entry.type === "trial") entry.trial = parseTrial_(data.trial);
 
@@ -196,33 +206,157 @@ function recordTrial_(entry) {
   sheet.appendRow(header.map((label) => (label in values ? values[label] : "")));
 }
 
+// 合言葉の行を探す（なければ null）。get / set は、列の名前で読み書きする
+function trialRow_(token) {
+  if (!/^[0-9a-f]{64}$/.test(token)) return null;
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.trial.sheet);
+  if (!sheet || sheet.getLastRow() < 2) return null;
+  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const col = (name) => header.indexOf(name) + 1;
+  if (!col("合言葉")) return null;
+  const hit = sheet.getRange(2, col("合言葉"), sheet.getLastRow() - 1, 1).createTextFinder(token).matchEntireCell(true).findNext();
+  if (!hit) return null;
+  const at = hit.getRow();
+  const row = sheet.getRange(at, 1, 1, header.length).getValues()[0];
+  return {
+    get: (name) => (col(name) ? row[col(name) - 1] : ""),
+    set: (name, value) => {
+      if (!col(name)) { header.push(name); sheet.getRange(1, header.length).setValue(name).setFontWeight("bold"); }
+      sheet.getRange(at, col(name)).setValue(value);
+    },
+  };
+}
+
 // 専用ページに返すのは、表示に要るものだけ（お名前・メール・詳しく書いた文・使っている道具は返さない）。
 // 合言葉が合わない・終了したときは、あるかないかがわからないよう、同じ返事にする
 function trialStatus_(token) {
   const none = { ok: false };
-  if (!/^[0-9a-f]{64}$/.test(token)) return none;
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.trial.sheet);
-  if (!sheet || sheet.getLastRow() < 2) return none;
-  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
-  const col = (name) => header.indexOf(name) + 1;
-  const hit = sheet.getRange(2, col("合言葉"), sheet.getLastRow() - 1, 1).createTextFinder(token).matchEntireCell(true).findNext();
-  if (!hit) return none;
-  const row = sheet.getRange(hit.getRow(), 1, 1, header.length).getValues()[0];
-  const get = (name) => row[col(name) - 1];
-  const stage = TRIAL_STAGES.indexOf(String(get("段階")));
+  const r = trialRow_(token);
+  if (!r) return none;
+  const stage = TRIAL_STAGES.indexOf(String(r.get("段階")));
   if (stage < 0) return none;
-  const applied = get("受付日時");
+  const applied = r.get("受付日時");
   return {
     ok: true,
     stage,
-    name: String(get("呼び名")),
-    color: String(get("色")),
-    tone: String(get("話し方")),
-    jobs: String(get("職種")).split("、").filter(Boolean),
-    company: String(get("会社名") || ""),
+    name: String(r.get("呼び名")),
+    color: String(r.get("色")),
+    tone: String(r.get("話し方")),
+    jobs: String(r.get("職種")).split("、").filter(Boolean),
+    company: String(r.get("会社名") || ""),
     applied: applied instanceof Date ? applied.getTime() : null,
-    booked: String(get("相談の日時") || ""),
+    booked: String(r.get("相談の日時") || ""),
   };
+}
+
+// ---------- 無料お試し：15分の相談の予約（このアカウントのカレンダー） ----------
+const BOOKING_MINUTES = 15;
+const BOOKING_STEP = 30; // 枠の始まりの間隔（分）
+const DAY_MS = 86400000;
+const JST_MS = 9 * 3600000; // 日本時間は夏時間がないので、9時間ずらして日付を数える
+const BOOKING_TAG = "oyatsuTrial"; // このしくみで作った予定の印（1日の数を数える）
+
+function bookingSetting_(key, def) {
+  const v = PropertiesService.getScriptProperties().getProperty(key);
+  return v == null || String(v).trim() === "" ? def : String(v).trim();
+}
+
+// 日本時間の「◯月◯日（曜）HH:MM〜」
+function slotText_(ms) {
+  const d = new Date(ms + JST_MS);
+  const hh = String(d.getUTCHours()).padStart(2, "0"), mm = String(d.getUTCMinutes()).padStart(2, "0");
+  return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${"日月火水木金土"[d.getUTCDay()]}）${hh}:${mm}〜`;
+}
+
+// 空いている枠の始まり（ミリ秒）。翌日から BOOKING_DAYS 日先までの平日（祝日を除く）で、ほかの予定と重ならないもの
+function freeSlots_() {
+  const [from, to] = bookingSetting_("BOOKING_HOURS", "10:00-18:00").split("-").map((t) => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); });
+  const days = Number(bookingSetting_("BOOKING_DAYS", "14"));
+  const perDay = Number(bookingSetting_("BOOKING_PER_DAY", "2"));
+  const buffer = Number(bookingSetting_("BOOKING_BUFFER", "105")) * 60000;
+  const today = Math.floor((Date.now() + JST_MS) / DAY_MS);
+  const start = (today + 1) * DAY_MS - JST_MS, end = (today + 1 + days) * DAY_MS - JST_MS;
+
+  const cal = CalendarApp.getDefaultCalendar();
+  const busy = [], ours = {};
+  cal.getEvents(new Date(start), new Date(end)).forEach((e) => {
+    if (e.getMyStatus && e.getMyStatus() === CalendarApp.GuestStatus.NO) return; // 断った予定は、空きとみなす
+    const s = e.isAllDayEvent() ? e.getAllDayStartDate().getTime() : e.getStartTime().getTime();
+    const t = e.isAllDayEvent() ? e.getAllDayEndDate().getTime() : e.getEndTime().getTime();
+    busy.push([s, t]);
+    if (e.getTag(BOOKING_TAG) === "1") { const k = Math.floor((s + JST_MS) / DAY_MS); ours[k] = (ours[k] || 0) + 1; }
+  });
+  // 祝日（日本の祝日のカレンダーを、読めるときだけ使う）
+  const holidays = {};
+  try {
+    const h = CalendarApp.getCalendarById("ja.japanese#holiday@group.v.calendar.google.com");
+    if (h) h.getEvents(new Date(start), new Date(end)).forEach((e) => { holidays[Math.floor((e.getStartTime().getTime() + JST_MS) / DAY_MS)] = true; });
+  } catch (err) {
+    console.error("祝日のカレンダーを読めない", err);
+  }
+
+  const slots = [];
+  for (let k = today + 1; k < today + 1 + days; k++) {
+    const wd = new Date(k * DAY_MS).getUTCDay();
+    if (wd === 0 || wd === 6 || holidays[k] || (ours[k] || 0) >= perDay) continue;
+    for (let m = from; m + BOOKING_MINUTES <= to; m += BOOKING_STEP) {
+      const s = k * DAY_MS - JST_MS + m * 60000, t = s + BOOKING_MINUTES * 60000;
+      if (busy.some(([bs, bt]) => bs < t + buffer && bt > s - buffer)) continue;
+      slots.push(s);
+    }
+  }
+  return slots;
+}
+
+// エディタで1回実行する：カレンダーの権限の許可を求める画面を出し、空き枠の数と、予定を作れるかを確かめる（予定は作らない）
+function checkBooking() {
+  const slots = freeSlots_();
+  Calendar.Events.list("primary", { maxResults: 1, timeMin: new Date().toISOString() });
+  console.log(`空き枠：${slots.length} 件。最初の枠：${slots.length ? slotText_(slots[0]) : "なし"}。Google Calendar API：つながっています`);
+}
+
+// 空き枠を返す。予約できるのは「相談待ち」の申込みだけ。もう予約してあれば、その日時を返す
+function trialSlots_(token) {
+  const r = trialRow_(token);
+  if (!r || TRIAL_STAGES.indexOf(String(r.get("段階"))) !== 0) return { ok: false };
+  const booked = String(r.get("相談の日時") || "");
+  if (booked) return { ok: true, booked };
+  return { ok: true, slots: freeSlots_(), minutes: BOOKING_MINUTES };
+}
+
+// 予約する：空きをもう一度確かめてから、Google Meet つきの予定を作り、シートの「相談の日時」に書く
+function bookTrial_(data) {
+  const token = String(data.token || ""), start = Number(data.start);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (overLimit_()) return { ok: false, error: "busy" };
+    const r = trialRow_(token);
+    if (!r || TRIAL_STAGES.indexOf(String(r.get("段階"))) !== 0) return { ok: false };
+    const already = String(r.get("相談の日時") || "");
+    if (already) return { ok: false, error: "booked", booked: already };
+    if (!Number.isFinite(start) || !freeSlots_().includes(start)) return { ok: false, error: "taken" };
+    const email = String(r.get("メールアドレス") || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "failed" };
+    const who = [String(r.get("会社名") || ""), `${String(r.get("お名前") || "")}様`].filter((x) => x && x !== "様").join(" ");
+
+    const event = Calendar.Events.insert({
+      summary: `無料トライアルのご相談（15分）｜${who}`,
+      description: "おやつAIエージェントの無料トライアルの、15分のご相談です。任せたい仕事と、いま使っている道具について、お話をうかがいます。\n\n3時のおやつ合同会社",
+      start: { dateTime: new Date(start).toISOString(), timeZone: TIME_ZONE },
+      end: { dateTime: new Date(start + BOOKING_MINUTES * 60000).toISOString(), timeZone: TIME_ZONE },
+      attendees: [{ email }],
+      conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: "hangoutsMeet" } } },
+      extendedProperties: { private: { [BOOKING_TAG]: "1" } },
+    }, "primary", { conferenceDataVersion: 1, sendUpdates: bookingSetting_("BOOKING_INVITE", "all") === "none" ? "none" : "all" });
+
+    const text = slotText_(start);
+    r.set("相談の日時", text);
+    r.set("相談の予定", event.htmlLink || event.id || "");
+    return { ok: true, booked: text };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // ---------- メールで知らせる（返信すると、問い合わせた人に届く） ----------

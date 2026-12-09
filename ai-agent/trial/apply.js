@@ -2,9 +2,7 @@
 // 送り先は、お問い合わせと同じ受け口（_contact-form/Code.gs。form: "trial"）。受け口が返す合言葉で、専用ページのアドレスを作る。
 import { COLORS, hooks, say, setColor, state, stir } from "./agent.js";
 import { ENDPOINT, greetingOf, SLEEP_TALK } from "./common.js";
-
-// 相談の予約ページ（Google カレンダーの予約スケジュールの「埋め込み」の URL）。空のときは、メールで日時を相談する案内を出す
-const BOOKING_URL = "";
+import { mountBooking } from "./booking.js";
 
 const $ = (id) => document.getElementById(id);
 const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
@@ -173,8 +171,7 @@ function fallAsleep(token) {
     try { await navigator.clipboard.writeText(url); } catch { $("statusUrl").select(); document.execCommand?.("copy"); }
     $("copyUrl").textContent = "コピーしました";
   };
-  if (BOOKING_URL) $("bookingFrame").src = BOOKING_URL;
-  else { $("booking").hidden = true; $("bookingMail").hidden = false; }
+  mountBooking(token);
   sample();
   show(DONE);
 }
