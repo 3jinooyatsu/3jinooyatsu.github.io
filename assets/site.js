@@ -37,6 +37,39 @@
     }
   });
 
+  // ---------- AI Agent：見出しを1文字ずつ、小さな粒からふくらんで、ぽんと生まれるように出す ----------
+  // 色の移り変わりは、1文字ずつではなく、行ぜんたいで続いて見えるよう、文字ごとに色の位置をずらす
+  const catchLines = [...document.querySelectorAll(".agent-catch-line > span")];
+  if (catchLines.length) {
+    const title = catchLines[0].closest(".agent-top-catch");
+    title.setAttribute("aria-label", catchLines.map((l) => l.textContent).join(""));
+    let n = 0;
+    catchLines.forEach((line) => {
+      const text = line.textContent;
+      line.textContent = "";
+      line.setAttribute("aria-hidden", "true");
+      for (const ch of text) {
+        const span = document.createElement("span");
+        span.className = "agent-catch-ch";
+        span.style.setProperty("--i", n++);
+        span.textContent = ch;
+        line.appendChild(span);
+      }
+    });
+    title.classList.add("is-split");
+    const paint = () => catchLines.forEach((line) => {
+      line.querySelectorAll(".agent-catch-ch").forEach((c) => {
+        c.style.setProperty("--w", `${line.offsetWidth}px`);
+        c.style.setProperty("--h", `${line.offsetHeight}px`);
+        c.style.setProperty("--x", `${c.offsetLeft}px`);
+        c.style.setProperty("--y", `${c.offsetTop}px`);
+      });
+    });
+    paint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
+    window.addEventListener("resize", paint);
+  }
+
   const ready = () => root.classList.add("is-ready");
   if (document.fonts && document.fonts.ready) {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 500))]).then(ready);

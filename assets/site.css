@@ -4233,6 +4233,24 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .js .agent-catch-line + .agent-catch-line > span { animation-delay: 0.85s, 2.9s; }
 @keyframes agent-catch-rise { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
 @keyframes agent-catch-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+/* site.js が1文字ずつに分けたら：小さな粒から、ふくらんで、少し弾んで現れる（動きを減らす設定では、止まった形だけ） */
+.agent-top-catch.is-split .agent-catch-line { overflow: visible; }
+.agent-top-catch.is-split .agent-catch-line > span { position: relative; background: none; color: inherit; animation: none; }
+.agent-catch-ch {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)) no-repeat;
+  background-size: var(--w, 100%) var(--h, 100%);
+  background-position: calc(var(--x, 0px) * -1) calc(var(--y, 0px) * -1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.js .agent-catch-ch { animation: agent-catch-pop .7s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(.4s + var(--i, 0) * 55ms); }
+@keyframes agent-catch-pop {
+  0% { opacity: 0; transform: translateY(.35em) scale(.3); filter: blur(4px); }
+  60% { opacity: 1; transform: translateY(-.06em) scale(1.08); filter: none; }
+  100% { opacity: 1; transform: none; }
+}
 
 /* 見出しの絵のまわりに、仕事の札を浮かべる（札は絵からはみ出すので、絵は内側の枠で丸く切る） */
 .agent-top--head .agent-top-visual { position: relative; overflow: visible; border-radius: 0; }
@@ -4365,25 +4383,31 @@ html:not(.js) .agent-jobs li:nth-child(4) { bottom: -20px; left: 22%; }
 /* 人を雇う場合とのくらべ：箱は使わず、罫線の表で。画面に入ると、1行ずつ、左に線が引かれて右が現れる */
 .agent-vs { margin-top: clamp(80px, 9vw, 128px); }
 .agent-vs-title { margin-bottom: 4px; font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.5; }
-.agent-vs-table { width: 100%; border-collapse: collapse; }
-.agent-vs-table caption { margin-bottom: 18px; text-align: left; font-size: 13px; color: var(--ink-3); }
-.agent-vs-table thead th { padding: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-align: left; color: var(--ink-3); }
-.agent-vs-table thead th:last-child { color: var(--brand-1); }
-.agent-vs-table tbody tr { border-top: 1px solid var(--line); }
-.agent-vs-table tbody tr:last-child { border-bottom: 1px solid var(--line); }
-.agent-vs-table tbody th,
-.agent-vs-table tbody td { padding: 12px 24px 12px 0; vertical-align: baseline; text-align: left; }
-.agent-vs-table tbody th { width: 20%; font-size: 12px; font-weight: 700; color: var(--ink-3); }
-.agent-vs-table thead td { width: 20%; }
-.agent-vs-a { width: 30%; font-size: 14px; color: var(--ink-3); }
+.agent-vs-sub { margin-bottom: 22px; font-size: 13px; color: var(--ink-3); }
+.agent-vs-br { display: none; }
+/* 2枚のカード。行の高さを左右でそろえる（subgrid） */
+.agent-vs-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto repeat(7, auto); column-gap: 16px; }
+.agent-vs-card { display: grid; grid-row: span 8; grid-template-rows: subgrid; padding: 24px 28px 14px; border-radius: 22px; }
+.agent-vs-card dl { display: contents; }
+.agent-vs-card dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.agent-vs-card dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-3); }
+.agent-vs-card dd { margin: 0; }
+.agent-vs-card-title { margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--ink-3); }
+.agent-vs-card--human { background: color-mix(in srgb, var(--ink) 4%, var(--base)); }
+.agent-vs-card--ai { position: relative; isolation: isolate; background: var(--base); box-shadow: 0 24px 50px -28px rgb(var(--signal-rgb) / .55); }
+.agent-vs-card--ai::before { content: ""; position: absolute; inset: 0; z-index: -1; padding: 2px; border-radius: inherit; background: linear-gradient(130deg, var(--brand-1), var(--brand-2), var(--brand-3)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.agent-vs-card--ai .agent-vs-card-title { font-size: 16px; background: linear-gradient(120deg, var(--brand-1), var(--brand-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-vs-card--ai dt { color: var(--brand-1); }
+.agent-vs-a { font-size: 13px; color: var(--ink-3); }
 .agent-vs-a > span { position: relative; }
 .agent-vs-a > span::after { content: ""; position: absolute; left: -2px; right: -2px; top: 55%; height: 1px; background: color-mix(in srgb, var(--ink-3) 70%, transparent); transform-origin: left center; }
-.agent-vs-b { position: relative; padding-left: 20px !important; font-size: clamp(15px, 1.15vw, 17px); font-weight: 700; color: var(--ink); }
-.agent-vs-note { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3); }
-.agent-vs-br { display: none; }
-.agent-vs-b::before { content: ""; position: absolute; left: 0; top: calc(12px + 0.5em); width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); }
-.js .agent-vs[data-reveal] .agent-vs-a > span::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.8s + var(--i, 0) * 0.36s); }
-.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 1.4s ease, transform 1.6s var(--ease); transition-delay: calc(1.5s + var(--i, 0) * 0.36s); }
+.agent-vs-b { position: relative; padding-left: 1.4em; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+/* 答えの頭のチェック（ブランドの色の移り変わりを、チェックの形で切り抜く） */
+.agent-vs-b::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1em; height: 1em; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.agent-vs-note { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3); }
+/* 見えてきたら：左の打ち消し線が引かれ、右の答えが1行ずつ現れる */
+.js .agent-vs[data-reveal] .agent-vs-a > span::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.6s + var(--i, 0) * 0.3s); }
+.js .agent-vs[data-reveal] .agent-vs-b { opacity: 0; transform: translateX(-10px); transition: opacity 1.2s ease, transform 1.4s var(--ease); transition-delay: calc(1.2s + var(--i, 0) * 0.3s); }
 .js .agent-vs[data-reveal].is-in .agent-vs-a > span::after { transform: none; }
 .js .agent-vs[data-reveal].is-in .agent-vs-b { opacity: 1; transform: none; }
 
@@ -4518,24 +4542,12 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 }
 @media (max-width: 760px) {
   .agent-statement { font-size: min(24px, 6.2vw); }
-  .agent-vs-table,
-  .agent-vs-table caption,
-  .agent-vs-table tbody,
-  .agent-vs-table tbody tr,
-  .agent-vs-table tbody th,
-  .agent-vs-table tbody td { display: block; width: auto; }
-  .agent-vs-table thead { display: none; }
-  .agent-vs-table caption { margin-bottom: 20px; }
-  .agent-vs-table tbody tr { padding: 16px 0; }
-  .agent-vs-table tbody th,
-  .agent-vs-table tbody td { padding: 0; }
-  .agent-vs-table tbody td { margin-top: 4px; }
-  .agent-vs-table tbody th { font-size: 12px; }
-  .agent-vs-a { font-size: 13px; }
-  .agent-vs-b { font-size: 16px; padding-left: 18px !important; }
+  .agent-vs-sub { margin-bottom: 16px; }
+  .agent-vs-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 12px; }
+  .agent-vs-card { display: block; grid-row: auto; padding: 18px 18px 8px; }
+  .agent-vs-card dl { display: block; }
+  .agent-vs-card dl > div { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
   .agent-vs-br { display: inline; }
-  .agent-vs-note { font-size: 11px; }
-  .agent-vs-b::before { top: 0.5em; width: 8px; height: 8px; }
 }
 
 /* 専用システム・セキュリティ対策エージェント：画像と文の2列 */
