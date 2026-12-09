@@ -1,8 +1,9 @@
 /**
  * @OnlyCurrentDoc
  *
- * 3時のおやつ サイトのお問い合わせフォーム（開発・採用・会社、各アプリのサポート）の受け口。
+ * 3時のおやつ サイトのお問い合わせフォーム（開発・採用・会社、各アプリのサポート）と、AIエージェントの無料お試しの受け口。
  * サイトから届いた内容を、このスプレッドシートに記録し、メールで知らせ、Slack に通知する。
+ * 無料お試しは、申し込みごとに合言葉を作り、専用ページ（準備の様子）に、表示に要るものだけを返す。
  *
  * 置き場所：記録用スプレッドシートの「拡張機能 → Apps Script」に貼り、ウェブアプリとして公開する（手順は README.md）。
  * 設定（Apps Script の「プロジェクトの設定 → スクリプト プロパティ」。変えるとすぐ反映され、再デプロイは不要）：
@@ -23,7 +24,17 @@ const FORMS = {
   company: { sheet: "会社へのお問い合わせ", label: "会社へのお問い合わせ" },
   // 各アプリのサポートページ（どのアプリかは「アプリ」の列に入る）
   app: { sheet: "アプリのお問い合わせ", label: "アプリのお問い合わせ" },
+  // AIエージェントの1か月無料のお試し（専用ページの合言葉を作る）
+  trial: { sheet: "無料お試し", label: "AIエージェントの無料お試し" },
 };
+
+// 無料お試しの段階。シートの「段階」の列で選び直すと、専用ページの表示が変わる。
+// 専用ページは、この並びの番号で表示する（0 相談待ち／1〜4 準備の4つの項目／5 手順書／6 目覚めた）。「終了」にすると、専用ページは開けなくなる
+const TRIAL_STAGES = ["相談待ち", "準備：仕事とやり方", "準備：道具とつなぐ", "準備：セキュリティの見張り", "準備：動きの確かめ", "手順書を送った", "目覚めた"];
+const TRIAL_END = "終了";
+const TRIAL_TONES = ["ていねい", "やわらかい", "きびきび"];
+// 無料お試しのシートの左端に置く列。合言葉は、専用ページのアドレスの # の後ろに付く
+const TRIAL_COLUMNS = ["受付日時", "段階", "相談の日時", "合言葉", "お客さんの置き場", "会社名", "呼び名", "色", "話し方", "職種"];
 
 // シートの左端に必ず置く列。「対応状況」はチームで書き換えて使う
 const BASE_COLUMNS = ["受付日時", "対応状況"];
@@ -31,8 +42,10 @@ const BASE_COLUMNS = ["受付日時", "対応状況"];
 // 自動送信が続いたときに止める目安（10分間に受け付ける件数）
 const LIMIT_PER_10MIN = 30;
 
-// ブラウザで URL を開いたときの動作確認用
-function doGet() {
+// ブラウザで URL を開いたときの動作確認用。?status=合言葉 のときは、無料お試しの進み具合を返す
+function doGet(e) {
+  const token = e && e.parameter && e.parameter.status;
+  if (token != null) return json_(trialStatus_(String(token)));
   return json_({ ok: true, service: "3jino-oyatsu contact form" });
 }
 
@@ -42,16 +55,23 @@ function doPost(e) {
     // 人には見えない欄（website）が埋まっているのは自動送信。受け付けたふりをして捨てる
     if (data.website) return json_({ ok: true });
     const entry = parse_(data);
+    if (entry.type === "trial") entry.trial = parseTrial_(data.trial);
 
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
       if (overLimit_()) return json_({ ok: false, error: "busy" });
       // 記録や Slack が失敗しても、メールが届けば受け付けとする
-      try {
-        record_(entry);
-      } catch (err) {
-        console.error("スプレッドシートへの記録に失敗", err);
+      if (entry.trial) {
+        // 無料お試しは、記録できないと専用ページが作れないので、失敗をそのまま返す
+        entry.trial.token = newToken_();
+        recordTrial_(entry);
+      } else {
+        try {
+          record_(entry);
+        } catch (err) {
+          console.error("スプレッドシートへの記録に失敗", err);
+        }
       }
     } finally {
       lock.releaseLock();
@@ -63,7 +83,7 @@ function doPost(e) {
     } catch (err) {
       console.error("Slack への通知に失敗", err);
     }
-    return json_({ ok: true });
+    return json_(entry.trial ? { ok: true, token: entry.trial.token } : { ok: true });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: "failed" });
@@ -86,6 +106,23 @@ function parse_(data) {
     .filter((f) => f.label);
   const subject = text_(data.subject, 200) || `【${FORMS[type].label}】${name ? `${name}様` : email}`;
   return { type, name, email, subject, fields, at: new Date() };
+}
+
+// 無料お試しの、専用ページに出すもの（AIエージェントの見た目と、会社名）。決まった形のものだけを受け取る
+function parseTrial_(t) {
+  t = t && typeof t === "object" ? t : {};
+  const name = text_(t.name, 12);
+  if (!name) throw new Error("呼び名がない");
+  const color = String(t.color || "");
+  if (!/^#[0-9a-fA-F]{6}$/.test(color)) throw new Error("色が正しくない");
+  const tone = TRIAL_TONES.includes(t.tone) ? t.tone : TRIAL_TONES[0];
+  const jobs = (Array.isArray(t.jobs) ? t.jobs : []).slice(0, 20).map((j) => text_(j, 30)).filter(Boolean);
+  return { name, color, tone, jobs, company: text_(t.company, 100) };
+}
+
+// 推測されにくい合言葉（UUID 2つぶん、244ビットの乱数）
+function newToken_() {
+  return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "");
 }
 
 // 文字列にして前後の空白を取り、長さをそろえる。1行の項目は改行もつぶす
@@ -125,6 +162,67 @@ function record_(entry) {
     values[f.label] = f.value ? `'${f.value}` : "";
   });
   sheet.appendRow(header.map((label) => (label in values ? values[label] : "")));
+}
+
+// ---------- 無料お試し：シートに1行追加し、専用ページの進み具合を返す ----------
+function trialSheet_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName(FORMS.trial.sheet);
+  if (!sheet) {
+    sheet = book.insertSheet(FORMS.trial.sheet);
+    sheet.getRange(1, 1, 1, TRIAL_COLUMNS.length).setValues([TRIAL_COLUMNS]).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    // 「段階」は、決まった中から選ぶ
+    const rule = SpreadsheetApp.newDataValidation().requireValueInList([...TRIAL_STAGES, TRIAL_END], true).setAllowInvalid(false).build();
+    sheet.getRange(2, TRIAL_COLUMNS.indexOf("段階") + 1, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
+  }
+  return sheet;
+}
+
+function recordTrial_(entry) {
+  const sheet = trialSheet_();
+  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const before = header.length;
+  entry.fields.forEach((f) => {
+    if (!header.includes(f.label)) header.push(f.label);
+  });
+  if (header.length !== before) sheet.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight("bold");
+
+  const t = entry.trial;
+  const values = { 受付日時: entry.at, 段階: TRIAL_STAGES[0], 相談の日時: "", 合言葉: t.token, お客さんの置き場: "", 会社名: t.company ? `'${t.company}` : "", 呼び名: `'${t.name}`, 色: t.color, 話し方: t.tone, 職種: `'${t.jobs.join("、")}` };
+  entry.fields.forEach((f) => {
+    if (!(f.label in values)) values[f.label] = f.value ? `'${f.value}` : "";
+  });
+  sheet.appendRow(header.map((label) => (label in values ? values[label] : "")));
+}
+
+// 専用ページに返すのは、表示に要るものだけ（お名前・メール・詳しく書いた文・使っている道具は返さない）。
+// 合言葉が合わない・終了したときは、あるかないかがわからないよう、同じ返事にする
+function trialStatus_(token) {
+  const none = { ok: false };
+  if (!/^[0-9a-f]{64}$/.test(token)) return none;
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.trial.sheet);
+  if (!sheet || sheet.getLastRow() < 2) return none;
+  const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const col = (name) => header.indexOf(name) + 1;
+  const hit = sheet.getRange(2, col("合言葉"), sheet.getLastRow() - 1, 1).createTextFinder(token).matchEntireCell(true).findNext();
+  if (!hit) return none;
+  const row = sheet.getRange(hit.getRow(), 1, 1, header.length).getValues()[0];
+  const get = (name) => row[col(name) - 1];
+  const stage = TRIAL_STAGES.indexOf(String(get("段階")));
+  if (stage < 0) return none;
+  const applied = get("受付日時");
+  return {
+    ok: true,
+    stage,
+    name: String(get("呼び名")),
+    color: String(get("色")),
+    tone: String(get("話し方")),
+    jobs: String(get("職種")).split("、").filter(Boolean),
+    company: String(get("会社名") || ""),
+    applied: applied instanceof Date ? applied.getTime() : null,
+    booked: String(get("相談の日時") || ""),
+  };
 }
 
 // ---------- メールで知らせる（返信すると、問い合わせた人に届く） ----------
