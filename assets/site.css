@@ -5105,9 +5105,15 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 /* Members：最後に、名前の入っていない名札。帯にして、右に名前の考え方を添える */
 .agent-name-card { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 36px; align-items: center; margin-top: 56px; padding: 32px 40px 32px 32px; border-radius: 24px; background: linear-gradient(120deg, color-mix(in srgb, var(--brand-1) 6%, var(--base)), color-mix(in srgb, var(--brand-3) 6%, var(--base))); isolation: isolate; }
 .agent-name-card::before { content: ""; position: absolute; inset: 0; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(120deg, color-mix(in srgb, var(--brand-1) 45%, transparent), color-mix(in srgb, var(--brand-3) 45%, transparent)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.agent-name-card-face { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 20px; border: 1.5px dashed color-mix(in srgb, var(--brand-2) 45%, var(--line)); background: var(--base); }
-.agent-name-card-face img { width: 58%; height: auto; filter: brightness(0); opacity: 0.07; }
-.agent-name-card-face b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font); font-size: 56px; font-weight: 700; background: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-name-card-face { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 20px; background: radial-gradient(circle at 50% 60%, var(--base), color-mix(in srgb, var(--brand-1) 9%, var(--base)) 75%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-2) 18%, transparent); overflow: hidden; }
+.agent-name-card-face img { width: 82%; height: auto; margin-top: 10%; animation: agent-sleep-breathe 4.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes agent-sleep-breathe { 50% { transform: scale(1.025, 0.985); } }
+.agent-name-zzz { position: absolute; top: 10%; right: 14%; width: 30%; height: 30%; }
+.agent-name-zzz i { position: absolute; font-family: var(--font); font-style: normal; font-weight: 600; color: var(--brand-2); opacity: 0; animation: agent-zzz 3.6s ease-out infinite; }
+.agent-name-zzz i:nth-child(1) { left: 0; bottom: 0; font-size: 12px; }
+.agent-name-zzz i:nth-child(2) { left: 30%; bottom: 30%; font-size: 15px; animation-delay: 1.2s; }
+.agent-name-zzz i:nth-child(3) { left: 62%; bottom: 62%; font-size: 19px; animation-delay: 2.4s; }
+@keyframes agent-zzz { 0% { opacity: 0; translate: 0 6px; } 25% { opacity: 0.7; } 100% { opacity: 0; translate: 6px -10px; } }
 .agent-name-card-title { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; }
 .agent-name-plate { display: flex; align-items: center; gap: 2px; margin-top: 14px; padding: 6px 4px; max-width: 360px; border-bottom: 2px solid var(--brand-1); font-size: 22px; font-weight: 700; color: var(--ink-3); }
 .agent-name-plate span { opacity: 0.5; }
@@ -5127,12 +5133,13 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-ex-live { align-items: flex-start; border-radius: 14px; font-size: 12px; line-height: 1.7; }
   .agent-ex-live i { flex: none; margin-top: 6px; }
   .agent-ex-yours { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
-  .agent-name-card { grid-template-columns: 88px minmax(0, 1fr); gap: 18px; margin-top: 36px; padding: 22px 20px; }
-  .agent-name-card-face b { font-size: 36px; }
+  .agent-name-card { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 36px; padding: 24px 20px; }
+  .agent-name-card-face { width: 140px; }
   .agent-name-card-title { font-size: 16px; }
   .agent-name-plate { font-size: 18px; }
   .agent-name-card-hints { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .agent-ex-live i, .agent-name-plate i { animation: none; }
+  .agent-ex-live i, .agent-name-plate i, .agent-name-card-face img { animation: none; }
+  .agent-name-zzz i { animation: none; opacity: 0.5; }
 }
