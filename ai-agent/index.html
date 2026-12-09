@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261210d" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261210e" />
   <script src="../assets/theme.js"></script>
   <script type="importmap">
     { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
@@ -580,19 +580,34 @@
           <p class="sec-ja">料金</p>
         </header>
 
-        <div class="dev-offer" data-reveal>
-          <p class="dev-offer-msg">任せたい仕事に合わせて、<br />お見積もりします。</p>
-          <dl class="dev-offer-price">
-            <div><dt>月額</dt><dd><span class="nobr">9,800<small>円〜</small></span></dd></div>
-          </dl>
-        </div>
-        <ul class="cap-list agent-included" data-reveal>
-          <li>会社ごとに作り込むAIエージェント</li>
-          <li>働くための専用システムの構築と保守</li>
-          <li>セキュリティ対策エージェント</li>
-        </ul>
-        <div class="dev-cta" data-reveal>
-          <a href="../contact/?type=agent" class="btn btn--light">相談してみる<span class="btn-arrow" aria-hidden="true">→</span></a>
+        <!-- 料金：まず無料トライアル（主役）→ 気に入ったら、続ける（控えめ） -->
+        <div class="agent-price" data-reveal>
+          <div class="agent-price-card agent-price-card--trial">
+            <p class="agent-price-when">1か月目</p>
+            <h3 class="agent-price-name">無料トライアル</h3>
+            <p class="agent-price-num"><b>0</b><small>円</small></p>
+            <p class="agent-price-desc">試して、会社に合うかどうかを確かめる。</p>
+            <ul class="agent-price-list">
+                <li style="--i: 0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>15分の相談で、任せることを決める</li>
+                <li style="--i: 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>会社に合わせて、こちらで準備する</li>
+                <li style="--i: 2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>いつものチャットで、すぐに頼める</li>
+                <li style="--i: 3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>続けない場合は、自動で終わる。<span class="nobr">お支払いなし</span></li>
+            </ul>
+            <a href="trial/" class="btn btn--primary agent-price-btn">無料で始める<span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="agent-price-then" aria-hidden="true"><span>気に入ったら</span></div>
+          <div class="agent-price-card agent-price-card--paid">
+            <p class="agent-price-when">2か月目から</p>
+            <h3 class="agent-price-name">続けるなら</h3>
+            <p class="agent-price-num agent-price-num--paid"><small>月額</small><b>9,800</b><small>円〜</small></p>
+            <p class="agent-price-desc">任せたい仕事に合わせて、<span class="nobr">お見積もりします。</span></p>
+            <ul class="agent-price-list">
+                <li style="--i: 0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>会社ごとに作り込むAIエージェント</li>
+                <li style="--i: 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>働くための専用システムの構築と保守</li>
+                <li style="--i: 2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>セキュリティ対策エージェント</li>
+            </ul>
+            <a href="../contact/?type=agent" class="agent-price-link">料金について相談する<span aria-hidden="true"> →</span></a>
+          </div>
         </div>
       </div>
     </section>
