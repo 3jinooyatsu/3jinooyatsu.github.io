@@ -4,7 +4,7 @@ import { COLORS, hooks, say, setColor, state, stir } from "./agent.js";
 import { ENDPOINT, greetingOf, SLEEP_TALK } from "./common.js";
 
 // 相談の予約ページ（Google カレンダーの予約スケジュールの「埋め込み」の URL）。空のときは、メールで日時を相談する案内を出す
-const BOOKING_URL = "";
+const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dbjqO3OIa68dgM5ENbFdzRybJpfEjPflidROTH5qBZtQaq7JFBaJzVyUmSZh2QS-ZFfNOw4WV?gv=true";
 
 const $ = (id) => document.getElementById(id);
 const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
