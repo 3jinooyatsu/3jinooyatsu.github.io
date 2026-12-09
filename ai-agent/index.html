@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261210h" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261210i" />
   <script src="../assets/theme.js"></script>
   <script type="importmap">
     { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
@@ -325,9 +325,9 @@
             <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-work-wide.png" /><img src="img/office-work.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>AIが何をしているか、見える</strong><p>中身の見えないAIに、仕事は任せにくいもの。だれが作業中で、だれが返事を待っているかが、絵でわかります。</p></div></li>
             <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-lounge-wide.png" /><img src="img/office-lounge.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>毎日、のぞきたくなる</strong><p>海の見えるオフィスで、ひと休みしたり、15時にはおやつを囲んだり。見ているうちに、愛着がわいていきます。</p></div></li>
             <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-team-wide.png" /><img src="img/office-team.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>人とAIが、同じチームに</strong><p>あなたの席も、同じオフィスの中に。AIエージェントと人がいっしょに働く様子を、チームのみんなで見られます。</p></div></li>
+            <li class="agent-office-yours"><span class="agent-office-thumb agent-office-thumb--yours" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span><div><strong>あなたの会社にも、専用のオフィスを</strong><p>あなたの会社のAIエージェントにも、専用のオフィスをご用意します。</p></div></li>
           </ul>
         </div>
-        <p class="agent-sec-note" data-reveal>あなたの会社のAIエージェントにも、専用のオフィスをご用意します。</p>
       </div>
     </section>
 
@@ -342,6 +342,7 @@
           </div>
         </header>
 
+        <p class="agent-ex-live" data-reveal><i aria-hidden="true"></i>3時のおやつの社内で、いまAIエージェントに任せている仕事</p>
         <ul class="agent-examples" data-carousel>
           <li class="agent-ex" data-reveal>
             <div class="agent-ex-text">
@@ -432,7 +433,10 @@
             </div>
           </li>
         </ul>
-        <p class="agent-sec-note" data-reveal>ここで紹介しているのは、3時のおやつの社内で、いまAIエージェントに任せている仕事です。ご提案では、あなたの会社の仕事に合わせて、実現できることを具体的にお伝えします。</p>
+        <a href="../contact/?type=agent" class="agent-ex-yours" data-reveal>
+          <span class="agent-ex-yours-text"><span class="agent-ex-cat">あなたの会社なら</span><b>どんな仕事を、任せられる？</b><span class="agent-ex-yours-desc">ご提案では、あなたの会社の仕事に合わせて、実現できることを具体的にお伝えします。</span></span>
+          <span class="agent-ex-yours-go">相談する<span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
@@ -724,7 +728,14 @@
             <p class="agent-member-desc">社内の使い方に目を配り、届いたアラートのメールを、わかりやすく伝えます。</p>
           </li>
         </ul>
-        <p class="agent-sec-note" data-reveal>ご提供するAIエージェントに、決まった名前はありません。あなたの会社で、オリジナルの名前をつけてください。</p>
+        <div class="agent-name-card" data-reveal>
+          <div class="agent-name-card-face" aria-hidden="true"><img src="img/agents/daifuku.png" alt="" width="180" height="180" loading="lazy" /><b>?</b></div>
+          <div class="agent-name-card-body">
+            <p class="agent-member-team">あなたの会社</p>
+            <p class="agent-name-plate" aria-hidden="true"><span>なまえ</span><i></i></p>
+            <p class="agent-name-card-desc">ご提供するAIエージェントに、決まった名前はありません。<br class="pc-only" />あなたの会社で、オリジナルの名前をつけてください。</p>
+          </div>
+        </div>
       </div>
     </section>
 
