@@ -3785,9 +3785,10 @@ body:has(.rdlg[open]) { overflow: hidden; }
   gap: 24px;
   font-family: var(--font);
   font-weight: 600;
-  font-size: clamp(72px, 15vw, 200px);
+  font-size: clamp(56px, 15vw, 200px);
   line-height: 0.9;
   letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 .contact-arrow {
   flex: none;
@@ -5139,7 +5140,7 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-cta-long { display: none; }
   .agent-name-card-title { font-size: 16px; }
   .agent-name-plate { font-size: 18px; }
-  .agent-name-card-hints { grid-column: 1 / -1; }
+  .agent-name-card-hints { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .agent-name-plate i, .agent-name-card-face img { animation: none; }
