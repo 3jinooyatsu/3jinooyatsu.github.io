@@ -308,6 +308,13 @@ function freeSlots_() {
   return slots;
 }
 
+// エディタで1回実行する：カレンダーの権限の許可を求める画面を出し、空き枠の数と、予定を作れるかを確かめる（予定は作らない）
+function checkBooking() {
+  const slots = freeSlots_();
+  Calendar.Events.list("primary", { maxResults: 1, timeMin: new Date().toISOString() });
+  console.log(`空き枠：${slots.length} 件。最初の枠：${slots.length ? slotText_(slots[0]) : "なし"}。Google Calendar API：つながっています`);
+}
+
 // 空き枠を返す。予約できるのは「相談待ち」の申込みだけ。もう予約してあれば、その日時を返す
 function trialSlots_(token) {
   const r = trialRow_(token);
