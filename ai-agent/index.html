@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261209b" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261209c" />
   <script src="../assets/theme.js"></script>
 </head>
 <body>
@@ -515,15 +515,16 @@
         </header>
 
         <div class="agent-safety-wrap">
+          <!-- カードの後ろの波：形をゆっくり変え続ける（動きを減らす設定の人と、画面の外にあるときは、site.js が止める） -->
           <svg class="agent-safety-ribbon" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="safety-ribbon" x1="0" x2="1"><stop offset="0" style="stop-color: var(--brand-1); stop-opacity: 0" /><stop offset=".25" style="stop-color: var(--brand-1); stop-opacity: .35" /><stop offset=".6" style="stop-color: var(--brand-2); stop-opacity: .35" /><stop offset="1" style="stop-color: var(--brand-3); stop-opacity: .12" /></linearGradient>
               <filter id="safety-soft"><feGaussianBlur stdDeviation="6" /></filter>
             </defs>
-            <path class="band" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" stroke="url(#safety-ribbon)" stroke-width="60" filter="url(#safety-soft)" />
-            <path class="band" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" stroke="url(#safety-ribbon)" stroke-width="44" filter="url(#safety-soft)" />
-            <path class="thread" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" />
-            <path class="thread" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" />
+            <path class="band" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" stroke="url(#safety-ribbon)" stroke-width="60" filter="url(#safety-soft)"><animate attributeName="d" dur="18s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140;M0 190 C 280 300, 560 60, 840 200 S 1160 280, 1280 120;M0 120 C 320 120, 480 220, 800 120 S 1200 120, 1280 180;M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" /></path>
+            <path class="band" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" stroke="url(#safety-ribbon)" stroke-width="44" filter="url(#safety-soft)"><animate attributeName="d" dur="23s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360;M0 360 C 300 480, 520 300, 840 420 S 1180 460, 1280 380;M0 420 C 240 380, 600 440, 880 340 S 1140 380, 1280 330;M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" /></path>
+            <path class="thread" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140"><animate attributeName="d" dur="18s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140;M0 190 C 280 300, 560 60, 840 200 S 1160 280, 1280 120;M0 120 C 320 120, 480 220, 800 120 S 1200 120, 1280 180;M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" /></path>
+            <path class="thread" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360"><animate attributeName="d" dur="23s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360;M0 360 C 300 480, 520 300, 840 420 S 1180 460, 1280 380;M0 420 C 240 380, 600 440, 880 340 S 1140 380, 1280 330;M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" /></path>
           </svg>
           <ul class="agent-safety" data-reveal data-carousel>
             <li><span class="agent-safety-no" aria-hidden="true">01</span><strong>会社ごとに分ける</strong><p>データ、覚えたこと、鍵は、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
@@ -757,6 +758,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261209b"></script>
+  <script src="../assets/site.js?v=20261209c"></script>
 </body>
 </html>

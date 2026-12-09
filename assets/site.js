@@ -706,6 +706,14 @@
     }
   }
 
+  // セキュリティのカードの後ろの波：動きを減らす設定の人には止めた形で見せ、画面の外にあるあいだも止めておく
+  document.querySelectorAll(".agent-safety-ribbon").forEach((svg) => {
+    if (typeof svg.pauseAnimations !== "function") return;
+    svg.pauseAnimations();
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()))).observe(svg);
+  });
+
   // 数字のカウントアップ（画面に入ったら 0 から上げる。動きを減らす設定の人には、そのまま見せる）
   // .agent-models-more の中の数字は、はじめはカードいっぱいに大きく見せ、数え終わったら、決まった場所に収まって言葉が出てくる
   const counters = [...document.querySelectorAll("[data-count-to]")];
