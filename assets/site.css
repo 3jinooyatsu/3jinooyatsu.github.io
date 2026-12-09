@@ -5085,3 +5085,7 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 760px) {
   .agent-home-catch { font-size: min(24px, 6.2vw); }
 }
+
+/* 見出しの横の説明をやめたあと、残したい一言を、節の終わりに小さく添える */
+.agent-sec-note { max-width: 800px; text-wrap: pretty; margin-top: clamp(28px, 3.5vw, 44px); font-size: 14px; line-height: 1.9; color: var(--ink-3); }
+
