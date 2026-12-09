@@ -15,8 +15,8 @@
  *   MAIL_TO_RECRUIT              採用だけ別の宛先にしたいとき（_DEVELOPMENT / _COMPANY / _APP も同じ）
  *   BOOKING_HOURS                相談を受ける時間（ないときは 10:00-18:00。平日だけ、祝日は除く）
  *   BOOKING_DAYS                 何日先まで選べるか（ないときは 14）
- *   BOOKING_PER_DAY              1日に受ける相談の数（ないときは 3）
- *   BOOKING_BUFFER               ほかの予定との間に空ける分（ないときは 15）
+ *   BOOKING_PER_DAY              1日に受ける相談の数（ないときは 2）
+ *   BOOKING_BUFFER               ほかの予定との間に空ける分（ないときは 105＝1時間45分。相談が長くなることがあるため）
  *   BOOKING_INVITE               none にすると、お客さんに招待のメールを送らない（ないときは送る）
  */
 
@@ -272,8 +272,8 @@ function slotText_(ms) {
 function freeSlots_() {
   const [from, to] = bookingSetting_("BOOKING_HOURS", "10:00-18:00").split("-").map((t) => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); });
   const days = Number(bookingSetting_("BOOKING_DAYS", "14"));
-  const perDay = Number(bookingSetting_("BOOKING_PER_DAY", "3"));
-  const buffer = Number(bookingSetting_("BOOKING_BUFFER", "15")) * 60000;
+  const perDay = Number(bookingSetting_("BOOKING_PER_DAY", "2"));
+  const buffer = Number(bookingSetting_("BOOKING_BUFFER", "105")) * 60000;
   const today = Math.floor((Date.now() + JST_MS) / DAY_MS);
   const start = (today + 1) * DAY_MS - JST_MS, end = (today + 1 + days) * DAY_MS - JST_MS;
 
