@@ -204,11 +204,13 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--b
 .mypage-url input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: 500 12px/1.4 Geist, monospace; color: var(--ink-2); }
 .mypage-open { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--brand-1); text-decoration: none; }
 .mypage .note { margin-top: 10px; }
-.booking iframe { display: block; width: 100%; height: 640px; margin-top: 14px; border: 0; border-radius: 12px; background: #fff; }
 .booking[hidden] { display: none; }
 @media (max-width: 860px) {
   .stage-home { left: 18px; top: 14px; gap: 10px; }
   .stage-home img { height: 20px; }
   .stage-home span { padding-left: 10px; font-size: 10px; }
-  .booking iframe { height: 560px; }
 }
+.booking-note:empty { display: none; }
+.booking-note { margin-top: 12px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.days[hidden], .slots[hidden] { display: none; }
+.status .booking { margin-top: 28px; }

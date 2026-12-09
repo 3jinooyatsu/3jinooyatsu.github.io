@@ -154,10 +154,17 @@
           <a class="mypage-open" id="openStatus" href="#">専用ページを開く →</a>
           <p class="note">申し込んだ会社だけが見られるアドレスです。ほかの人には教えないでください。</p>
         </div>
-        <div class="booking" id="booking">
+        <div class="booking" id="booking" hidden>
           <p class="booking-title">15分の相談の日時を、選んでください</p>
           <p class="booking-sub">Google Meet で行います。表示しているのは、空いている時間だけです。</p>
-          <iframe id="bookingFrame" title="相談の日時を選ぶ" loading="lazy"></iframe>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <div class="booking-confirm" id="bookingConfirm" hidden>
+            <p id="bookingPicked"></p>
+            <button type="button" class="btn btn--next" id="bookingOk">この日時で予約する</button>
+          </div>
+          <p class="booking-note" id="bookingNote" role="status"></p>
+          <p class="booking-done" id="bookingDone" hidden></p>
         </div>
         <div class="booking" id="bookingMail" hidden>
           <p class="booking-title">15分の相談の日時は、メールでご相談します</p>
@@ -185,6 +192,6 @@
       <button type="button" class="btn btn--next" id="next">つぎへ</button>
     </div>
 </div>
-<script type="module" src="apply.js?v=20261210"></script>
+<script type="module" src="apply.js?v=20261210c"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 // 進み具合は、受け口のシートの「段階」を、3時のおやつが選び直して変える。
 import { hooks, say, setCharge, setColor, state, stir, wake } from "../agent.js";
 import { ENDPOINT, greetingOf } from "../common.js";
+import { mountBooking } from "../booking.js";
 
 const $ = (id) => document.getElementById(id);
 const token = location.hash.slice(1);
@@ -18,7 +19,7 @@ function notFound() {
   say("むにゃ…？", 2400);
 }
 
-function render(d) {
+function render(d, quiet = false) {
   const at = d.stage, n = d.name;
   const tag = $("nameTag");
   const updateTag = () => tag.replaceChildren(n, Object.assign(document.createElement("small"), { textContent: state.awake ? "目覚めました" : "眠っています" }));
@@ -47,8 +48,10 @@ function render(d) {
     if (seen) { wake(); state.wakeT = 99; state.fired = { burst: true, tag: true }; updateTag(); say(greetingOf(n, d.jobs, d.tone), 6000, true); }
     else setTimeout(() => wake(greetingOf(n, d.jobs, d.tone)), 1400);
   } else {
-    setTimeout(() => { stir(); say(DREAMS[Math.min(at, DREAMS.length - 1)], 3600); }, 900);
+    if (!quiet) setTimeout(() => { stir(); say(DREAMS[Math.min(at, DREAMS.length - 1)], 3600); }, 900);
   }
+  // まだ相談の日時が決まっていなければ、ここでも選べる
+  if (at === 0 && !d.booked) mountBooking(token, { onBooked: (text) => { d.booked = text; render(d, true); } });
 }
 
 async function load() {
