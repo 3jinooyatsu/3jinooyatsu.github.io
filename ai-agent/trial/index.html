@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIエージェントを、1か月無料で試す｜3時のおやつ</title>
+  <meta name="description" content="その会社のためのAIエージェントを、1か月無料で試せます。職種を選んで、色と呼び名を決めて申し込むと、15分の相談のあとに準備をして、目覚めます。" />
+  <!-- 公開の準備（お試しの決まり・HP からのリンク）ができるまでは、検索に出さない -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../../favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="trial.css?v=20261210" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<div class="page">
+  <div class="stage" id="stage">
+    <a class="stage-home" href="../" aria-label="AI Agent のページへ戻る"><img src="../../logos/3jinooyatsu_logo.png" alt="3時のおやつ" /><span>AI Agent</span></a>
+    <p class="zzz" id="z1">z</p><p class="zzz" id="z2">z</p><p class="zzz" id="z3">Z</p>
+    <p class="bubble" id="bubble"></p>
+    <div class="hud" aria-hidden="true">
+      <h3>STATUS</h3>
+      <dl>
+        <dt>仕事</dt><dd id="h-job"></dd>
+        <dt>道具</dt><dd id="h-tool"></dd>
+        <dt>AI</dt><dd id="h-model"></dd>
+        <dt>話し方</dt><dd id="h-tone"></dd>
+      </dl>
+    </div>
+    <p class="name-tag" id="nameTag">まだ名前がありません<small>うとうとしています</small></p>
+  </div>
+
+  <form class="panel" id="form" novalidate>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="steps" id="steps">
+
+      <section class="step" data-step="0">
+        <p class="step-no">1 / 5　職種</p>
+        <h1>どんな人に、来てほしいですか？</h1>
+        <p class="lead">求人を出すときのように、職種を選んでください。いくつでも選べます。</p>
+        <div class="field" id="jobs">
+          <div class="tool-group"><p>営業・事務</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="営業" /><span>営業</span></label><label class="chip"><input type="checkbox" name="job" value="営業事務" /><span>営業事務</span></label><label class="chip"><input type="checkbox" name="job" value="一般事務" /><span>一般事務</span></label><label class="chip"><input type="checkbox" name="job" value="データ入力" /><span>データ入力</span></label><label class="chip"><input type="checkbox" name="job" value="受付・電話対応" /><span>受付・電話対応</span></label></div></div>
+          <div class="tool-group"><p>バックオフィス</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="経理" /><span>経理</span></label><label class="chip"><input type="checkbox" name="job" value="総務" /><span>総務</span></label><label class="chip"><input type="checkbox" name="job" value="人事・採用" /><span>人事・採用</span></label><label class="chip"><input type="checkbox" name="job" value="秘書" /><span>秘書</span></label></div></div>
+          <div class="tool-group"><p>お客さん対応</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="カスタマーサポート" /><span>カスタマーサポート</span></label><label class="chip"><input type="checkbox" name="job" value="予約・問い合わせの受付" /><span>予約・問い合わせの受付</span></label></div></div>
+          <div class="tool-group"><p>マーケ・制作</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="マーケティング" /><span>マーケティング</span></label><label class="chip"><input type="checkbox" name="job" value="広報・SNS運用" /><span>広報・SNS運用</span></label><label class="chip"><input type="checkbox" name="job" value="ライター" /><span>ライター</span></label><label class="chip"><input type="checkbox" name="job" value="Webデザイナー" /><span>Webデザイナー</span></label><label class="chip"><input type="checkbox" name="job" value="グラフィックデザイナー" /><span>グラフィックデザイナー</span></label><label class="chip"><input type="checkbox" name="job" value="動画編集者" /><span>動画編集者</span></label></div></div>
+          <div class="tool-group"><p>調べもの・開発</p><div class="chips"><label class="chip"><input type="checkbox" name="job" value="リサーチ・調査" /><span>リサーチ・調査</span></label><label class="chip"><input type="checkbox" name="job" value="Webサイトの更新" /><span>Webサイトの更新</span></label><label class="chip"><input type="checkbox" name="job" value="エンジニア" /><span>エンジニア</span></label></div></div>
+          <div class="tool-group"><div class="chips"><label class="chip"><input type="checkbox" name="job" value="まだ決めていない" /><span>まだ決めていない</span></label></div></div>
+        </div>
+        <div class="field">
+          <p>お願いしたいことを、詳しく<small>わかる範囲で大丈夫です</small></p>
+          <textarea id="wish" rows="4" placeholder="例：営業事務として、見積書づくりと、お客さんへのメールの下書きをお願いしたい。毎月、請求書の送付に半日かかっている。"></textarea>
+        </div>
+        <p class="note">セキュリティ対策のAIエージェントは、どのプランにも付きます。</p>
+      </section>
+
+      <section class="step" data-step="1">
+        <p class="step-no">2 / 5　道具</p>
+        <h1>社内で使っているものを、教えてください。</h1>
+        <p class="lead">いま使っているものに合わせて、この子の使い方を相談のときに提案します。使っているものを、いくつでも選んでください。</p>
+        <div class="field" id="tools">
+          <div class="tool-group"><p>連絡・チャット</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="Slack" /><span>Slack</span></label><label class="chip"><input type="checkbox" name="tool" value="Chatwork" /><span>Chatwork</span></label><label class="chip"><input type="checkbox" name="tool" value="LINE WORKS" /><span>LINE WORKS</span></label><label class="chip"><input type="checkbox" name="tool" value="LINE" /><span>LINE</span></label><label class="chip"><input type="checkbox" name="tool" value="Microsoft Teams" /><span>Microsoft Teams</span></label><label class="chip"><input type="checkbox" name="tool" value="Google Chat" /><span>Google Chat</span></label><label class="chip"><input type="checkbox" name="tool" value="メール" /><span>メール</span></label></div></div>
+          <div class="tool-group"><p>メール・予定・ファイル</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="Google Workspace" /><span>Google Workspace</span></label><label class="chip"><input type="checkbox" name="tool" value="Microsoft 365" /><span>Microsoft 365</span></label><label class="chip"><input type="checkbox" name="tool" value="Dropbox" /><span>Dropbox</span></label><label class="chip"><input type="checkbox" name="tool" value="Box" /><span>Box</span></label></div></div>
+          <div class="tool-group"><p>表・資料</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="Excel" /><span>Excel</span></label><label class="chip"><input type="checkbox" name="tool" value="Google スプレッドシート" /><span>Google スプレッドシート</span></label><label class="chip"><input type="checkbox" name="tool" value="Notion" /><span>Notion</span></label><label class="chip"><input type="checkbox" name="tool" value="紙・手書き" /><span>紙・手書き</span></label></div></div>
+          <div class="tool-group"><p>会計・請求</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="freee" /><span>freee</span></label><label class="chip"><input type="checkbox" name="tool" value="マネーフォワード" /><span>マネーフォワード</span></label><label class="chip"><input type="checkbox" name="tool" value="弥生" /><span>弥生</span></label><label class="chip"><input type="checkbox" name="tool" value="勘定奉行" /><span>勘定奉行</span></label><label class="chip"><input type="checkbox" name="tool" value="Misoca" /><span>Misoca</span></label><label class="chip"><input type="checkbox" name="tool" value="board" /><span>board</span></label></div></div>
+          <div class="tool-group"><p>お客さん・営業</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="kintone" /><span>kintone</span></label><label class="chip"><input type="checkbox" name="tool" value="Salesforce" /><span>Salesforce</span></label><label class="chip"><input type="checkbox" name="tool" value="HubSpot" /><span>HubSpot</span></label><label class="chip"><input type="checkbox" name="tool" value="Sansan" /><span>Sansan</span></label></div></div>
+          <div class="tool-group"><p>お店・予約・ネットショップ</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="Airレジ" /><span>Airレジ</span></label><label class="chip"><input type="checkbox" name="tool" value="スマレジ" /><span>スマレジ</span></label><label class="chip"><input type="checkbox" name="tool" value="Shopify" /><span>Shopify</span></label><label class="chip"><input type="checkbox" name="tool" value="BASE" /><span>BASE</span></label><label class="chip"><input type="checkbox" name="tool" value="STORES" /><span>STORES</span></label><label class="chip"><input type="checkbox" name="tool" value="予約システム" /><span>予約システム</span></label></div></div>
+          <div class="tool-group"><p>人事・勤怠</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="SmartHR" /><span>SmartHR</span></label><label class="chip"><input type="checkbox" name="tool" value="ジョブカン" /><span>ジョブカン</span></label><label class="chip"><input type="checkbox" name="tool" value="KING OF TIME" /><span>KING OF TIME</span></label></div></div>
+          <div class="tool-group"><p>SNS・制作</p><div class="chips"><label class="chip"><input type="checkbox" name="tool" value="Instagram" /><span>Instagram</span></label><label class="chip"><input type="checkbox" name="tool" value="X" /><span>X</span></label><label class="chip"><input type="checkbox" name="tool" value="Canva" /><span>Canva</span></label><label class="chip"><input type="checkbox" name="tool" value="WordPress" /><span>WordPress</span></label></div></div>
+          <label class="one"><span>ほかに使っているもの</span><input type="text" id="toolOther" placeholder="例：業界の専用ソフト、自社で作った表" /></label>
+        </div>
+        <details class="more">
+          <summary>AI のモデルに、こだわりがある方へ<small>選ばなくて大丈夫です</small></summary>
+          <p class="note">ふだんは、仕事・データの扱い・費用に合わせて、3時のおやつが選んで組み合わせます。使いたいモデルがあれば、2つまで選べます。</p>
+          <div class="opts" id="models">
+            <label class="opt is-wide"><input type="checkbox" name="model" value="おまかせ" checked /><b>おまかせ（おすすめ）</b></label>
+            <label class="opt"><input type="checkbox" name="model" value="Claude" /><b>Claude</b><span>Anthropic。長い資料を読み、ていねいに考える仕事に</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="GPT" /><b>GPT</b><span>OpenAI。文章や絵を生み出す仕事に</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Gemini" /><b>Gemini</b><span>Google。Google のサービスと一緒に使う仕事に</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="国内のモデル" /><b>国内のモデル</b><span>Sakana AI など。ご要望に合わせて</span></label>
+          </div>
+          <p class="note">どのモデルも、お客さんのデータを流す前に、規約とデータの行き先を確かめてからつなぎます。</p>
+        </details>
+      </section>
+
+      <section class="step" data-step="2">
+        <p class="step-no">3 / 5　見た目と話し方</p>
+        <h1>この子の色と、話し方を決めましょう。</h1>
+        <div class="field">
+          <p>色</p>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="field">
+          <p>話し方</p>
+          <div class="opts opts--radio" id="tones">
+            <label class="opt"><input type="radio" name="tone" value="ていねい" checked /><b>ていねい</b><span>きちんとした敬語で</span></label>
+            <label class="opt"><input type="radio" name="tone" value="やわらかい" /><b>やわらかい</b><span>親しみやすく、明るく</span></label>
+            <label class="opt"><input type="radio" name="tone" value="きびきび" /><b>きびきび</b><span>短く、要点から</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <p>呼び名<small>あとから、いつでも変えられます</small></p>
+          <div class="name-row">
+            <input type="text" id="name" maxlength="10" placeholder="たとえば、くるみ" />
+            <button type="button" class="ghost" id="suggest">おまかせ</button>
+          </div>
+          <p class="sample" id="sample"><b>目覚めたら、こんなふうに話します</b><span></span></p>
+        </div>
+      </section>
+
+      <section class="step" data-step="3">
+        <p class="step-no">4 / 5　会社のこと</p>
+        <h1>会社のことを、教えてください。</h1>
+        <div class="field one">
+          <label><span>会社名・屋号</span><input type="text" id="company" autocomplete="organization" /></label>
+          <div class="two">
+            <label><span>お名前（必須）</span><input type="text" id="person" autocomplete="name" /></label>
+            <label><span>メールアドレス（必須）</span><input type="email" id="email" autocomplete="email" /></label>
+          </div>
+          <div class="two">
+            <label><span>業種</span><input type="text" id="business" placeholder="例：不動産の仲介" /></label>
+            <label><span>従業員数</span><select id="size"><option value="">選択してください</option><option>1人（個人事業主）</option><option>2〜5人</option><option>6〜10人</option><option>11〜30人</option><option>31人以上</option></select></label>
+          </div>
+        </div>
+        <label class="agree"><input type="checkbox" id="agree" /><span><a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label>
+        <!-- 自動送信よけ（人には見えない欄） -->
+        <label class="trap" aria-hidden="true">この欄は空のままにしてください<input type="text" id="website" tabindex="-1" autocomplete="off" /></label>
+      </section>
+
+      <section class="step" data-step="4">
+        <p class="step-no">5 / 5　確かめる</p>
+        <h1 id="confirmTitle">内容を確かめて、無料お試しを申し込みましょう。</h1>
+        <p class="lead">申し込んだあと、15分の相談（Google Meet）の日時を決めます。相談で決めたことをもとに準備をして、できあがったら目覚めます。</p>
+        <dl class="summary" id="summary"></dl>
+        <div class="promise">
+          <p class="promise-head">続けるかどうかは、試してから。</p>
+          <p>1か月の無料期間が終わったあと、続けない場合は、<span class="nm">この子</span>の稼働は自動で終わります。お支払いは発生せず、無理な勧誘もしません。</p>
+          <p class="promise-wish"><span class="nm">この子</span>の働きを気に入っていただけたら、どうか末長く、お付き合いしてあげてください。</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="5">
+        <p class="step-no">申し込みました</p>
+        <h1 id="doneTitle">眠りにつきました。</h1>
+        <div class="mypage">
+          <p class="mypage-head"><span class="nm">この子</span>の、専用ページ</p>
+          <p>準備の様子は、このページで見られます。準備ができると、ここで<span class="nm">この子</span>が目覚めます。ブックマークしておいてください。</p>
+          <div class="mypage-url"><input type="text" id="statusUrl" readonly aria-label="専用ページのアドレス" /><button type="button" class="ghost" id="copyUrl">コピー</button></div>
+          <a class="mypage-open" id="openStatus" href="#">専用ページを開く →</a>
+          <p class="note">申し込んだ会社だけが見られるアドレスです。ほかの人には教えないでください。</p>
+        </div>
+        <div class="booking" id="booking">
+          <p class="booking-title">15分の相談の日時を、選んでください</p>
+          <p class="booking-sub">Google Meet で行います。表示しているのは、空いている時間だけです。</p>
+          <iframe id="bookingFrame" title="相談の日時を選ぶ" loading="lazy"></iframe>
+        </div>
+        <div class="booking" id="bookingMail" hidden>
+          <p class="booking-title">15分の相談の日時は、メールでご相談します</p>
+          <p class="booking-sub">1営業日以内に、ご入力のメールアドレスあてに、空いている日時の候補をお送りします。相談は Google Meet で行います。</p>
+        </div>
+        <div class="flow">
+          <p class="flow-head">これからの流れ</p>
+          <ol>
+            <li><b>相談の日時を決める</b><span>Google Meet で15分です</span></li>
+            <li><b>任せることを、一緒に決める</b><span>仕事の中身と、いま使っている道具の使い方</span></li>
+            <li><b>準備をして、手順書を送る</b><span>決めたことに合わせて、こちらで用意します</span></li>
+            <li class="is-goal"><b><span class="nm">この子</span>が目覚める</b><span>手順書の通りにつなぐと、ここから1か月無料で試せます</span></li>
+          </ol>
+        </div>
+        <div class="promise">
+          <p class="promise-head">続けるかどうかは、試してから。</p>
+          <p>1か月の無料期間が終わったあと、続けない場合は、<span class="nm">この子</span>の稼働は自動で終わります。お支払いは発生せず、無理な勧誘もしません。</p>
+          <p class="promise-wish"><span class="nm">この子</span>の働きを気に入っていただけたら、どうか末長く、お付き合いしてあげてください。</p>
+        </div>
+      </section>
+    </div>
+    <p class="hint" id="hint" role="alert"></p>
+    <div class="nav">
+      <button type="button" class="btn btn--back" id="back">もどる</button>
+      <button type="button" class="btn btn--next" id="next">つぎへ</button>
+    </div>
+</div>
+<script type="module" src="apply.js?v=20261210"></script>
+</body>
+</html>

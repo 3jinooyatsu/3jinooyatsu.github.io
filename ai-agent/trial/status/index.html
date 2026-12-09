@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>準備の様子｜3時のおやつ</title>
+  <meta name="description" content="AIエージェントの準備の様子。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="../../../favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../trial.css?v=20261210" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<div class="page">
+  <div class="stage" id="stage">
+    <a class="stage-home" href="../../" aria-label="AI Agent のページへ"><img src="../../../logos/3jinooyatsu_logo.png" alt="3時のおやつ" /><span>AI Agent</span></a>
+    <p class="zzz">z</p><p class="zzz">z</p><p class="zzz">Z</p>
+    <p class="bubble" id="bubble"></p>
+    <p class="name-tag" id="nameTag" hidden></p>
+  </div>
+
+  <section class="panel status" id="statusPanel">
+    <div class="steps">
+      <div class="step is-now">
+        <p class="step-no">準備の様子</p>
+        <h1 id="stTitle">読み込んでいます…</h1>
+        <p class="lead" id="stLead"></p>
+        <ol class="track" id="track"></ol>
+        <p class="note" id="stNote" hidden>このページは、申し込んだ会社だけが見られる、専用のアドレスです。ほかの人には教えないでください。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="status.js?v=20261210"></script>
+</body>
+</html>
