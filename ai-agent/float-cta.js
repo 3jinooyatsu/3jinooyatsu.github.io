@@ -24,6 +24,7 @@
     if (still || !header.classList.contains("is-compact")) return;
     const to = trial.getBoundingClientRect();
     if (anim) anim.cancel();
+    hero.getAnimations().forEach((a) => a.cancel());
     trial.style.transformOrigin = "0 0";
     anim = trial.animate(
       [{ transform: delta(from, to), borderRadius: "999px" }, { transform: "none" }],
@@ -31,26 +32,22 @@
     );
   };
 
+  // 戻るとき：右上のボタンを消し、ファーストビューのボタンを、右上の場所から本来の場所へ動かす。
+  // ボタンはページの中にあるので、戻る途中にスクロールしても、着く場所がずれない
   const hide = () => {
     on = false;
-    if (still || !header.classList.contains("has-trial")) {
-      header.classList.remove("has-trial");
-      wake.classList.remove("is-handed");
-      return;
-    }
     const from = trial.getBoundingClientRect();
-    const to = hero.getBoundingClientRect();
+    const shown = header.classList.contains("has-trial") && from.width > 0;
     if (anim) anim.cancel();
-    trial.style.transformOrigin = "0 0";
-    anim = trial.animate(
-      [{ transform: "none" }, { transform: delta(to, from) }],
-      { duration: 450, easing: ease }
+    header.classList.remove("has-trial");
+    wake.classList.remove("is-handed");
+    if (still || !shown) return;
+    const to = hero.getBoundingClientRect();
+    hero.style.transformOrigin = "0 0";
+    anim = hero.animate(
+      [{ transform: delta(from, to) }, { transform: "none" }],
+      { duration: 550, easing: ease }
     );
-    anim.onfinish = () => {
-      if (on) return;
-      header.classList.remove("has-trial");
-      wake.classList.remove("is-handed");
-    };
   };
 
   let ticking = false;
