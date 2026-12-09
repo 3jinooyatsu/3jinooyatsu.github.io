@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261209g" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261209h" />
   <script src="../assets/theme.js"></script>
   <script type="importmap">
     { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
@@ -127,21 +127,34 @@
         <!-- 人を雇う場合とのくらべ。画面に入ると、1行ずつ、左の言葉に線が引かれ、右の言葉が現れる -->
         <div class="agent-vs" data-reveal>
           <h3 class="agent-vs-title">人を1人雇う前に、<br class="agent-vs-br" />くらべてみてください。</h3>
-          <table class="agent-vs-table">
-            <caption>人を1人雇う場合と、おやつAIエージェントのちがい</caption>
-            <thead>
-              <tr><td></td><th scope="col">人を1人雇う</th><th scope="col">おやつAIエージェント</th></tr>
-            </thead>
-            <tbody>
-              <tr style="--i: 0"><th scope="row">費用</th><td class="agent-vs-a"><span>正社員は、月<span class="nobr">25万円〜</span></span></td><td class="agent-vs-b">同じ仕事を、人を雇う<span class="nobr">10分の1</span>以下の費用で<small class="agent-vs-note">おやつAIエージェントは、月額<span class="nobr">9,800円〜</span></small></td></tr>
-              <tr style="--i: 1"><th scope="row">働き始めるまで</th><td class="agent-vs-a"><span>募集・面接で、数か月</span></td><td class="agent-vs-b">最短1営業日で、すぐに試せる</td></tr>
-              <tr style="--i: 2"><th scope="row">教える手間</th><td class="agent-vs-a"><span>一から教える</span></td><td class="agent-vs-b">会社のやり方を、使うほど覚える</td></tr>
-              <tr style="--i: 3"><th scope="row">働く時間</th><td class="agent-vs-a"><span>決まった時間</span></td><td class="agent-vs-b">24時間365日、いつでも</td></tr>
-              <tr style="--i: 4"><th scope="row">辞めたとき</th><td class="agent-vs-a"><span>引き継ぎと、また採用</span></td><td class="agent-vs-b">覚えたことは、会社に残る</td></tr>
-              <tr style="--i: 5"><th scope="row">仕組みづくり</th><td class="agent-vs-a"><span>別に頼む</span></td><td class="agent-vs-b">AIが働く仕組みも、一緒に作る</td></tr>
-              <tr style="--i: 6"><th scope="row">セキュリティ</th><td class="agent-vs-a"><span>本人しだい</span></td><td class="agent-vs-b">セキュリティ対策エージェントが付く</td></tr>
-            </tbody>
-          </table>
+          <p class="agent-vs-sub">人を1人雇う場合と、おやつAIエージェントのちがい</p>
+          <!-- 2枚のカード：左は人を1人雇う場合（打ち消し線）、右はおやつAIエージェント（色の枠）。行の高さは、左右でそろえる -->
+          <div class="agent-vs-cards">
+            <div class="agent-vs-card agent-vs-card--human">
+              <p class="agent-vs-card-title">人を1人雇う</p>
+              <dl>
+                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-a"><span>正社員は、月<span class="nobr">25万円〜</span></span></dd></div>
+                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-a"><span>募集・面接で、数か月</span></dd></div>
+                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-a"><span>一から教える</span></dd></div>
+                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-a"><span>決まった時間</span></dd></div>
+                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-a"><span>引き継ぎと、また採用</span></dd></div>
+                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-a"><span>別に頼む</span></dd></div>
+                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-a"><span>本人しだい</span></dd></div>
+              </dl>
+            </div>
+            <div class="agent-vs-card agent-vs-card--ai">
+              <p class="agent-vs-card-title">おやつAIエージェント</p>
+              <dl>
+                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-b">同じ仕事を、人を雇う<span class="nobr">10分の1</span>以下の費用で<small class="agent-vs-note">おやつAIエージェントは、月額<span class="nobr">9,800円〜</span></small></dd></div>
+                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-b">最短1営業日で、すぐに試せる</dd></div>
+                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-b">会社のやり方を、使うほど覚える</dd></div>
+                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-b">24時間365日、いつでも</dd></div>
+                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-b">覚えたことは、会社に残る</dd></div>
+                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-b">AIが働く仕組みも、一緒に作る</dd></div>
+                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-b">セキュリティ対策エージェントが付く</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
