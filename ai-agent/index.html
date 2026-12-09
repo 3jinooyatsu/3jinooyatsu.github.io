@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261210g" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261210q" />
   <script src="../assets/theme.js"></script>
   <script type="importmap">
     { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
@@ -45,6 +45,8 @@
         <a href="../contact/" class="gh-nav-cta-sp">Contact</a>
       </nav>
       <a href="../contact/" class="btn btn--circle gh-cta">お問い合わせ<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
+      <!-- スクロール中も、いつでも無料で始められるように（PC は Menu のとなり、スマホはメニューのボタンのとなり） -->
+      <a href="trial/" class="gh-trial">無料で始める</a>
       <button class="gh-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gh-nav" data-gh-toggle>
         <span></span><span></span>
       </button>
@@ -167,9 +169,6 @@
             <span class="sec-index" aria-hidden="true"></span>
             <h2 class="sec-title" id="system-title">Custom system</h2>
           </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">AIエージェントの力は、働く環境で大きく変わります。仕事の材料を1か所に集め、AIエージェントが迷わず動ける専用のシステムを、その会社の仕事に合わせて作ります。</p>
-          </div>
         </header>
 
         <div class="agent-flow" data-reveal>
@@ -217,9 +216,6 @@
             <span class="sec-index" aria-hidden="true"></span>
             <h2 class="sec-title" id="chat-title">Chat</h2>
             <p class="sec-ja">いつものチャットで、社員のように</p>
-          </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">AIエージェントとは、社員と同じように、いつものチャットでやり取りします。<br />名前を呼んで頼み、相談して、直してもらう。新しい画面を覚える必要はありません。</p>
           </div>
         </header>
 
@@ -319,9 +315,6 @@
             <h2 class="sec-title" id="office-title">Live Office</h2>
             <p class="sec-ja">働く様子が見える、ピクセルのオフィス</p>
           </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">AIエージェントがいま何をしているかが、ドット絵のオフィスに、リアルタイムで映ります。<br />あなたの会社のAIエージェントにも、専用のオフィスをご用意します。</p>
-          </div>
         </header>
 
         <div class="agent-office-grid">
@@ -348,11 +341,9 @@
             <h2 class="sec-title" id="examples-title">Examples</h2>
             <p class="sec-ja">実現できること</p>
           </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">3時のおやつの社内で、いまAIエージェントに任せている仕事です。担当のAIエージェントと一緒に紹介します。<br />ご提案では、あなたの会社の仕事に合わせて、実現できることを具体的にお伝えします。</p>
-          </div>
         </header>
 
+        <p class="agent-ex-live" data-reveal><i aria-hidden="true"></i>3時のおやつの社内で、いまAIエージェントに任せている仕事</p>
         <ul class="agent-examples" data-carousel>
           <li class="agent-ex" data-reveal>
             <div class="agent-ex-text">
@@ -443,6 +434,10 @@
             </div>
           </li>
         </ul>
+        <a href="../contact/?type=agent" class="agent-ex-yours" data-reveal>
+          <span class="agent-ex-yours-text"><span class="agent-ex-cat">あなたの会社なら</span><b>どんな仕事を、任せられる？</b><span class="agent-ex-yours-desc">ご提案では、あなたの会社の仕事に合わせて、実現できることを具体的にお伝えします。</span></span>
+          <span class="agent-ex-yours-go">相談する<span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
@@ -454,9 +449,6 @@
             <span class="sec-index" aria-hidden="true"></span>
             <h2 class="sec-title" id="models-title">Models</h2>
             <p class="sec-ja">仕事に合わせて、AIを選ぶ</p>
-          </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">1つのAIに、全部を任せません。会社ごとに、仕事の中身・データの扱い・費用に合わせてAIモデルを選び、AIエージェントに割り当てます。</p>
           </div>
         </header>
 
@@ -621,9 +613,6 @@
             <h2 class="sec-title" id="members-title">Members</h2>
             <p class="sec-ja">3時のおやつで働くAIエージェント</p>
           </div>
-          <div class="sec-head-side">
-            <p class="sec-desc">3時のおやつでは、おやつの名前をつけたAIエージェントたちが、毎日一緒に働いています。<br />ご提供するAIエージェントに、決まった名前はありません。あなたの会社で、オリジナルの名前をつけてください。</p>
-          </div>
         </header>
 
         <ul class="agent-members" data-carousel>
@@ -740,6 +729,23 @@
             <p class="agent-member-desc">社内の使い方に目を配り、届いたアラートのメールを、わかりやすく伝えます。</p>
           </li>
         </ul>
+        <div class="agent-name-card" data-reveal>
+          <div class="agent-name-card-face" aria-hidden="true"><img src="img/agent-sleep.png" alt="" width="480" height="480" loading="lazy" /><span class="agent-name-zzz"><i>z</i><i>z</i><i>Z</i></span></div>
+          <div class="agent-name-card-body">
+            <p class="agent-name-card-title">オリジナルの名前をつけて、<span class="nobr">育てていきましょう</span></p>
+            <p class="agent-name-plate" aria-hidden="true"><span>なまえ</span><i></i></p>
+            <p class="agent-name-card-desc">ご提供するAIエージェントに、決まった名前はありません。名前をつけたその日から、あなたの会社の仕事を覚えて、育っていきます。</p>
+            <a href="trial/" class="agent-name-card-cta"><b><span class="agent-cta-long">オリジナルの</span>AIエージェントを作ってみる</b><small>無料</small><span aria-hidden="true">→</span></a>
+          </div>
+          <div class="agent-name-card-hints">
+            <p>たとえば、こんなところから</p>
+            <ul>
+              <li>会社や、お店の名前</li>
+              <li>地元の、地名や名物</li>
+              <li>みんなの、好きなもの</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -797,5 +803,6 @@
 
   <script src="../assets/site.js?v=20261210a"></script>
 <script type="module" src="agent-wake.js?v=20261209b"></script>
+<script src="float-cta.js?v=20261210a" defer></script>
 </body>
 </html>
