@@ -5141,8 +5141,8 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
   .agent-ex-yours { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
   .agent-name-card { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 36px; padding: 24px 20px; }
   .agent-name-card-face { width: 140px; }
-  .agent-name-card-cta { display: flex; padding: 14px 20px; font-size: 13px; }
-  .agent-name-card-cta b { flex: 1; }
+  .agent-name-card-cta { display: flex; justify-content: center; width: 100%; padding: 15px 18px; font-size: 14px; white-space: nowrap; }
+  .agent-cta-long { display: none; }
   .agent-name-card-title { font-size: 16px; }
   .agent-name-plate { font-size: 18px; }
   .agent-name-card-hints { grid-column: 1 / -1; }
