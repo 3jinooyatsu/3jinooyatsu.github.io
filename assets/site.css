@@ -4193,6 +4193,13 @@ body:has(.rdlg[open]) { overflow: hidden; }
 .agent-top-price b { font-family: var(--font); font-size: clamp(40px, 4.4vw, 56px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
 .agent-top-price small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
 .agent-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
+/* 「無料で始める」：眠っている AI の頭が、ボタンの上からのぞく。乗せると、顔を上げる（申込みページの、眠っている AI につながる） */
+.btn--wake { position: relative; isolation: isolate; height: 58px; padding-left: 30px; padding-right: 11px; font-size: 16px; font-weight: 700; }
+.agent-top-actions:has(.btn--wake) { padding-top: 22px; }
+.btn--wake .btn-arrow--circle { width: 36px; height: 36px; background: rgb(255 255 255 / .18); color: var(--on-signal); }
+.btn-wake-bot { position: absolute; z-index: -1; left: 22px; top: -26px; width: 46px; height: 34px; overflow: hidden; border-radius: 46px 46px 0 0; background: radial-gradient(circle at 40% 35%, var(--base), var(--signal-soft) 75%); transition: transform .4s var(--ease); }
+.btn-wake-bot i { position: absolute; left: 12px; top: 15px; width: 22px; height: 6px; border-bottom: 2.5px solid var(--signal); border-radius: 0 0 50% 50%; }
+.btn--wake:hover .btn-wake-bot { transform: translateY(-6px); }
 
 /* ページの見出し：トップの紹介と同じ形（罫線と上の余白だけ外す）。文は、説明の文 */
 .agent-top--head { padding-top: 0; border-top: 0; }
