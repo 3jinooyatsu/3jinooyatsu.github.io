@@ -5238,5 +5238,6 @@ html:not(.js) .agent-gather-done { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 760px) {
   .agent-vs-cta { margin-top: 36px; }
   .agent-vs-cta-q { font-size: 17px; }
-  .agent-vs-cta .btn { align-self: stretch; justify-content: space-between; font-size: 14px; }
+  .agent-vs-cta .btn { position: relative; align-self: stretch; justify-content: center; padding: 0 60px; font-size: 14px; }
+  .agent-vs-cta .btn .btn-arrow { position: absolute; right: 8px; top: 0; bottom: 0; margin: auto 0; }
 }
