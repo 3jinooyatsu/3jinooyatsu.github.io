@@ -8,10 +8,15 @@ const $ = (id) => document.getElementById(id);
 const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 let colorPicked = "";
 const val = () => ({
-  jobs: checked("job"), wish: $("wish").value.trim(), tools: [...checked("tool"), ...($("toolOther").value.trim() ? [$("toolOther").value.trim()] : [])], models: checked("model"), tone: checked("tone")[0],
+  jobs: checked("job"), wish: $("wish").value.trim(), tools: [...checked("tool"), ...($("toolOther").value.trim() ? [$("toolOther").value.trim()] : [])], models: models(), tone: checked("tone")[0],
   color: COLORS.find(([, c]) => c === colorPicked)?.[0] || "", name: $("name").value.trim(), company: $("company").value.trim(),
   person: $("person").value.trim(), email: $("email").value.trim(), business: $("business").value.trim(), size: $("size").value,
 });
+// AI のモデル：「ほかに使いたいモデル」を書いたときは、「おまかせ」を外す
+const models = () => {
+  const other = $("modelOther").value.trim();
+  return other ? [...checked("model").filter((m) => m !== "おまかせ"), other] : checked("model");
+};
 const nameOr = () => $("name").value.trim() || "この子";
 
 // 「まだ決めていない」は、ほかと一緒に選ばない
@@ -35,6 +40,7 @@ $("models").addEventListener("change", (e) => {
 $("jobs").addEventListener("change", (e) => { if (e.target.checked) { stir(); say(SLEEP_TALK[e.target.value] || "むにゃ…"); } hud(); });
 $("tools").addEventListener("change", (e) => { if (e.target.checked) { stir(); say(`すぅ…${e.target.value}…おぼえた…`); } hud(); });
 $("models").addEventListener("change", () => { stir(); hud(); });
+$("modelOther").addEventListener("input", hud);
 $("tones").addEventListener("change", () => { stir(); hud(); sample(); });
 
 // 色

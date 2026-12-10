@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="trial.css?v=20261210" />
+  <link rel="stylesheet" href="trial.css?v=20261210b" />
   <script type="importmap">
     { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
   </script>
@@ -78,11 +78,26 @@
           <p class="note">ふだんは、仕事・データの扱い・費用に合わせて、3時のおやつが選んで組み合わせます。使いたいモデルがあれば、2つまで選べます。</p>
           <div class="opts" id="models">
             <label class="opt is-wide"><input type="checkbox" name="model" value="おまかせ" checked /><b>おまかせ（おすすめ）</b></label>
+            <p class="opts-head">海外の大手</p>
             <label class="opt"><input type="checkbox" name="model" value="Claude" /><b>Claude</b><span>Anthropic。長い資料を読み、ていねいに考える仕事に</span></label>
             <label class="opt"><input type="checkbox" name="model" value="GPT" /><b>GPT</b><span>OpenAI。文章や絵を生み出す仕事に</span></label>
             <label class="opt"><input type="checkbox" name="model" value="Gemini" /><b>Gemini</b><span>Google。Google のサービスと一緒に使う仕事に</span></label>
-            <label class="opt"><input type="checkbox" name="model" value="国内のモデル" /><b>国内のモデル</b><span>Sakana AI など。ご要望に合わせて</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Grok" /><b>Grok</b><span>xAI。X の話題や、新しい情報を追う仕事に</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Mistral" /><b>Mistral</b><span>Mistral AI（フランス）。ヨーロッパの事業者を選びたいときに</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Command" /><b>Command</b><span>Cohere（カナダ）。社内の文書を探して答える仕事に</span></label>
+            <p class="opts-head">自社のサーバーでも動かせるモデル</p>
+            <label class="opt"><input type="checkbox" name="model" value="Llama" /><b>Llama</b><span>Meta。データを外に出さずに動かしたいときに</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Gemma" /><b>Gemma</b><span>Google。軽くて、手元の機械でも動かせる</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="gpt-oss" /><b>gpt-oss</b><span>OpenAI。自社の環境で動かせる GPT</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="Qwen" /><b>Qwen</b><span>Alibaba。多くの言葉に強い。日米の事業者が動かすものを使います</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="DeepSeek" /><b>DeepSeek</b><span>公式の API は使わず、日米の事業者が動かすものを使います</span></label>
+            <p class="opts-head">国内のモデル</p>
+            <label class="opt"><input type="checkbox" name="model" value="Sakana AI" /><b>Sakana AI</b><span>東京の Sakana AI。国内で作られたモデル</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="PLaMo" /><b>PLaMo</b><span>Preferred Networks。日本語に強い国産のモデル</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="tsuzumi" /><b>tsuzumi</b><span>NTT。軽くて、日本語に強い</span></label>
+            <label class="opt"><input type="checkbox" name="model" value="ELYZA" /><b>ELYZA</b><span>ELYZA。日本語の仕事に合わせて作られたモデル</span></label>
           </div>
+          <label class="one model-other"><span>ほかに使いたいモデル</span><input type="text" id="modelOther" placeholder="例：社内ですでに契約しているモデル" /></label>
           <p class="note">どのモデルも、お客さんのデータを流す前に、規約とデータの行き先を確かめてからつなぎます。</p>
         </details>
       </section>
@@ -191,6 +206,6 @@
       <button type="button" class="btn btn--next" id="next">つぎへ</button>
     </div>
 </div>
-<script type="module" src="apply.js?v=20261210c"></script>
+<script type="module" src="apply.js?v=20261210d"></script>
 </body>
 </html>
