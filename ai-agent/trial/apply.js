@@ -26,14 +26,12 @@ $("jobs").addEventListener("change", (e) => {
   else if (e.target.checked) unsure.checked = false;
 }, true);
 
-// AI：「おまかせ」と、ほかのモデルは一緒に選ばない。選べるのは2つまで
+// AI：「おまかせ」と、ほかのモデルは一緒に選ばない。ほかのモデルは、いくつでも選べる
 $("models").addEventListener("change", (e) => {
   const all = [...document.querySelectorAll('input[name="model"]')];
   if (e.target.value === "おまかせ" && e.target.checked) all.forEach((i) => { if (i !== e.target) i.checked = false; });
   else if (e.target.checked) all[0].checked = false;
   if (!all.some((i) => i.checked)) all[0].checked = true;
-  const n = all.filter((i) => i.checked).length;
-  [...$("models").querySelectorAll("label.opt")].forEach((l) => l.classList.toggle("is-off", !l.querySelector("input").checked && n >= 2));
 }, true);
 
 // 選ぶと、寝言を言う

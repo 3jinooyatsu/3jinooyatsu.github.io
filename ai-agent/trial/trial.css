@@ -54,6 +54,7 @@ body { font-family: "Zen Kaku Gothic New", sans-serif; color: var(--ink); backgr
 .opt:has(input:checked) { border-color: transparent; box-shadow: 0 0 0 2px var(--brand-1); background: color-mix(in srgb, var(--brand-1) 4%, var(--paper)); }
 .opt:has(input:checked)::before { border-color: transparent; background: var(--brand-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.6L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
 .opt.is-wide { grid-column: 1 / -1; }
+.opt span i { font-style: normal; }
 .opts-head { grid-column: 1 / -1; margin: 10px 0 -2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .more .model-other { margin-top: 18px; }
 .more .model-other span { display: block; margin-bottom: 6px; font-size: 12px; color: var(--ink-2); }
@@ -217,3 +218,15 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--b
 .booking-note { margin-top: 12px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
 .days[hidden], .slots[hidden] { display: none; }
 .status .booking { margin-top: 28px; }
+
+/* スマホ：AI のモデルは、1行に2つ並べ、提供元の名前だけを見せて縦を短くする */
+@media (max-width: 860px) {
+  #models { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #models .opt { padding: 10px 10px 10px 36px; border-radius: 12px; }
+  #models .opt::before { left: 11px; top: 12px; width: 16px; height: 16px; border-radius: 5px; }
+  #models .opt b { font-size: 13px; }
+  #models .opt span { margin-top: 1px; font-size: 0; line-height: 1.4; }
+  #models .opt span i { font-size: 10px; }
+  #models .opts-head { margin-top: 8px; }
+}
+
