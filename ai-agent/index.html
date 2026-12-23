@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oyatsu AI Agent（おやつAIエージェント）｜3時のおやつ</title>
-  <meta name="description" content="その会社のために生まれる、AIエージェント。会社ごとの専属のAIエージェントを、いまの仕組みにつなぎ、足りない仕組みも作り、セキュリティ対策とあわせて、月額9,800円〜でご提供します。" />
+  <meta name="description" content="営業先探しも、広告づくりも。任せたい仕事から選べるAIエージェントと、会社ごとに作るオーダーメイドのAIエージェントをご提供します。使うほど、会社のやり方を覚えていきます。" />
   <link rel="canonical" href="https://3jino-oyatsu.com/ai-agent/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="3時のおやつ" />
   <meta property="og:title" content="Oyatsu AI Agent（おやつAIエージェント）｜3時のおやつ" />
-  <meta property="og:description" content="その会社のために生まれる、AIエージェント。会社ごとに作り、使うほどやり方を覚えていきます。" />
+  <meta property="og:description" content="営業先探しも、広告づくりも。任せたい仕事から選べるAIエージェントと、会社ごとに作るオーダーメイドのAIエージェントをご提供します。使うほど、会社のやり方を覚えていきます。" />
   <meta property="og:url" content="https://3jino-oyatsu.com/ai-agent/" />
   <meta property="og:image" content="https://3jino-oyatsu.com/ai-agent/img/office.jpg" />
   <meta property="og:image:width" content="1600" />
@@ -23,9 +23,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css?v=20261210v" />
   <script src="../assets/theme.js"></script>
-  <script type="importmap">
-    { "imports": { "three": "/assets/vendor/three-0.170.0/three.module.min.js", "three/addons/": "/assets/vendor/three-0.170.0/addons/" } }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 書体・ボタン・キャラクターは、詳細ページと同じもの（sales.css）を使う -->
+  <link rel="stylesheet" href="sales/sales.css?v=20261224d" />
+  <link rel="stylesheet" href="agents.css?v=20261224d" />
 </head>
 <body>
 
@@ -46,136 +47,84 @@
       </nav>
       <a href="../contact/" class="btn btn--circle gh-cta">お問い合わせ<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
       <!-- スクロール中も、いつでも無料で始められるように（PC は Menu のとなり、スマホはメニューのボタンのとなり） -->
-      <a href="trial/" class="gh-trial">無料で始める</a>
+      <a href="#agents" class="gh-trial">AIを選ぶ</a>
       <button class="gh-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gh-nav" data-gh-toggle>
         <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main class="agent-page">
+  <main class="agent-page s-page e-page">
 
     <!-- ========== Page head ========== -->
-    <section class="page-head" aria-labelledby="page-title">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+    <section class="s-hero" aria-labelledby="page-title">
       <div class="wrap">
-        <p class="crumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>AI Agent</span></p>
-        <!-- トップの AI Agent の紹介と同じ形。特徴の箇条書きの代わりに、説明の文を置く -->
-        <div class="agent-top agent-top--head">
-          <figure class="agent-top-visual">
-            <span class="agent-top-photo"><img src="img/hero.jpg" alt="海の見えるオフィスで、丸いキャラクターのAIエージェントたちが、それぞれの仕事をしている様子" width="1112" height="941" /></span>
-            <!-- 絵のまわりに浮かぶ、仕事の札（職種と、小さな会社が人を雇ってでも実現したいこと。簡単なものから難しいものまで）。site.js が、1枚ずつ入れ替える（はじめの4枚が出ている。動きを減らす設定の人には、入れ替えない） -->
-            <ul class="agent-jobs" aria-hidden="true">
-              <li><span class="agent-job"><i>事務</i><b>請求書</b>を発行しました</span></li>
-              <li><span class="agent-job"><i>営業</i><b>新規のアポ</b>を獲得しました</span></li>
-              <li><span class="agent-job"><i>広告運用</i><b>新しいバナー</b>を作成しました</span></li>
-              <li><span class="agent-job"><i>経理</i><b>経費</b>を入力しました</span></li>
-              <li><span class="agent-job"><i>経営企画</i><b>売上の改善案</b>を出しました</span></li>
-              <li><span class="agent-job"><i>秘書</i><b>来週の予定</b>を調整しました</span></li>
-              <li><span class="agent-job"><i>マーケ</i><b>競合の動き</b>をまとめました</span></li>
-              <li><span class="agent-job"><i>カスタマー</i><b>問い合わせ</b>に返信しました</span></li>
-              <li><span class="agent-job"><i>総務</i><b>補助金の申請書</b>を作成しました</span></li>
-              <li><span class="agent-job"><i>広報</i><b>SNSの投稿</b>を3本作成しました</span></li>
-              <li><span class="agent-job"><i>採用</i><b>求人票</b>を作成しました</span></li>
-              <li><span class="agent-job"><i>情シス</i><b>共有の設定</b>を見直しました</span></li>
-            </ul>
-          </figure>
-          <div class="agent-top-body">
-            <img class="agent-logo" src="img/logo.png" alt="Oyatsu AI Agent" width="1000" height="118" />
-            <h1 class="agent-top-catch" id="page-title"><span class="agent-catch-line"><span>その会社のために生まれる、</span></span><span class="agent-catch-line"><span>AIエージェント。</span></span></h1>
-            <p class="agent-top-lead">会社ごとに作り込み、使うほど仕事の進め方を覚えていく。<br />あなたの会社のためだけのAIエージェントを、働くための専用システムと一緒にお届けします。</p>
-            <div class="agent-top-actions">
-              <!-- となりで、申込みページと同じ AI が眠っている。ボタンに乗せると起きる（スマホでは、見えてから一度だけ起きる）。動きは agent-wake.js -->
-              <a href="trial/" class="agent-wake" id="agentWake">
-                <span class="btn btn--primary btn--circle agent-wake-btn">無料で始める<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></span>
-                <span class="agent-wake-stage" id="stage" aria-hidden="true"><span class="zzz">z</span><span class="zzz">z</span><span class="zzz">Z</span><span class="bubble" id="bubble"></span><span class="agent-wake-hello">おはようございます！</span></span>
-              </a>
-            </div>
-          </div>
+        <div class="s-hero-t">
+          <p class="s-name">おやつAIエージェント</p>
+          <h1 id="page-title">任せたい仕事に、<br />AIエージェントを。</h1>
+          <p class="s-hero-b">営業なら営業、広告なら広告。<br />必要な仕事から、1つずつ。</p>
+        </div>
+        <div class="hv" role="img" aria-label="色違いのAIエージェントたちが、営業・経理・広報の仕事をしている様子">
+          <i class="hv-bg"></i>
+          <span class="ag ag--note hv-b" aria-hidden="true"><img class="ag-l" src="sales/img/note-l.webp" alt="" width="520" height="436" /><img class="ag-body" src="sales/img/note-body.webp" alt="" width="520" height="436" /><img class="ag-r" src="sales/img/note-r.webp" alt="" width="520" height="436" /></span><span class="ag ag--ads hv-c" aria-hidden="true"><img class="ag-l" src="sales/img/ads-l.webp" alt="" width="520" height="436" /><img class="ag-body" src="sales/img/ads-body.webp" alt="" width="520" height="436" /><img class="ag-r" src="sales/img/ads-r.webp" alt="" width="520" height="436" /></span><span class="ag ag--work hv-a" aria-hidden="true"><img class="ag-l" src="sales/img/work-l.webp" alt="" width="520" height="436" /><img class="ag-body" src="sales/img/work-body.webp" alt="" width="520" height="436" /><img class="ag-r" src="sales/img/work-r.webp" alt="" width="520" height="436" /></span>
+          <ul><li><b>営業</b><span>営業先を5社選定</span></li><li><b>経理</b><span>経費を入力</span></li><li><b>広報</b><span>投稿を3本作成</span></li></ul>
+        </div>
+        <div class="s-hero-r">
+          <p class="s-act"><a class="s-btn" href="#agents">エージェントを選ぶ</a><a class="s-link" href="#pricing">料金を見る</a></p>
+          <p class="s-hero-d">ぴったりのものがなければ、<br />会社専用に作ります。</p>
         </div>
       </div>
     </section>
 
-    <!-- ========== 01 Features ========== -->
+    <!-- ========== 01 Agents ========== -->
+    <section class="sec" id="agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <header class="s-head" data-reveal><div><h2 id="agents-title">任せたい仕事を、選ぶ。</h2></div></header>
+
+        <div class="os-agents">
+          <a href="sales/" class="os-agent" data-reveal>
+            <span class="os-agent-state">50社分プレゼント</span>
+            <span class="e-pic" aria-hidden="true"><span class="ag ag--search" aria-hidden="true"><img class="ag-l" src="sales/img/search-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/search-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/search-r.webp" alt="" width="520" height="436" loading="lazy" /></span><i><b>見つけました</b>A社：営業職を3名募集</i></span>
+            <h3>おやつ営業エージェント</h3>
+            <p class="os-agent-desc">あなたのサービスを探している会社を、全国から見つけにいきます。選定理由と、連絡用の文面も作成します。</p>
+            <span class="os-agent-foot"><span><small>1人 月額</small> <b>2,980</b><small>円〜（税別）</small></span><span>詳しく見る →</span></span>
+          </a>
+          <div class="os-agent os-agent--soon" data-reveal style="--d: 100ms">
+            <span class="os-agent-state">準備中</span>
+            <span class="e-pic" aria-hidden="true"><span class="ag ag--ads" aria-hidden="true"><img class="ag-l" src="sales/img/ads-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/ads-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/ads-r.webp" alt="" width="520" height="436" loading="lazy" /></span><i><b>広告</b>新しい画像と文を3案</i></span>
+            <h3>おやつ広告エージェント</h3>
+            <p class="os-agent-desc">商材のページを読み取り、広告の画像と文を作ります。商品ごとに、デザインから考えます。</p>
+            <span class="os-agent-foot"><small>料金は、提供開始のときにご案内します</small></span>
+          </div>
+          <a href="#system" class="os-agent" data-reveal style="--d: 200ms">
+            <span class="os-agent-state">受付中</span>
+            <span class="e-pic e-pic--3" aria-hidden="true"><span class="ag ag--note" aria-hidden="true"><img class="ag-l" src="sales/img/note-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/note-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/note-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--call" aria-hidden="true"><img class="ag-l" src="sales/img/call-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/call-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/call-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--morning" aria-hidden="true"><img class="ag-l" src="sales/img/morning-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/morning-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/morning-r.webp" alt="" width="520" height="436" loading="lazy" /></span></span>
+            <h3>オーダーメイド</h3>
+            <p class="os-agent-desc">経理、秘書、問い合わせ対応など、会社の仕事に合わせて作ります。働くための専用システムも一緒です。</p>
+            <span class="os-agent-foot"><span><small>月額</small> <b>9,800</b><small>円〜</small></span><span>詳しく見る ↓</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 Features ========== -->
     <section class="sec" aria-labelledby="features-title">
       <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <span class="sec-index" aria-hidden="true"></span>
-          <h2 class="sec-title" id="features-title">Features</h2>
-          <p class="sec-ja">おやつAIエージェントの特徴</p>
-        </header>
-
-        <!-- 大きな一文で言い切る。画面に入ると、3つの言葉にマーカーが順に引かれる（site.css。動きを減らす設定の人には、はじめから引いておく） -->
-        <p class="agent-statement" data-reveal><mark>会社ごとに生まれ</mark>、<br /><mark>いまの仕組みにつながり</mark>、<br /><mark>セキュリティまで見る</mark>AIエージェント。</p>
+        <header class="s-head" data-reveal><div><h2 id="features-title">小さく始めて、<br />会社に合わせて育てる。</h2></div></header>
 
         <ol class="agent-points">
-          <li data-reveal>
-            <span class="pl-no">01</span>
-            <h3>会社ごとに生まれる、<br />専属のAIエージェント。</h3>
-            <p>決まった型から選ぶのではなく、仕事の進め方をうかがってから、その会社のためだけに作ります。使うほどやり方を覚え、名前も会社でつけられます。</p>
-          </li>
-          <li data-reveal style="--d: 120ms">
-            <span class="pl-no">02</span>
-            <h3>いまの仕組みにも、<br />新しい仕組みづくりにも。</h3>
-            <p>いま使っているツールにつないで働きます。足りない仕組みは、その会社専用に作ります。構築と保守は、月額に含みます。</p>
-          </li>
-          <li data-reveal style="--d: 240ms">
-            <span class="pl-no">03</span>
-            <h3>セキュリティ対策も、<br />いっしょに。</h3>
-            <p>どのプランにも、セキュリティ対策エージェントが付きます。スプレッドシートの共有や、届いたアラートのメールなど、毎日の使い方に目を配ります。</p>
-          </li>
+          <li data-reveal><span class="ag ag--search" aria-hidden="true"><img class="ag-l" src="sales/img/search-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/search-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/search-r.webp" alt="" width="520" height="436" loading="lazy" /></span><h3>仕事ごとに、<br />必要なものから。</h3><p>1つのAIに何でも頼むのではなく、営業には営業のAIエージェントを。必要な仕事から、1つずつ始められます。</p></li>
+          <li data-reveal><span class="ag ag--work" aria-hidden="true"><img class="ag-l" src="sales/img/work-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/work-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/work-r.webp" alt="" width="520" height="436" loading="lazy" /></span><h3>使うほど、<br />会社のやり方を覚える。</h3><p>直したところや、いただいたコメントを覚えて、次の仕事に活かします。覚えたことは、一覧で見て、消せます。</p></li>
+          <li data-reveal><span class="ag ag--guard" aria-hidden="true"><img class="ag-l" src="sales/img/guard-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/guard-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/guard-r.webp" alt="" width="520" height="436" loading="lazy" /></span><h3>会社ごとに、<br />情報を分ける。</h3><p>データも、覚えたことも、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
         </ol>
 
-        <!-- 人を雇う場合とのくらべ。画面に入ると、1行ずつ、左の言葉に線が引かれ、右の言葉が現れる -->
-        <div class="agent-vs" data-reveal>
-          <h3 class="agent-vs-title">人を1人雇う前に、<br class="agent-vs-br" />くらべてみてください。</h3>
-          <p class="agent-vs-sub">人を1人雇う場合と、おやつAIエージェントのちがい</p>
-          <!-- 2枚のカード：左は人を1人雇う場合（打ち消し線）、右はおやつAIエージェント（色の枠）。行の高さは、左右でそろえる -->
-          <div class="agent-vs-cards">
-            <div class="agent-vs-card agent-vs-card--human">
-              <p class="agent-vs-card-title">人を1人雇う</p>
-              <dl>
-                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-a"><span>正社員は、月<span class="nobr">25万円〜</span></span></dd></div>
-                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-a"><span>募集・面接で、数か月</span></dd></div>
-                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-a"><span>一から教える</span></dd></div>
-                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-a"><span>決まった時間</span></dd></div>
-                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-a"><span>引き継ぎと、また採用</span></dd></div>
-                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-a"><span>別に頼む</span></dd></div>
-                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-a"><span>本人しだい</span></dd></div>
-              </dl>
-            </div>
-            <div class="agent-vs-card agent-vs-card--ai">
-              <p class="agent-vs-card-title">おやつAIエージェント</p>
-              <dl>
-                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-b">同じ仕事を、人を雇う<span class="nobr">10分の1</span>以下の費用で<small class="agent-vs-note">おやつAIエージェントは、月額<span class="nobr">9,800円〜</span></small></dd></div>
-                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-b">最短1営業日で、すぐに試せる</dd></div>
-                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-b">会社のやり方を、使うほど覚える</dd></div>
-                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-b">24時間365日、いつでも</dd></div>
-                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-b">覚えたことは、会社に残る</dd></div>
-                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-b">AIが働く仕組みも、一緒に作る</dd></div>
-                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-b">セキュリティ対策エージェントが付く</dd></div>
-              </dl>
-            </div>
-          </div>
-          <!-- くらべたあとの一歩：雇う前に、まず働かせてみる -->
-          <div class="agent-vs-cta">
-            <p class="agent-vs-cta-q">くらべるなら、<span class="nobr">実際に働かせてみるのが</span><span class="nobr">いちばんです。</span></p>
-            <a href="trial/" class="btn btn--primary btn--circle">1か月、無料で働かせてみる<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
-            <p class="agent-vs-cta-note">合わなければ、自動で終わります。お支払いはありません。</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ========== 02 Custom system ========== -->
+    <!-- ========== 03 Custom system ========== -->
     <section class="sec" id="system" aria-labelledby="system-title">
       <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="system-title">Custom system</h2>
-          </div>
-        </header>
+        <header class="s-head has-ag" data-reveal><div><h2 id="system-title">ぴったりがなければ、<br />専用に作ります。</h2><p>仕事の進め方をうかがって、その会社のためだけのAIエージェントを作ります。足りない仕組みも専用に作り、構築と保守は月額に含みます。</p></div><span class="ag ag--call" aria-hidden="true"><img class="ag-l" src="sales/img/call-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/call-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/call-r.webp" alt="" width="520" height="436" loading="lazy" /></span></header>
 
         <div class="agent-flow" data-reveal>
           <p class="agent-flow-bracket"><b>ここを、3時のおやつが作る</b><span>その会社の仕事に合わせて</span></p>
@@ -214,16 +163,10 @@
       </div>
     </section>
 
-    <!-- ========== 03 Chat ========== -->
+    <!-- ========== 04 Chat ========== -->
     <section class="sec" id="chat" aria-labelledby="chat-title">
       <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="chat-title">Chat</h2>
-            <p class="sec-ja">いつものチャットで、社員のように</p>
-          </div>
-        </header>
+        <header class="s-head" data-reveal><div><h2 id="chat-title">いつものチャットで、<br />話しかけるだけ。</h2></div></header>
 
         <div class="chat-grid">
           <figure class="chat-mock" data-reveal>
@@ -295,7 +238,6 @@
                 </div>
               </div>
             </div>
-            <figcaption>チャットでのやり取りのイメージ</figcaption>
           </figure>
 
           <div class="chat-side" data-reveal>
@@ -312,157 +254,18 @@
       </div>
     </section>
 
-    <!-- ========== 04 Office ========== -->
-    <section class="sec sec--tint" id="office" aria-labelledby="office-title">
-      <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="office-title">Live Office</h2>
-            <p class="sec-ja">働く様子が見える、ピクセルのオフィス</p>
-          </div>
-        </header>
-
-        <div class="agent-office-grid">
-          <figure class="agent-office" data-reveal data-office-live="https://office.3jino-oyatsu.com">
-            <img src="img/pixel-office.png" alt="ドット絵のオフィス。窓から海が見え、広報、開発、総務の島で、AIエージェントたちがそれぞれの机で働いている。吹き出しに「確認しています」「下書きを書いています」など" width="1572" height="882" loading="lazy" />
-            <figcaption data-office-caption>3時のおやつのオフィス（掲載用に、吹き出しの文面を変えています）</figcaption>
-          </figure>
-
-          <ul class="agent-office-points" data-reveal data-carousel>
-            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-work-wide.png" /><img src="img/office-work.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>AIが何をしているか、見える</strong><p>中身の見えないAIに、仕事は任せにくいもの。だれが作業中で、だれが返事を待っているかが、絵でわかります。</p></div></li>
-            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-lounge-wide.png" /><img src="img/office-lounge.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>毎日、のぞきたくなる</strong><p>海の見えるオフィスで、ひと休みしたり、15時にはおやつを囲んだり。見ているうちに、愛着がわいていきます。</p></div></li>
-            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-team-wide.png" /><img src="img/office-team.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>人とAIが、同じチームに</strong><p>あなたの席も、同じオフィスの中に。AIエージェントと人がいっしょに働く様子を、チームのみんなで見られます。</p></div></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 05 Examples ========== -->
-    <section class="sec" aria-labelledby="examples-title">
-      <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="examples-title">Examples</h2>
-            <p class="sec-ja">3時のおやつの社内で、いまAIエージェントに任せている仕事</p>
-          </div>
-        </header>
-
-        <ul class="agent-examples" data-carousel>
-          <li class="agent-ex" data-reveal>
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">問い合わせ</span>
-              <h3 class="agent-ex-title">問い合わせに、返事をする</h3>
-              <p class="agent-ex-desc">届いた問い合わせを内容で仕分けて、返事の下書きを書きます。中身を確かめて OK を出すと、そのまま相手に送ります。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/kohaku.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /></div>
-              <p class="visually-hidden">担当：こはく</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal style="--d: 80ms">
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">経理</span>
-              <h3 class="agent-ex-title">レシートの整理を、手伝う</h3>
-              <p class="agent-ex-desc">レシートから勘定科目の候補を理由つきで出し、飲食のレシートは、会話から目的・相手・人数の記録を作ります。お店ごとの傾向も覚えて、次から使います。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/kintsuba.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /></div>
-              <p class="visually-hidden">担当：きんつば</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal>
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">秘書・報告</span>
-              <h3 class="agent-ex-title">毎朝の予定と、15時の報告</h3>
-              <p class="agent-ex-desc">毎朝、今日やることを整理して知らせます。15時には、チーム全体の進み具合を1通にまとめて報告します。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/kohaku.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /><img class="is-flip" src="img/agents/daifuku.png" alt="" width="180" height="180" loading="lazy" style="--i: 1" /></div>
-              <p class="visually-hidden">担当：こはく・だいふく</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal style="--d: 80ms">
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">広報</span>
-              <h3 class="agent-ex-title">記事を、企画から仕上げまで</h3>
-              <p class="agent-ex-desc">話しながら記事を書き、公開の前に、校閲が数字や名前などの事実を確かめます。仕上がった記事には、サムネイルも作ります。やり取りから学んだ書き方は、次の記事に活かします。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/monaka.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /><img src="img/agents/mochi.png" alt="" width="180" height="180" loading="lazy" style="--i: 1" /><img class="is-flip" src="img/agents/anko.png" alt="" width="180" height="180" loading="lazy" style="--i: 2" /></div>
-              <p class="visually-hidden">担当：もなか・もち・あんこ</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal>
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">SNS</span>
-              <h3 class="agent-ex-title">投稿の案づくりから、投稿まで</h3>
-              <p class="agent-ex-desc">会社の「中の人」として、X の投稿の案を書きます。直しを受けて仕上げ、OK が出た投稿を、そのまま投稿します。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/kinako.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /></div>
-              <p class="visually-hidden">担当：きなこ</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal style="--d: 80ms">
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">開発</span>
-              <h3 class="agent-ex-title">相談から、本番への反映まで</h3>
-              <p class="agent-ex-desc">「こうしたい」を聞いて依頼書にまとめ、コードを書き、チェックリストでレビューします。OK が出たら、本番の環境に反映して、結果を報告します。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/youkan.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /><img src="img/agents/dango.png" alt="" width="180" height="180" loading="lazy" style="--i: 1" /><img class="is-flip" src="img/agents/senbei.png" alt="" width="180" height="180" loading="lazy" style="--i: 2" /><img class="is-flip" src="img/agents/karinto.png" alt="" width="180" height="180" loading="lazy" style="--i: 3" /></div>
-              <p class="visually-hidden">担当：ようかん・だんご・せんべい・かりんとう</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal>
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">ゲーム制作</span>
-              <h3 class="agent-ex-title">ゲームの企画から、絵と音まで</h3>
-              <p class="agent-ex-desc">スマホのゲームの案を一緒に考え、キャラクターや背景の絵、効果音と BGM を作ります。決まった素材は、そのままゲームに組み込みます。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/ramune.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /><img src="img/agents/anko.png" alt="" width="180" height="180" loading="lazy" style="--i: 1" /><img class="is-flip" src="img/agents/warabi.png" alt="" width="180" height="180" loading="lazy" style="--i: 2" /></div>
-              <p class="visually-hidden">担当：ラムネ・あんこ・わらび</p>
-            </div>
-          </li>
-          <li class="agent-ex" data-reveal style="--d: 80ms">
-            <div class="agent-ex-text">
-              <span class="agent-ex-cat">相談</span>
-              <h3 class="agent-ex-title">どんな話題でも、相談に乗る</h3>
-              <p class="agent-ex-desc">会社の方針や仕事の記録を読んだうえで、どんな話題の相談にも乗ります。Web でも調べて、答えます。</p>
-            </div>
-            <div class="agent-ex-team">
-              <div class="agent-ex-faces" aria-hidden="true"><img src="img/agents/castella.png" alt="" width="180" height="180" loading="lazy" style="--i: 0" /></div>
-              <p class="visually-hidden">担当：かすてら</p>
-            </div>
-          </li>
-        </ul>
-        <a href="../contact/?type=agent" class="agent-ex-yours" data-reveal>
-          <span class="agent-ex-yours-text"><span class="agent-ex-cat">あなたの会社なら</span><b>どんな仕事を、任せられる？</b><span class="agent-ex-yours-desc">ご提案では、あなたの会社の仕事に合わせて、実現できることを具体的にお伝えします。</span></span>
-          <span class="agent-ex-yours-go">相談する<span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ========== 06 Models ========== -->
+    <!-- ========== 05 Models ========== -->
     <section class="sec" id="models" aria-labelledby="models-title">
       <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="models-title">Models</h2>
-            <p class="sec-ja">仕事に合わせて、AIを選ぶ</p>
-          </div>
-        </header>
+        <header class="s-head" data-reveal><div><h2 id="models-title">AIモデルも、<br />仕事に合わせて選ぶ。</h2></div></header>
 
         <div class="agent-models-more" data-reveal>
           <div class="agent-models-marquee" aria-hidden="true"><p class="agent-models-row"><span>Claude</span><span>GPT</span><span>Gemini</span><span>Llama</span><span>Grok</span><span>Sakana AI</span><span>Mistral</span><span>Gemma</span><span>Phi</span><span>Claude</span><span>GPT</span><span>Gemini</span><span>Llama</span><span>Grok</span><span>Sakana AI</span><span>Mistral</span><span>Gemma</span><span>Phi</span></p><p class="agent-models-row"><span>GPT Image</span><span>Sora</span><span>Veo</span><span>Imagen</span><span>FLUX</span><span>Stable Diffusion</span><span>Runway</span><span>ElevenLabs</span><span>Meshy</span><span>GPT Image</span><span>Sora</span><span>Veo</span><span>Imagen</span><span>FLUX</span><span>Stable Diffusion</span><span>Runway</span><span>ElevenLabs</span><span>Meshy</span></p><p class="agent-models-row"><span>Command</span><span>Nova</span><span>Jamba</span><span>Sonar</span><span>Whisper</span><span>PLaMo</span><span>tsuzumi</span><span>ELYZA</span><span>Codestral</span><span>Command</span><span>Nova</span><span>Jamba</span><span>Sonar</span><span>Whisper</span><span>PLaMo</span><span>tsuzumi</span><span>ELYZA</span><span>Codestral</span></p><p class="agent-models-row"><span>Claude</span><span>Gemini</span><span>Llama</span><span>Sakana AI</span><span>GPT</span><span>Grok</span><span>Mistral</span><span>Sora</span><span>ElevenLabs</span><span>Claude</span><span>Gemini</span><span>Llama</span><span>Sakana AI</span><span>GPT</span><span>Grok</span><span>Mistral</span><span>Sora</span><span>ElevenLabs</span></p></div>
           <p class="agent-models-stat"><span class="agent-models-stat-pre">世界の</span><b data-count-to="400">400</b><span class="agent-models-stat-post">以上のAIモデルから、<br />会社ごとに選んで組み合わせる。<small>※</small></span></p>
         </div>
 
-        <ul class="agent-models" data-carousel>
+        <details class="os-more"><summary>主なAIモデルの特徴を見る</summary>
+        <ul class="agent-models">
           <li class="agent-model" data-reveal>
             <p class="agent-model-maker">Anthropic・米国</p>
             <h3 class="agent-model-name">Claude</h3>
@@ -512,228 +315,48 @@
             <p class="agent-model-desc">言葉から、声・効果音・音楽や、3Dのモデルを作るAI。</p>
           </li>
         </ul>
+        </details>
 
         <p class="agent-models-note">※ 複数のAIモデルをまとめて呼び出せるサービスで公開されているモデルの数（2026年11月時点）。<br />Claude は Anthropic, PBC、GPT・Sora は OpenAI、Gemini・Veo は Google LLC、Llama は Meta Platforms, Inc.、Grok は xAI の商標または登録商標です。そのほかの名前も、各社の商標または登録商標です。</p>
-      </div>
-    </section>
 
-    <!-- ========== 07 Security ========== -->
-    <section class="sec agent-sec-brand" aria-labelledby="security-title">
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <span class="sec-index" aria-hidden="true"></span>
-          <h2 class="sec-title" id="security-title">Security</h2>
-          <p class="sec-ja">安全への取り組み</p>
-        </header>
-
-        <div class="agent-safety-wrap">
-          <!-- カードの後ろの波：形をゆっくり変え続ける（動きを減らす設定の人と、画面の外にあるときは、site.js が止める） -->
-          <svg class="agent-safety-ribbon" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="safety-ribbon" x1="0" x2="1"><stop offset="0" style="stop-color: var(--brand-1); stop-opacity: 0" /><stop offset=".25" style="stop-color: var(--brand-1); stop-opacity: .35" /><stop offset=".6" style="stop-color: var(--brand-2); stop-opacity: .35" /><stop offset="1" style="stop-color: var(--brand-3); stop-opacity: .12" /></linearGradient>
-              <filter id="safety-soft"><feGaussianBlur stdDeviation="6" /></filter>
-            </defs>
-            <path class="band" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" stroke="url(#safety-ribbon)" stroke-width="60" filter="url(#safety-soft)"><animate attributeName="d" dur="18s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140;M0 190 C 280 300, 560 60, 840 200 S 1160 280, 1280 120;M0 120 C 320 120, 480 220, 800 120 S 1200 120, 1280 180;M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" /></path>
-            <path class="band" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" stroke="url(#safety-ribbon)" stroke-width="44" filter="url(#safety-soft)"><animate attributeName="d" dur="23s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360;M0 360 C 300 480, 520 300, 840 420 S 1180 460, 1280 380;M0 420 C 240 380, 600 440, 880 340 S 1140 380, 1280 330;M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" /></path>
-            <path class="thread" d="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140"><animate attributeName="d" dur="18s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140;M0 190 C 280 300, 560 60, 840 200 S 1160 280, 1280 120;M0 120 C 320 120, 480 220, 800 120 S 1200 120, 1280 180;M0 150 C 300 40, 520 300, 820 170 S 1180 60, 1280 140" /></path>
-            <path class="thread" d="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360"><animate attributeName="d" dur="23s" keyTimes="0;0.34;0.67;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" repeatCount="indefinite" values="M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360;M0 360 C 300 480, 520 300, 840 420 S 1180 460, 1280 380;M0 420 C 240 380, 600 440, 880 340 S 1140 380, 1280 330;M0 400 C 260 300, 560 520, 860 380 S 1160 300, 1280 360" /></path>
-          </svg>
-          <ul class="agent-safety" data-reveal data-carousel>
-            <li><span class="agent-safety-no" aria-hidden="true">01</span><strong>会社ごとに分ける</strong><p>データ、覚えたこと、鍵は、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
-            <li><span class="agent-safety-no" aria-hidden="true">02</span><strong>必要な権限だけ</strong><p>AIエージェントには強い鍵を持たせず、その仕事に要る分の権限だけを渡します。</p></li>
-            <li><span class="agent-safety-no" aria-hidden="true">03</span><strong>データの行き先で選ぶ</strong><p>AIの提供元は、価格だけでなく、データがどこに行くかで選びます。学習に使われない形で使います。</p></li>
-            <li><span class="agent-safety-no" aria-hidden="true">04</span><strong>外からの指示に従わない</strong><p>メールや問い合わせなど、外から届いた文の中に指示のような文があっても、指示として扱いません。</p></li>
-            <li><span class="agent-safety-no" aria-hidden="true">05</span><strong>指示できる人を決める</strong><p>AIエージェントに指示を出せる人を決めておき、それ以外のメッセージでは動きません。</p></li>
-            <li><span class="agent-safety-no" aria-hidden="true">06</span><strong>費用の上限で止まる</strong><p>使う量に上限を決め、超えそうになったら止めてお知らせします。</p></li>
-          </ul>
-        </div>
-
-        <div class="agent-guard" data-reveal>
-          <figure class="agent-guard-visual">
-            <img src="img/security.jpg" alt="AIエージェントが、チェックの付いた盾を抱えている様子" width="1400" height="788" loading="lazy" />
-          </figure>
-          <div class="agent-guard-text">
-            <p class="agent-guard-label">どのプランにも付きます</p>
-            <h3 class="agent-guard-title">セキュリティ対策エージェント</h3>
-            <p>大手のツールそのものよりも、事故が起きやすいのは、毎日の使い方です。セキュリティ対策エージェントは、あなたの会社の使い方に目を配り、安全性を高めるお手伝いをします。</p>
-            <ul class="cap-list agent-guard-list">
-              <li>スプレッドシートの共有の範囲や、個人情報の置き方を見直す</li>
-              <li>メッセージの中の、個人情報に気づく</li>
-              <li>独自に作ったツールの安全性を確かめる</li>
-              <li>各システムから届くアラートのメールを読み、何が起きていて、何をすればよいかをわかりやすく伝える</li>
-            </ul>
-            <p class="agent-note">何を見て、どう高めるかは、会社ごとに作り込みます。このエージェントだけのご提供もできます。</p>
+        <!-- 人を雇う場合とのくらべ。画面に入ると、1行ずつ、左の言葉に線が引かれ、右の言葉が現れる -->
+        <div class="agent-vs" data-reveal>
+          <h3 class="agent-vs-title">人を1人雇う前に、<br class="agent-vs-br" />くらべてみてください。</h3>
+          <p class="agent-vs-sub">人を1人雇う場合と、オーダーメイドのAIエージェントのちがい</p>
+          <!-- 2枚のカード：左は人を1人雇う場合（打ち消し線）、右はおやつAIエージェント（色の枠）。行の高さは、左右でそろえる -->
+          <div class="agent-vs-cards">
+            <div class="agent-vs-card agent-vs-card--human">
+              <p class="agent-vs-card-title">人を1人雇う</p>
+              <dl>
+                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-a"><span>正社員は、月<span class="nobr">25万円〜</span></span></dd></div>
+                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-a"><span>募集・面接で、数か月</span></dd></div>
+                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-a"><span>一から教える</span></dd></div>
+                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-a"><span>決まった時間</span></dd></div>
+                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-a"><span>引き継ぎと、また採用</span></dd></div>
+                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-a"><span>別に頼む</span></dd></div>
+                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-a"><span>本人しだい</span></dd></div>
+              </dl>
+            </div>
+            <div class="agent-vs-card agent-vs-card--ai">
+              <p class="agent-vs-card-title">オーダーメイドのAIエージェント</p>
+              <dl>
+                <div style="--i: 0"><dt>費用</dt><dd class="agent-vs-b">月額<span class="nobr">9,800円〜</span><small class="agent-vs-note">任せたい仕事に合わせて、お見積もりします</small></dd></div>
+                <div style="--i: 1"><dt>働き始めるまで</dt><dd class="agent-vs-b">最短1営業日で、すぐに試せる</dd></div>
+                <div style="--i: 2"><dt>教える手間</dt><dd class="agent-vs-b">会社のやり方を、使うほど覚える</dd></div>
+                <div style="--i: 3"><dt>働く時間</dt><dd class="agent-vs-b">24時間365日、いつでも</dd></div>
+                <div style="--i: 4"><dt>辞めたとき</dt><dd class="agent-vs-b">覚えたことは、会社に残る</dd></div>
+                <div style="--i: 5"><dt>仕組みづくり</dt><dd class="agent-vs-b">AIが働く仕組みも、一緒に作る</dd></div>
+                <div style="--i: 6"><dt>セキュリティ</dt><dd class="agent-vs-b">セキュリティ対策エージェントが付く</dd></div>
+              </dl>
+            </div>
+          </div>
+          <!-- くらべたあとの一歩：雇う前に、まず働かせてみる -->
+          <div class="agent-vs-cta">
+            <p class="agent-vs-cta-q">くらべるなら、<span class="nobr">実際に働かせてみるのが</span><span class="nobr">いちばんです。</span></p>
+            <a href="trial/" class="btn btn--primary btn--circle">1か月、無料で働かせてみる<span class="btn-arrow btn-arrow--circle" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg></span></a>
+            <p class="agent-vs-cta-note">合わなければ、自動で終わります。お支払いはありません。</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== 08 Pricing ========== -->
-    <section class="sec sec--dark" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <span class="sec-index" aria-hidden="true"></span>
-          <h2 class="sec-title" id="pricing-title">Pricing</h2>
-          <p class="sec-ja">料金</p>
-        </header>
-
-        <!-- 料金：まず無料トライアル（主役）→ 気に入ったら、続ける（控えめ） -->
-        <div class="agent-price" data-reveal>
-          <div class="agent-price-card agent-price-card--trial">
-            <p class="agent-price-when">1か月目</p>
-            <h3 class="agent-price-name">無料トライアル</h3>
-            <p class="agent-price-num"><b>0</b><small>円</small></p>
-            <p class="agent-price-desc">試して、会社に合うかどうかを確かめる。</p>
-            <ul class="agent-price-list">
-                <li style="--i: 0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>15分の相談で、任せることを決める</li>
-                <li style="--i: 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>会社に合わせて、こちらで準備する</li>
-                <li style="--i: 2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>いつものチャットで、すぐに頼める</li>
-                <li style="--i: 3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>続けない場合は、自動で終わる。<span class="nobr">お支払いなし</span></span></li>
-            </ul>
-            <a href="trial/" class="btn btn--primary agent-price-btn">無料で始める<span class="btn-arrow" aria-hidden="true">→</span></a>
-          </div>
-          <div class="agent-price-then" aria-hidden="true"><span>気に入ったら</span></div>
-          <div class="agent-price-card agent-price-card--paid">
-            <p class="agent-price-when">2か月目から</p>
-            <h3 class="agent-price-name">続けるなら</h3>
-            <p class="agent-price-num agent-price-num--paid"><small>月額</small><b>9,800</b><small>円〜</small></p>
-            <p class="agent-price-desc">任せたい仕事に合わせて、<span class="nobr">お見積もりします。</span></p>
-            <ul class="agent-price-list">
-                <li style="--i: 0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>会社ごとに作り込むAIエージェント</li>
-                <li style="--i: 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>働くための専用システムの構築と保守</li>
-                <li style="--i: 2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>セキュリティ対策エージェント</li>
-            </ul>
-            <a href="../contact/?type=agent" class="agent-price-link">料金について相談する<span aria-hidden="true"> →</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 09 Members ========== -->
-    <section class="sec" id="members" aria-labelledby="members-title">
-      <div class="wrap">
-        <header class="sec-head sec-head--split" data-reveal>
-          <div>
-            <span class="sec-index" aria-hidden="true"></span>
-            <h2 class="sec-title" id="members-title">Members</h2>
-            <p class="sec-ja">3時のおやつで働くAIエージェント</p>
-          </div>
-        </header>
-
-        <ul class="agent-members" data-carousel>
-          <li class="agent-member" data-reveal>
-            <img src="img/members/daifuku.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">全社</p>
-            <h3 class="agent-member-name">だいふく<span lang="en">Daifuku</span></h3>
-            <p class="agent-member-role">受付・PM</p>
-            <p class="agent-member-desc">メッセージを受けて、担当につなぎます。毎日15時に、みんなの仕事をまとめて報告します。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 60ms">
-            <img src="img/members/castella.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">全社</p>
-            <h3 class="agent-member-name">かすてら<span lang="en">Castella</span></h3>
-            <p class="agent-member-role">相談役</p>
-            <p class="agent-member-desc">会社のことを知ったうえで、どんな相談にも乗ります。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 120ms">
-            <img src="img/members/kohaku.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">総務</p>
-            <h3 class="agent-member-name">こはく<span lang="en">Kohaku</span></h3>
-            <p class="agent-member-role">秘書</p>
-            <p class="agent-member-desc">やることを整理して、毎朝お知らせします。問い合わせの返事の下書きも書きます。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 180ms">
-            <img src="img/members/kintsuba.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">総務</p>
-            <h3 class="agent-member-name">きんつば<span lang="en">Kintsuba</span></h3>
-            <p class="agent-member-role">経理</p>
-            <p class="agent-member-desc">レシートから、勘定科目の候補を理由つきで出します。</p>
-          </li>
-          <li class="agent-member" data-reveal>
-            <img src="img/members/monaka.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">広報</p>
-            <h3 class="agent-member-name">もなか<span lang="en">Monaka</span></h3>
-            <p class="agent-member-role">編集長</p>
-            <p class="agent-member-desc">代表と話しながら記事を作ります。やり取りから学んだことを自分でまとめて、次の記事に活かします。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 60ms">
-            <img src="img/members/mochi.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">広報</p>
-            <h3 class="agent-member-name">もち<span lang="en">Mochi</span></h3>
-            <p class="agent-member-role">校閲</p>
-            <p class="agent-member-desc">公開の前に、数字や名前、誤字など、事実を確かめます。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 120ms">
-            <img src="img/members/kinako.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">広報</p>
-            <h3 class="agent-member-name">きなこ<span lang="en">Kinako</span></h3>
-            <p class="agent-member-role">SNS担当</p>
-            <p class="agent-member-desc">会社の「中の人」として、X の投稿の案を書きます。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 180ms">
-            <img src="img/members/mint.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">広報</p>
-            <h3 class="agent-member-name">ミント<span lang="en">Mint</span></h3>
-            <p class="agent-member-role">動画</p>
-            <p class="agent-member-desc">リールや TikTok のショート動画を、台本から動きまで作ります。会話しながら、一緒に仕上げます。</p>
-          </li>
-          <li class="agent-member" data-reveal>
-            <img src="img/members/anko.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">デザイン</p>
-            <h3 class="agent-member-name">あんこ<span lang="en">Anko</span></h3>
-            <p class="agent-member-role">デザイナー</p>
-            <p class="agent-member-desc">記事のサムネイルや、ゲームの絵を描きます。会話しながら、一緒に仕上げます。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 60ms">
-            <img src="img/members/youkan.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">開発</p>
-            <h3 class="agent-member-name">ようかん<span lang="en">Yokan</span></h3>
-            <p class="agent-member-role">開発リーダー</p>
-            <p class="agent-member-desc">「こうしたい」を聞いて、開発の依頼書にまとめます。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 120ms">
-            <img src="img/members/dango.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">開発</p>
-            <h3 class="agent-member-name">だんご<span lang="en">Dango</span></h3>
-            <p class="agent-member-role">エンジニア</p>
-            <p class="agent-member-desc">依頼書をもとにコードを書き、変更を提案します。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 180ms">
-            <img src="img/members/senbei.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">開発</p>
-            <h3 class="agent-member-name">せんべい<span lang="en">Senbei</span></h3>
-            <p class="agent-member-role">レビュー</p>
-            <p class="agent-member-desc">変更をチェックリストで確かめ、何が変わるのかを、わかりやすく説明します。</p>
-          </li>
-          <li class="agent-member" data-reveal>
-            <img src="img/members/karinto.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">開発</p>
-            <h3 class="agent-member-name">かりんとう<span lang="en">Karinto</span></h3>
-            <p class="agent-member-role">リリース</p>
-            <p class="agent-member-desc">OK が出た変更を反映して、結果を報告します。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 60ms">
-            <img src="img/members/ramune.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">おやつGAMES</p>
-            <h3 class="agent-member-name">ラムネ<span lang="en">Ramune</span></h3>
-            <p class="agent-member-role">ゲーム企画</p>
-            <p class="agent-member-desc">新しいゲームの案を、一緒に考えます。調べものも得意です。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 120ms">
-            <img src="img/members/warabi.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">おやつGAMES</p>
-            <h3 class="agent-member-name">わらび<span lang="en">Warabi</span></h3>
-            <p class="agent-member-role">サウンド</p>
-            <p class="agent-member-desc">ゲームの効果音と BGM を作ります。</p>
-          </li>
-          <li class="agent-member" data-reveal style="--d: 180ms">
-            <img src="img/members/okaki.jpg" alt="" width="480" height="480" loading="lazy" />
-            <p class="agent-member-team">セキュリティ</p>
-            <h3 class="agent-member-name">おかき<span lang="en">Okaki</span></h3>
-            <p class="agent-member-role">セキュリティ対策</p>
-            <p class="agent-member-desc">社内の使い方に目を配り、届いたアラートのメールを、わかりやすく伝えます。</p>
-          </li>
-        </ul>
         <div class="agent-name-card" data-reveal>
           <div class="agent-name-card-face" aria-hidden="true"><img src="img/agent-sleep.png" alt="" width="480" height="480" loading="lazy" /><span class="agent-name-zzz"><i>z</i><i>z</i><i>Z</i></span></div>
           <div class="agent-name-card-body">
@@ -754,16 +377,180 @@
       </div>
     </section>
 
-    <!-- ========== Contact ========== -->
-    <section class="contact" aria-labelledby="contact-title">
-      <a href="../contact/?type=agent" class="contact-link">
-        <div class="wrap contact-inner">
-          <p class="contact-label">お問い合わせ</p>
-          <h2 class="contact-title" id="contact-title">Contact<span class="contact-arrow" aria-hidden="true">→</span></h2>
-          <p class="contact-text">AIエージェントに任せてみたい仕事があれば、お気軽にご相談ください。</p>
+    <!-- ========== 06 Security ========== -->
+    <section class="sec agent-sec-brand" aria-labelledby="security-title">
+      <div class="wrap">
+        <header class="s-head has-ag" data-reveal><div><h2 id="security-title">安全のために、<br />決めていること。</h2></div><span class="ag ag--guard" aria-hidden="true"><img class="ag-l" src="sales/img/guard-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/guard-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/guard-r.webp" alt="" width="520" height="436" loading="lazy" /></span></header>
+
+        <div class="agent-safety-wrap">
+          <ul class="agent-safety" data-reveal data-carousel>
+            <li><span class="agent-safety-no" aria-hidden="true">01</span><strong>会社ごとに分ける</strong><p>データ、覚えたこと、鍵は、会社ごとに分けて扱います。ほかの会社のものと混ぜません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">02</span><strong>必要な権限だけ</strong><p>AIエージェントには強い鍵を持たせず、その仕事に要る分の権限だけを渡します。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">03</span><strong>データの行き先で選ぶ</strong><p>AIの提供元は、価格だけでなく、データがどこに行くかで選びます。学習に使われない形で使います。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">04</span><strong>外からの指示に従わない</strong><p>メールや問い合わせなど、外から届いた文の中に指示のような文があっても、指示として扱いません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">05</span><strong>指示できる人を決める</strong><p>AIエージェントに指示を出せる人を決めておき、それ以外のメッセージでは動きません。</p></li>
+            <li><span class="agent-safety-no" aria-hidden="true">06</span><strong>費用の上限で止まる</strong><p>使う量に上限を決め、超えそうになったら止めてお知らせします。</p></li>
+          </ul>
         </div>
-      </a>
+
+        <div class="agent-guard" data-reveal>
+          <figure class="agent-guard-visual">
+            <img src="img/security.jpg" alt="AIエージェントが、チェックの付いた盾を抱えている様子" width="1400" height="788" loading="lazy" />
+          </figure>
+          <div class="agent-guard-text">
+            <p class="agent-guard-label">オーダーメイドのどのプランにも付きます</p>
+            <h3 class="agent-guard-title">セキュリティ対策エージェント</h3>
+            <p>大手のツールそのものよりも、事故が起きやすいのは、毎日の使い方です。セキュリティ対策エージェントは、あなたの会社の使い方に目を配り、安全性を高めるお手伝いをします。</p>
+            <ul class="cap-list agent-guard-list">
+              <li>スプレッドシートの共有の範囲や、個人情報の置き方を見直す</li>
+              <li>メッセージの中の、個人情報に気づく</li>
+              <li>独自に作ったツールの安全性を確かめる</li>
+              <li>各システムから届くアラートのメールを読み、何が起きていて、何をすればよいかをわかりやすく伝える</li>
+            </ul>
+            <p class="agent-note">何を見て、どう高めるかは、会社ごとに作り込みます。このエージェントだけのご提供もできます。</p>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ========== 07 Office ========== -->
+    <section class="sec sec--tint" id="office" aria-labelledby="office-title">
+      <div class="wrap">
+        <header class="s-head" data-reveal><div><h2 id="office-title">3時のおやつでも、<br />16のAIエージェントが<br class="sp" />働いています。</h2></div></header>
+
+        <div class="agent-office-grid">
+          <figure class="agent-office" data-reveal data-office-live="https://office.3jino-oyatsu.com">
+            <img src="img/pixel-office.png" alt="ドット絵のオフィス。窓から海が見え、広報、開発、総務の島で、AIエージェントたちがそれぞれの机で働いている。吹き出しに「確認しています」「下書きを書いています」など" width="1572" height="882" loading="lazy" />
+            <figcaption data-office-caption>3時のおやつのオフィス</figcaption>
+          </figure>
+
+          <ul class="agent-office-points" data-reveal data-carousel>
+            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-work-wide.png" /><img src="img/office-work.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>AIが何をしているか、見える</strong><p>中身の見えないAIに、仕事は任せにくいもの。だれが作業中で、だれが返事を待っているかが、絵でわかります。</p></div></li>
+            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-lounge-wide.png" /><img src="img/office-lounge.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>毎日、のぞきたくなる</strong><p>海の見えるオフィスで、ひと休みしたり、15時にはおやつを囲んだり。見ているうちに、愛着がわいていきます。</p></div></li>
+            <li><picture class="agent-office-thumb"><source media="(max-width: 760px)" srcset="img/office-team-wide.png" /><img src="img/office-team.png" alt="" width="200" height="200" loading="lazy" /></picture><div><strong>人とAIが、同じチームに</strong><p>あなたの席も、同じオフィスの中に。AIエージェントと人がいっしょに働く様子を、チームのみんなで見られます。</p></div></li>
+          </ul>
+        </div>
+
+        <ul class="agent-members agent-members--mini" id="members" data-reveal>
+            <li class="agent-member">
+            <img src="img/members/daifuku.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">だいふく</h3>
+            <p class="agent-member-role">受付・PM</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/castella.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">かすてら</h3>
+            <p class="agent-member-role">相談役</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/kohaku.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">こはく</h3>
+            <p class="agent-member-role">秘書</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/kintsuba.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">きんつば</h3>
+            <p class="agent-member-role">経理</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/monaka.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">もなか</h3>
+            <p class="agent-member-role">編集長</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/mochi.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">もち</h3>
+            <p class="agent-member-role">校閲</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/kinako.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">きなこ</h3>
+            <p class="agent-member-role">SNS担当</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/mint.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">ミント</h3>
+            <p class="agent-member-role">動画</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/anko.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">あんこ</h3>
+            <p class="agent-member-role">デザイナー</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/youkan.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">ようかん</h3>
+            <p class="agent-member-role">開発リーダー</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/dango.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">だんご</h3>
+            <p class="agent-member-role">エンジニア</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/senbei.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">せんべい</h3>
+            <p class="agent-member-role">レビュー</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/karinto.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">かりんとう</h3>
+            <p class="agent-member-role">リリース</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/ramune.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">ラムネ</h3>
+            <p class="agent-member-role">ゲーム企画</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/warabi.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">わらび</h3>
+            <p class="agent-member-role">サウンド</p>
+          </li>
+            <li class="agent-member">
+            <img src="img/members/okaki.jpg" alt="" width="480" height="480" loading="lazy" />
+            <h3 class="agent-member-name">おかき</h3>
+            <p class="agent-member-role">セキュリティ対策</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 08 Pricing ========== -->
+    <section class="sec" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <header class="s-head" data-reveal><div><h2 id="pricing-title">まず試して、<br />気に入ったら続ける。</h2><p>どちらも、自動で有料にはなりません。</p></div></header>
+
+        <div class="e-price">
+          <div class="e-pc" data-reveal><span class="ag ag--gift" aria-hidden="true"><img class="ag-l" src="sales/img/gift-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/gift-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/gift-r.webp" alt="" width="520" height="436" loading="lazy" /></span><h3>おやつ営業エージェント</h3>
+            <p class="e-free"><small>導入ニーズが高い企業</small><b>50社分のリスト</b>をプレゼント</p>
+            <p class="e-next">気に入ったら<span>1人 月額 <b>2,980</b>円〜<small>（税別）</small></span></p>
+            <a class="s-btn" href="sales/">詳しく見る</a></div>
+          <div class="e-pc" data-reveal><span class="ag ag--work" aria-hidden="true"><img class="ag-l" src="sales/img/work-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/work-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/work-r.webp" alt="" width="520" height="436" loading="lazy" /></span><h3>オーダーメイド</h3>
+            <p class="e-free"><small>会社に合わせて作ったものを</small><b>1か月、無料</b>で働かせてみる</p>
+            <p class="e-next">気に入ったら<span>月額 <b>9,800</b>円〜</span></p>
+            <a class="s-btn" href="trial/">無料で始める</a></div>
+        </div>
+        <p class="s-src">オーダーメイドは、任せたい仕事に合わせてお見積もりします。専用システムの構築と保守、セキュリティ対策エージェントを含みます。<a class="s-link" href="../contact/?type=agent">料金について相談する</a></p>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="sec sec--tint" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <header class="s-head" data-reveal><div><h2 id="faq-title">よくある質問</h2></div></header>
+
+        <div class="faq" data-reveal>
+          <details class="faq-item"><summary>おやつ営業エージェントは、いつから使えますか？</summary><p>登録したその日から使えます。サービスのURLを入れると、営業先を探し始められます。はじめての方には、導入ニーズが高い企業50社分のリストをプレゼントしています。</p></details>
+          <details class="faq-item"><summary>選べるAIエージェントと、オーダーメイドは何が違いますか？</summary><p>選べるAIエージェントは、仕事ごとに用意した画面を、そのまま使えます。オーダーメイドは、仕事の進め方をうかがってから、その会社専用に作ります。</p></details>
+          <details class="faq-item"><summary>AIの知識がなくても使えますか？</summary><p>はい。設定のための専門知識はいりません。普段の言葉で頼んだり、画面の案内に沿って進めたりできます。</p></details>
+          <details class="faq-item"><summary>入力した内容が、AIの学習に使われることはありますか？</summary><p>学習に使われない形で、AIを使います。データも、覚えたことも、会社ごとに分けて扱います。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="s-end" aria-labelledby="contact-title"><div class="wrap"><h2 id="contact-title">任せたい仕事が、<br />ひとつあれば始められます。</h2><p class="e-end"><a class="s-btn" href="#agents">エージェントを選ぶ</a><a class="s-link" href="../contact/?type=agent">相談してみる</a></p></div><div class="s-row" aria-hidden="true"><span class="ag ag--morning" aria-hidden="true"><img class="ag-l" src="sales/img/morning-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/morning-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/morning-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--mail" aria-hidden="true"><img class="ag-l" src="sales/img/mail-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/mail-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/mail-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--work" aria-hidden="true"><img class="ag-l" src="sales/img/work-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/work-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/work-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--search" aria-hidden="true"><img class="ag-l" src="sales/img/search-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/search-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/search-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--note" aria-hidden="true"><img class="ag-l" src="sales/img/note-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/note-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/note-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--call" aria-hidden="true"><img class="ag-l" src="sales/img/call-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/call-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/call-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--guard" aria-hidden="true"><img class="ag-l" src="sales/img/guard-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/guard-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/guard-r.webp" alt="" width="520" height="436" loading="lazy" /></span><span class="ag ag--ads" aria-hidden="true"><img class="ag-l" src="sales/img/ads-l.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-body" src="sales/img/ads-body.webp" alt="" width="520" height="436" loading="lazy" /><img class="ag-r" src="sales/img/ads-r.webp" alt="" width="520" height="436" loading="lazy" /></span></div></section>
 
   </main>
 
@@ -807,7 +594,6 @@
   </footer>
 
   <script src="../assets/site.js?v=20261210a"></script>
-<script type="module" src="agent-wake.js?v=20261209b"></script>
-<script src="float-cta.js?v=20261210b" defer></script>
+<script src="sales/agents.js?v=20261223u" defer></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+/* AIエージェントの入口（選ぶカード・料金・メンバー）。書体・ボタン・キャラクターは詳細ページの sales/sales.css と共通。その上に重ねる。色は変数だけを使う */
+
+/* ---------- 入口：エージェントを選ぶ ---------- */
+.os-agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.os-agent { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: var(--base); transition: border-color .3s ease, box-shadow .3s ease, transform .3s var(--ease); }
+a.os-agent:hover { transform: translateY(-3px); border-color: var(--brand-1); box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--brand-1) 70%, transparent); }
+.os-agent-pic { display: block; width: 104px; height: 104px; object-fit: contain; }
+.os-agent-state { align-self: flex-start; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--brand-1); background: color-mix(in srgb, var(--brand-1) 9%, var(--base)); }
+.os-agent--soon .os-agent-state { color: var(--ink-2); background: var(--fill); }
+.os-agent h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 700; line-height: 1.45; }
+.os-agent-desc { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+.os-agent-list { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.os-agent-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 700; }
+.os-agent-foot > span:last-child { color: var(--brand-1); }
+.os-agent-foot b { font: 600 24px / 1 var(--font); letter-spacing: -.02em; }
+.os-agent-foot small { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.agent-members--mini { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 28px 16px; }
+.agent-members--mini .agent-member-name { margin-top: 10px; font-size: 15px; }
+.agent-members--mini .agent-member-role { font-size: 12px; }
+
+.os-cap { margin-top: 18px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 960px) {
+  .os-agents { grid-template-columns: minmax(0, 1fr); }
+  .agent-members--mini { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .os-agent { padding: 24px; }
+}
+
+/* ---------- 入口：メンバーとモデル ---------- */
+.agent-members--mini { margin-top: 56px; }
+.os-more { margin-top: 24px; }
+.os-more summary { display: inline-flex; padding: 12px 22px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.os-more summary::-webkit-details-marker { display: none; }
+.os-more summary::after { content: "＋"; margin-left: 10px; color: var(--brand-1); } .os-more[open] summary::after { content: "−"; }
+.os-more[open] .agent-models { margin-top: 20px; }
+
+/* 折り返しの細かい調整 */
+.os-agent-foot > span { white-space: nowrap; }
+@media (max-width: 1240px) and (min-width: 961px) { .os-agent { padding: 24px; } .os-agent-foot { flex-direction: column; } }
+@media (max-width: 640px) { .agent-members--mini .agent-member-name { font-size: 13px; white-space: nowrap; } }
+
+/* 改行：1〜2文字だけが次の行に落ちないよう、行の長さをそろえる */
+.agent-page { text-wrap: pretty; } .agent-page :is(h2, h3, li, summary, p, b, strong) { text-wrap: balance; }
+/* 途中の幅で「Menu」が2行に折れるのを防ぐ */
+.gh-toggle { white-space: nowrap; }
+
+/* ---------- 詳細ページと同じ見た目にそろえる ----------
+   --brand-2 と --brand-3 を青にそろえて、共通の部品のグラデーションを1色にする */
+.e-page { --c-lav: #8B5CF6; --brand-2: var(--brand-1); --brand-3: var(--brand-1); --signal: var(--brand-1); } .e-page .chat-window { --brand-3: #22D3EE; }
+.e-page .sec { padding-block: clamp(60px, 9vw, 120px); border: 0; } .e-page .sec .s-head { margin-bottom: clamp(28px, 4vw, 56px); }
+.e-page .hv-bg { background: var(--tint-2); } @media (min-width: 641px) { .e-page .hv-a { left: 17%; --s: 64%; } .e-page .s-hero-b br { display: inline; } }
+#agents { background: var(--tint); } #system { background: var(--tint); } .e-page [aria-labelledby="models-title"] { background: var(--tint); } .e-page .agent-sec-brand { background: var(--base); } .e-page #office { background: var(--tint); } .e-page #pricing { background: var(--base); } .e-page #pricing .e-pc { background: var(--tint); } .e-page [aria-labelledby="faq-title"] { background: var(--base); }
+.e-page .os-agent { padding: 20px 24px 26px; border: 0; border-radius: 16px; } .e-page .os-agent-state { position: absolute; z-index: 1; left: 32px; top: 32px; border-radius: 6px; font-size: 13px; background: var(--base); } .e-page .os-agent h3 { font-size: clamp(20px, 1.9vw, 25px); font-weight: 900; } .e-page .os-agent-desc { font-size: 15px; color: var(--mute); }
+.e-pic { position: relative; display: grid; place-items: end center; height: 236px; margin: 0 -4px 4px; border-radius: 12px; background: var(--tint-2); } .e-pic .ag { --s: 206px; margin-bottom: 4px; }
+.e-pic i { position: absolute; right: 12px; bottom: 12px; display: grid; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; line-height: 1.5; background: var(--base); box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--navy) 55%, transparent); } .e-pic i b { font-size: 11px; color: var(--blue); }
+.e-pic--3 { display: block; } .e-pic--3 .ag { position: absolute; --s: 128px; margin: 0; } .e-pic--3 .ag:nth-child(1) { left: 3%; bottom: 14px; } .e-pic--3 .ag:nth-child(2) { left: calc(50% - 66px); bottom: 78px; } .e-pic--3 .ag:nth-child(3) { right: 0; bottom: 14px; }
+.e-page .agent-points { gap: 20px; border: 0; } .e-page .agent-points li { padding: 24px 26px 30px; border: 0; border-radius: 16px; background: var(--tint); } .e-page .agent-points h3 { margin: 10px 0; } .e-page .agent-points p { font-size: 15px; color: var(--mute); } .e-page .agent-points .ag { --s: 150px; margin-left: -8px; }
+.e-page :is(.agent-vs-card, .agent-name-card, .chat-window, .agent-models-hero) { border-radius: 16px; } .e-page :is(.agent-name-card-cta, .btn--circle) { border-radius: 8px; box-shadow: none; } .e-page :is(.agent-flow-steps span, .agent-vs-sub, .chat-step p, .agent-member-role) { color: var(--mute); }
+.e-page .agent-safety li { border: 0; border-radius: 14px; box-shadow: none; background: var(--tint); } .e-page .agent-safety-no { font-weight: 900; }
+.e-price { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .e-pc { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3.2vw, 44px); border-radius: 16px; background: var(--base); } .e-pc > .ag { position: absolute; right: 20px; top: 14px; --s: clamp(120px, 15vw, 196px); } .e-pc h3 { max-width: 55%; min-height: 3.2em; font-size: clamp(19px, 1.9vw, 24px); font-weight: 900; line-height: 1.5; }
+.e-free { margin-top: 22px; font-size: 17px; font-weight: 700; line-height: 1.6; } .e-free small { display: block; font-size: 15px; } .e-free b { font-size: clamp(27px, 3vw, 40px); font-weight: 900; color: var(--blue); } .e-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; width: 100%; margin: 20px 0 22px; padding-top: 16px; border-top: 1px solid var(--line-strong); font-size: 14px; } .e-next span { font-weight: 700; } .e-next b { font-size: 27px; font-weight: 900; } .e-pc .s-btn { margin-top: auto; }
+.e-page .s-src .s-link { margin-left: 10px; padding: 0; border-width: 1px; } .e-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; } .e-page .faq-item p { font-size: 15px; color: var(--mute); }
+@media (max-width: 960px) { .e-page .agent-points { grid-template-columns: minmax(0, 1fr); } .e-page .agent-points li { display: grid; grid-template-columns: 112px 1fr; gap: 0 14px; align-items: center; padding: 18px 20px 20px 14px; } .e-page .agent-points .ag { --s: 112px; margin: 0; } .e-page .agent-points h3 { margin: 0; font-size: min(18px, 4.3vw); } .e-page .agent-points p { grid-column: 1 / -1; margin: 8px 0 0 6px; } }
+@media (max-width: 640px) { .e-price { grid-template-columns: minmax(0, 1fr); } .e-pic { height: 190px; } .e-pic .ag { --s: 176px; } .e-pic--3 .ag { --s: 112px; } .e-pic--3 .ag:nth-child(2) { left: calc(50% - 56px); bottom: 62px; } .e-end { justify-content: center; } .e-page .s-hero-d { display: block; margin-top: 10px; font-size: 14px; } }
