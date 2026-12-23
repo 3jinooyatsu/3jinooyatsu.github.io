@@ -82,9 +82,9 @@
           <p class="plp-note">iOS 17.6 以降・無料（アプリ内課金あり）</p>
         </div>
         <div class="plp-visual" aria-hidden="true">
-          <img class="fan fan--l" src="/ikocca/shots/02.jpg" alt="" />
-          <img class="fan fan--r" src="/ikocca/shots/05.jpg" alt="" />
-          <img class="fan fan--c" src="/ikocca/shots/04.jpg" alt="" />
+          <!-- 端末の枠ごと描かれた画像なので、.device の枠を消して影だけ付ける -->
+          <div class="device device--back" style="padding: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(36, 34, 44, 0.32))"><img src="/ikocca/shots/phone-map.png" alt="" /></div>
+          <div class="device device--front" style="padding: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(36, 34, 44, 0.32))"><img src="/ikocca/shots/phone-home.png" alt="" /></div>
         </div>
       </div>
     </section>
@@ -124,7 +124,7 @@
           </div>
         </div>
         <ol class="plp-steps">
-          <li><span class="plp-step-no">01</span><strong>集める</strong><p>SNS の投稿も地図のリンクも、シェアするだけ。AI が場所を読み取って一行で追加。</p></li>
+          <li><span class="plp-step-no">01</span><strong>集める</strong><p>SNS の投稿も、地図のリンクも、お店のページも。シェアするだけで、AI が場所を読み取って追加。</p></li>
           <li><span class="plp-step-no">02</span><strong>まとめる</strong><p>「週末の京都」「鎌倉デート候補」など、用途別のまとめに自由に束ねる。</p></li>
           <li><span class="plp-step-no">03</span><strong>計画する</strong><p>日付を決めたら旅のしおりへ。Day ごとに割り振り、地図で当日の動きもひと目。</p></li>
           <li><span class="plp-step-no">04</span><strong>残す</strong><p>行ったら「いったよ」へ。思い出写真と一言メモを添えて、制覇マップに刻む。</p></li>
@@ -143,15 +143,37 @@
         <ul class="plp-features">
           <li class="plp-feature"><p class="plp-kicker">Collect</p><h3>SNS シェアで、そのまま追加</h3><p>Instagram・TikTok・X の投稿を共有するだけ。AI がキャプションから店名・エリア・ジャンルを読み取って登録します。</p></li>
           <li class="plp-feature"><p class="plp-kicker">Map</p><h3>地図リンクもワンタップ</h3><p>Google マップ / Apple マップ / NAVER（韓国）の URL を貼るだけで、名前も位置も自動で入力されます。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">Web</p><h3>お店や記事のページからも</h3><p>気になったお店や記事のページを共有すると、場所の名前や住所を読み取って登録します。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">Magazine</p><h3>IKOCCA MAGAZINE</h3><p>編集部が選んだ展覧会・イベント・お店の特集を、アプリの中で。気になった場所は、そのまま「行きたい」へ。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">Event</p><h3>会期を、見逃さない</h3><p>展示や催しは、会期つきで登録。通知をオンにすると、終了の7日前にお知らせします。</p></li>
           <li class="plp-feature"><p class="plp-kicker">Together</p><h3>ふたり・グループでリアルタイム共有</h3><p>招待コードで招くだけ。追加も編集もその場で同期し、誰が言い出したかも一目でわかります。</p></li>
           <li class="plp-feature"><p class="plp-kicker">Discover</p><h3>眺めて見つけるホーム</h3><p>今月・気分・エリア・ジャンル・季節……横スクロールの棚で次の行き先が自然と目に入る。今日の天気もひと目で。</p></li>
           <li class="plp-feature"><p class="plp-kicker">Publish</p><h3>まとめをリンクで共有</h3><p>作ったまとめは公開リンクに。アプリを持っていない友だちにも、ブラウザでそのまま送れます。</p></li>
-          <li class="plp-feature"><p class="plp-kicker">Revisit</p><h3>制覇マップ＆ウィジェット</h3><p>行った場所を地図のピンで可視化（X / 47 都道府県）。ホーム画面ウィジェットには、次の「行きたい」と天気を添えて。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">Revisit</p><h3>制覇マップ＆ウィジェット</h3><p>行った場所が、写真のピンで地図に残ります。47 都道府県も、世界の国々も。ホーム画面ウィジェットには、次の「行きたい」と天気を添えて。</p></li>
+        </ul>
+        <nav class="plp-links" aria-label="IKOCCA MAGAZINE">
+          <a href="https://ikoccashare.3jino-oyatsu.com/" class="link-arrow" target="_blank" rel="noopener">IKOCCA MAGAZINE を Web で読む<span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="sec sec--tint" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="plp-sec-head">
+          <div>
+            <p class="plp-kicker">Pricing</p>
+            <h2 class="plp-title" id="price-title">料金</h2>
+          </div>
+        </div>
+        <ul class="plp-features">
+          <li class="plp-feature"><p class="plp-kicker">Free</p><h3>無料</h3><p>集める、まとめる、共有する、残す。基本の機能は無料で使えます。登録できるのは、1グループにつき場所300件、まとめ30個まで。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">Premium</p><h3><span class="nobr">月額300円</span>／<span class="nobr">年額3,000円</span></h3><p>場所もまとめも、無制限に登録できます。はじめての方は、最初の3ヶ月無料。期間が終わると自動で更新され、解約はいつでもできます。</p></li>
+          <li class="plp-feature"><p class="plp-kicker">For everyone</p><h3>ひとりの加入で、みんなに</h3><p>グループのだれかひとりが加入すると、グループの全員がプレミアムになります。</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="sec sec--tint plp-download" aria-label="ダウンロード">
+    <section class="sec plp-download" aria-label="ダウンロード">
       <div class="wrap">
         <div class="plp-band">
           <div class="plp-band-id">
