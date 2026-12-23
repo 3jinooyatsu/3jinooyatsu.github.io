@@ -41,7 +41,9 @@ a.os-agent:hover { transform: translateY(-3px); border-color: var(--brand-1); bo
 @media (max-width: 640px) { .agent-members--mini .agent-member-name { font-size: 13px; white-space: nowrap; } }
 
 /* 改行：1〜2文字だけが次の行に落ちないよう、行の長さをそろえる */
-.agent-page { text-wrap: pretty; } .agent-page :is(h2, h3, li, summary, p, b, strong) { text-wrap: balance; }
+/* text-wrap の balance と pretty は使わない。Safari では、日本語の言葉の途中で、幅が余っているのに折れる */
+.agent-page * { text-wrap: wrap; }
+@media (max-width: 640px) { .e-page .agent-model-good { padding-inline: 6px; font-size: 11px; letter-spacing: 0; } }
 /* 途中の幅で「Menu」が2行に折れるのを防ぐ */
 .gh-toggle { white-space: nowrap; }
 
