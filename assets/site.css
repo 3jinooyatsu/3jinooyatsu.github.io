@@ -2114,6 +2114,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 /* 料金の考え方：仕様表のように並べる */
 .pricing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: start; }
 .pricing .sec-head { margin-bottom: 0; }
+/* 左の列に見出しを置く Pricing と Our products は、単語の途中で折れないように、列に収まる大きさにする */
+@media (min-width: 961px) {
+  .pricing .sec-title,
+  .dev-own .sec-title { font-size: clamp(56px, 9vw, 116px); }
+}
 .pricing-lead { font-size: 16px; line-height: 2; color: var(--night-text); }
 .pricing-spec { margin-top: 36px; border-top: 1px solid var(--night-line); }
 .pricing-spec div {
