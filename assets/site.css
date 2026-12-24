@@ -1672,7 +1672,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .dev-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 32px; margin-top: clamp(40px, 5vw, 64px); }
 .sec--dark .dev-cta .link-arrow { color: var(--night-ink); }
-/* トップの Development：ひとことと料金。数字は細く大きく、罫線で区切って静かに */
+/* トップの Development：ひとことと、価格の安心感を伝える一文 */
 .dev-offer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1683,22 +1683,10 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   border-top: 1px solid var(--night-line);
 }
 .dev-offer-msg { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.6; }
-.dev-offer-price { display: flex; }
-.dev-offer-price div + div { margin-left: 48px; padding-left: 48px; border-left: 1px solid var(--night-line); }
-.dev-offer-price dt { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--night-sub); }
-.dev-offer-price dd {
-  margin-top: 12px;
-  font-family: var(--font);
-  font-size: clamp(44px, 5vw, 64px);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.dev-offer-price dd small { margin-left: 6px; font-family: var(--font-ja); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--night-text); }
+.dev-offer-text { font-size: 15px; line-height: 2; color: var(--night-text); }
 .dev-offer + .dev-cta { margin-top: 40px; }
 @media (max-width: 760px) {
   .dev-offer { grid-template-columns: 1fr; }
-  .dev-offer-price div + div { margin-left: 32px; padding-left: 32px; }
 }
 
 /* Development ページ：自社プロダクトへの導線 */
@@ -1895,7 +1883,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 /* =========================================================
-   Development ページ：黒基調。制作例と費用の目安・料金の考え方・よくある質問
+   Development ページ：黒基調。制作例・料金の考え方・よくある質問
    ========================================================= */
 /* 色の変数を夜色に置き換えて、ほかのページの部品をそのまま黒の上で使う */
 .theme-dark {
@@ -1922,31 +1910,18 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 /* ページ見出し：主役は「つくりたいもの」。料金は条件として静かに添える */
 .dhero-lead + .page-lead { max-width: 48em; }
 .dhero-lead { margin-top: 40px; font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.55; }
-.dev-terms { display: flex; flex-wrap: wrap; margin-top: 36px; border-top: 1px solid var(--night-line); }
-.dev-terms li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 40px 0 0;
-  font-family: var(--font);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.dev-terms li + li { padding-left: 40px; border-left: 1px solid var(--night-line); }
-.dev-terms span { font-family: var(--font-ja); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--night-sub); }
+.dhero-note { margin-top: 28px; font-size: 15px; font-weight: 700; line-height: 1.9; }
 .dhero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 32px; margin-top: 36px; }
 
-/* 制作例と費用の目安：つくったものが主役。費用は右に小さく添える */
+/* 制作例：つくったものが主役 */
 .cases { border-top: 1px solid var(--night-line); }
 .case {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr) minmax(0, 340px);
   grid-template-areas:
     "head main shot"
-    "head cost shot"
     "head more shot";
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
   column-gap: 40px;
   row-gap: 18px;
   padding: 40px 0;
@@ -1971,11 +1946,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .case-desc { margin-top: 12px; max-width: 38em; font-size: 14px; line-height: 1.95; color: var(--night-text); }
 .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .case-tags li { padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); font-size: 12px; color: var(--night-text); }
-.case-cost { grid-area: cost; display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
-.case-cost span { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--night-sub); }
-.case-cost b { font-family: var(--font); font-size: 18px; font-weight: 600; }
-.case-cost small { margin-left: 2px; font-family: var(--font-ja); font-size: 12px; font-weight: 500; }
-.cases-note { margin-top: 20px; font-size: 12px; line-height: 1.8; color: var(--night-sub); }
 /* 導入の背景を開くボタン（説明の下に置く） */
 .case-more {
   grid-area: more;
@@ -2136,7 +2106,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .cdlg .rdlg-title { margin-top: 10px; }
 .cdlg .pos-spec { margin: 24px 0 32px; }
 .cdlg .pos-spec li + li { margin-top: 6px; }
-.cdlg-cost { font-family: var(--font); font-size: 18px; font-weight: 600; }
 /* スマホ：上に余白を残さず、画面いっぱいのシートで開く（中身はシートの中でスクロール） */
 @media (max-width: 640px) {
   .rdlg.cdlg { height: calc(100svh - 16px); max-height: none; }
@@ -2157,7 +2126,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 .pricing-spec dt { font-size: 13px; color: var(--night-sub); letter-spacing: 0.04em; }
 .pricing-spec dd { font-family: var(--font); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
-.pricing-spec dd small { display: block; margin-top: 4px; font-family: var(--font-ja); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--night-sub); }
 .pricing-spec .pricing-spec-text { font-family: var(--font-ja); font-size: 14px; font-weight: 500; line-height: 1.9; letter-spacing: 0; }
 .dev-cta-note { font-size: 13px; color: var(--night-sub); }
 /* 料金の考え方の下：無料でお見積り。黒の上に白い面を置き、ひと目でボタンとわかるように */
@@ -2201,7 +2169,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 @media (max-width: 960px) {
   .case {
     grid-template-columns: 1fr;
-    grid-template-areas: "head" "shot" "main" "cost" "more";
+    grid-template-areas: "head" "shot" "main" "more";
     grid-template-rows: none;
     gap: 16px;
     padding: 32px 0;
@@ -2250,13 +2218,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
     line-height: 1.75;
   }
   .case-tags { display: none; }
-  .case-cost { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--night-line); }
-  .case-cost b { font-size: 16px; }
-  .case-more { justify-content: space-between; width: 100%; padding: 9px 16px; font-size: 12px; }
+  .case-more { justify-content: space-between; width: 100%; margin-top: auto; padding: 9px 16px; font-size: 12px; }
 }
 @media (max-width: 560px) {
-  .dev-terms li { padding-right: 20px; font-size: 17px; }
-  .dev-terms li + li { padding-left: 20px; }
   .pricing-spec div { grid-template-columns: 1fr; gap: 6px; }
 }
 
